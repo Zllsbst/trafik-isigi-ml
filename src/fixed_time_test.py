@@ -23,7 +23,7 @@ env = SumoEnvironment(
 obs, info = env.reset()
 done = False
 while not done:
-    obs, reward, terminated, truncated, info = env.step(0)
+    obs, reward, terminated, truncated, info = env.step(0)  # type: ignore
     done = terminated or truncated
 print(info)
 env.close()
