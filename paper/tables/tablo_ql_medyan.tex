@@ -1,0 +1,11 @@
+% Q-Learning, ort. toplam bekleme (sn): 5 eğitim tohumunun medyanı [en küçük–en büyük]; her eğitim tohumunun değeri 10 test tohumunun (101–110) ortalaması. Ortalama yerine medyan: tohumlar arası dağılım çarpık (tek bir kötü tohum ortalamayı çekiyor)
+% Üreten: src/analysis/make_tables.py
+\begin{tabular}{lrrrrr}
+\toprule
+Yöntem & S0 & S1 & S2 & S3 (k=4) & Eğitim tohumu başına S0 \\
+\midrule
+Q-Learning (bekleme farkı) & 8.8 [7.1–11.5] & 11.7 [9.4–13.7] & 9.0 [7.3–12.0] & 11.0 [7.7–14.9] & 8.5 / 7.1 / 8.8 / 11.5 / 10.9 \\
+Q-Learning (kuyruk) & 12.0 [7.2–39.2] & 20.6 [9.0–98.5] & 11.7 [7.8–74.0] & 12.1 [7.9–15.6] & 12.0 / 39.2 / 9.1 / 7.2 / 12.7 \\
+Q-Learning (basınç) & 16.2 [8.2–83.4] & 22.3 [11.8–68.9] & 20.9 [10.1–90.9] & 17.9 [11.3–81.7] & 16.2 / 9.9 / 8.2 / 16.9 / 83.4 \\
+\bottomrule
+\end{tabular}

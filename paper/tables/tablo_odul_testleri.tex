@@ -1,0 +1,32 @@
+% Ödül çiftleri, birim = eğitim tohumu (n=5 / n=5), tam iki yönlü Mann–Whitney (modeller bağımsız; aynı modelin 10 test koşusu ayrı gözlem sayılmaz). Holm: her algoritma × senaryo içinde 3 çift. 5'e 5'te en küçük ham p = 2/252 = 0,008, Holm sonrası en küçük 0,024: ancak iki grup tamamen ayrışırsa anlamlı çıkar
+% Üreten: src/analysis/make_tables.py
+\begin{tabular}{lrrrrrr}
+\toprule
+Yöntem & Senaryo & Karşılaştırma & Medyan farkı (sn) & p (ham) & p (Holm) & Anlamlı (p<0,05) \\
+\midrule
+Q-Learning & S0 & bekleme farkı – kuyruk & -3.2 & 0.222000 & 0.667000 & hayır \\
+Q-Learning & S0 & bekleme farkı – basınç & -7.5 & 0.222000 & 0.667000 & hayır \\
+Q-Learning & S0 & kuyruk – basınç & -4.3 & 0.548000 & 0.667000 & hayır \\
+Q-Learning & S1 & bekleme farkı – kuyruk & -8.8 & 0.151000 & 0.302000 & hayır \\
+Q-Learning & S1 & bekleme farkı – basınç & -10.6 & 0.032000 & 0.095000 & hayır \\
+Q-Learning & S1 & kuyruk – basınç & -1.8 & 0.841000 & 0.841000 & hayır \\
+Q-Learning & S2 & bekleme farkı – kuyruk & -2.7 & 0.222000 & 0.444000 & hayır \\
+Q-Learning & S2 & bekleme farkı – basınç & -12.0 & 0.056000 & 0.167000 & hayır \\
+Q-Learning & S2 & kuyruk – basınç & -9.3 & 0.421000 & 0.444000 & hayır \\
+Q-Learning & S3 (k=4) & bekleme farkı – kuyruk & -1.2 & 0.690000 & 0.690000 & hayır \\
+Q-Learning & S3 (k=4) & bekleme farkı – basınç & -6.9 & 0.056000 & 0.167000 & hayır \\
+Q-Learning & S3 (k=4) & kuyruk – basınç & -5.7 & 0.151000 & 0.302000 & hayır \\
+DQN & S0 & bekleme farkı – kuyruk & +1.8 & 0.008000 & 0.024000 & evet \\
+DQN & S0 & bekleme farkı – basınç & +1.8 & 0.008000 & 0.024000 & evet \\
+DQN & S0 & kuyruk – basınç & +0.0 & 1.000000 & 1.000000 & hayır \\
+DQN & S1 & bekleme farkı – kuyruk & +1.4 & 0.008000 & 0.024000 & evet \\
+DQN & S1 & bekleme farkı – basınç & -1.4 & 0.690000 & 0.690000 & hayır \\
+DQN & S1 & kuyruk – basınç & -2.8 & 0.032000 & 0.063000 & hayır \\
+DQN & S2 & bekleme farkı – kuyruk & +1.6 & 0.008000 & 0.024000 & evet \\
+DQN & S2 & bekleme farkı – basınç & +1.2 & 0.008000 & 0.024000 & evet \\
+DQN & S2 & kuyruk – basınç & -0.3 & 0.310000 & 0.310000 & hayır \\
+DQN & S3 (k=4) & bekleme farkı – kuyruk & -0.2 & 0.548000 & 0.619000 & hayır \\
+DQN & S3 (k=4) & bekleme farkı – basınç & -0.5 & 0.310000 & 0.619000 & hayır \\
+DQN & S3 (k=4) & kuyruk – basınç & -0.2 & 0.032000 & 0.095000 & hayır \\
+\bottomrule
+\end{tabular}

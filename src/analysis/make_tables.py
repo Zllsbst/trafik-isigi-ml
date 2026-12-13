@@ -26,6 +26,7 @@ import config  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from analysis.labels import L, method_label  # noqa: E402
+from analysis.stats import mannwhitney_exact  # noqa: E402
 from analysis.stats import ci95, holm, wilcoxon_exact  # noqa: E402
 
 BASELINE = "sabit_zamanli"
@@ -243,14 +244,23 @@ def table_training_time():
             continue
         d = json.loads(p.read_text(encoding="utf-8"))
         m = "q_learning" if d["algo"] == "qlearning" else "dqn"
+        if d.get("talep", "normal") != "normal":
+            m += "_" + d["talep"]
         ev = config.RESULTS_DIR / "learning" / (p.stem.replace("_egitim_durumu", "") + "_deger.csv")
         n_eval = len(pd.read_csv(ev)) if ev.exists() else 0
         rows.append({L("yontem"): method_label(m, d["odul"]) + f", tohum {d.get('egitim_tohumu', '-')}",
                      L("egitim_suresi_dk"): d["sure_dk"], "Simülasyon": d["bolum"] + n_eval})
+    gy = config.MODELS_DIR / "ga_yogun_best.json"
+    if gy.exists():
+        d = json.loads(gy.read_text(encoding="utf-8"))
+        conv = config.RESULTS_DIR / "ga_yogun_yakinsama.csv"
+        rows.insert(1, {L("yontem"): L("genetik_algoritma_yogun"),
+                        L("egitim_suresi_dk"): round(pd.read_csv(conv).sure_sn.sum() / 60, 1) if conv.exists() else d["sure_dk"],
+                        "Simülasyon": d["farkli_birey_sayisi"] * len(d["uygunluk_tohumlari"])})
     if rows:
         save(pd.DataFrame(rows), "tablo_egitim_suresi",
              "Eğitim süresi (duvar saati, dk). GA: nesil sürelerinin toplamı, her nesilde bireyler 10 süreçle paralel. "
-             "RL: model başına, 18 model 10 süreçle aynı anda koştu (her model tek süreç). "
+             "RL: model başına, modeller 10 süreçle aynı anda koştu (her model tek süreç). "
              "Simülasyon: GA = farklı birey × uygunluk tohumu; RL = eğitim bölümü + açgözlü değerlendirme")
 
 
@@ -310,7 +320,10 @@ def table_breakpoint(df):
          "Sensörlü yöntemler × bozuk şerit sayısı k; eşleştirilmiş tam Wilcoxon (test tohumu, n=10, RL = 5 eğitim "
          "tohumu ortalaması), Holm düzeltmesi her yöntem ve baz için 7 k düzeyine (k=0..8); anlamlılık p<0,05. "
          "k başına: '−' bazdan anlamlı iyi, '+' anlamlı kötü, '=' fark yok. 10 tohumda tam Wilcoxon'un en küçük "
-         "p'si 0,002 (Holm sonrası en küçük 0,014): ancak 10 tohumun hepsi aynı yönde ise anlamlı çıkar")
+         "p'si 0,002 (Holm sonrası en küçük 0,014): ancak 10 tohumun hepsi aynı yönde ise anlamlı çıkar. "
+         "ANALİZ DEĞİŞİKLİĞİ (sonuç görüldükten sonra yapıldı, 2026-12-13): ilk sürümde Holm ailesi her baz için "
+         "bütün (yöntem, k) çiftleriydi (49 test); en küçük düzeltilmiş p 0,002 × 49 = 0,098 olduğundan hiçbir fark "
+         "anlamlı çıkamıyordu. Aile yöntem başına 7 k düzeyine indirildi. Gerekçe: notes/analiz_degisiklikleri.md")
 
 
 def table_reward_shock():
@@ -341,9 +354,106 @@ def table_demand(df):
             if lab == "yogun" and len(g):
                 row["Yoğun: giremeyen araç"] = fmt(g.giremeyen_arac.mean(), ci95(g.giremeyen_arac), 0)
         rows.append(row)
+    for m in ["webster_yogun", "genetik_algoritma_yogun", "dqn_yogun"]:
+        for r in sorted(df[(df.senaryo == "S0_yogun") & (df.yontem == m)].odul.unique()):
+            g = df[(df.senaryo == "S0_yogun") & (df.yontem == m) & (df.odul == r)]
+            rows.append({L("yontem"): method_label(m, r), L("az"): "—", L("normal"): "—",
+                         L("yogun"): fmt(g.ort_toplam_bekleme_sn.mean(), ci95(g.ort_toplam_bekleme_sn)),
+                         "Yoğun: giremeyen araç": fmt(g.giremeyen_arac.mean(), ci95(g.giremeyen_arac), 0)})
     save(pd.DataFrame(rows), "tablo_talep",
          "Talep seviyesine göre ort. toplam bekleme (sn), ortalama ± %95 GA, test tohumları 101–110; bütün öğrenen "
-         "yöntemler, GA ve Webster normal talepte (0,40) eğitildi/hesaplandı, az ve yoğun talepte değiştirilmeden kullanıldı")
+         "yöntemler, GA ve Webster normal talepte (0,40) eğitildi/hesaplandı, az ve yoğun talepte değiştirilmeden kullanıldı. "
+         "'yoğunda eğitildi/hesaplandı' satırları (ek deney): GA (20 × 30, uygunluk tohumları 1–3), DQN (3 ödül × "
+         "eğitim tohumu 1–3, 100 bölüm, ödül ölçeği yoğunda kalibre) ve Webster yoğun talepte (1,00) "
+         "eğitildi/hesaplandı, yalnızca yoğun talepte test edildi; DQN = 3 eğitim tohumu ortalaması")
+
+
+# ----------------------------------------------------------------------------
+# Eğitim tohumu düzeyinde analiz: her eğitim tohumunun (bağımsız model) değeri = 10 test tohumunun ortalaması.
+# Aynı modelin 10 test koşusu bağımsız sayılmaz; birim = model (n = 5).
+REWARD_SCEN = [("S0_normal", "S0"), ("S1_yogunluk", "S1"), ("S2_tek_kol", "S2"), ("S3_k4", "S3 (k=4)")]
+
+
+def per_model(d, m, r, sc):
+    """Bir (yöntem, ödül, senaryo) için eğitim tohumu başına test tohumu ortalaması (Series, indeks eğitim tohumu)."""
+    g = d[(d.yontem == m) & (d.odul == r) & (d.senaryo == sc)]
+    return g.groupby("egitim_tohumu").ort_toplam_bekleme_sn.mean()
+
+
+def table_ql_median():
+    d = load_summary(per_train_seed=True)
+    rows = []
+    for r in config.RL_REWARDS:
+        row = {L("yontem"): method_label("q_learning", r)}
+        for sc, lab in REWARD_SCEN:
+            v = per_model(d, "q_learning", r, sc)
+            row[lab] = f"{v.median():.1f} [{v.min():.1f}–{v.max():.1f}]" if len(v) else "—"
+        row["Eğitim tohumu başına S0"] = " / ".join(f"{x:.1f}" for x in per_model(d, "q_learning", r, "S0_normal").values)
+        rows.append(row)
+    save(pd.DataFrame(rows), "tablo_ql_medyan",
+         "Q-Learning, ort. toplam bekleme (sn): 5 eğitim tohumunun medyanı [en küçük–en büyük]; her eğitim tohumunun "
+         "değeri 10 test tohumunun (101–110) ortalaması. Ortalama yerine medyan: tohumlar arası dağılım çarpık "
+         "(tek bir kötü tohum ortalamayı çekiyor)")
+
+
+def table_dqn_pressure_s1():
+    """DQN + basınç, S1: eğitim tohumu başına S0/S1 bekleme, bozulma ve toparlanma durumu."""
+    d = load_summary(per_train_seed=True)
+    rows = []
+    for e in sorted(d[(d.yontem == "dqn") & (d.odul == "basinc")].egitim_tohumu.unique()):
+        g1 = d[(d.yontem == "dqn") & (d.odul == "basinc") & (d.egitim_tohumu == e) & (d.senaryo == "S1_yogunluk")]
+        g0 = d[(d.yontem == "dqn") & (d.odul == "basinc") & (d.egitim_tohumu == e) & (d.senaryo == "S0_normal")]
+        g1, g0 = g1.set_index("tohum"), g0.set_index("tohum")
+        common = g1.index.intersection(g0.index)
+        boz = 100 * (g1.loc[common].ort_toplam_bekleme_sn - g0.loc[common].ort_toplam_bekleme_sn) / \
+            g0.loc[common].ort_toplam_bekleme_sn
+        rec = []
+        for t in common:
+            a, b = read_ts("S1_yogunluk", "dqn", "basinc", t, e), read_ts("S0_normal", "dqn", "basinc", t, e)
+            if a is not None and b is not None:
+                rec.append(recovery_time(a, b))
+        rec = np.array(rec)
+        ok = rec[~np.isnan(rec)]
+        rows.append({"Eğitim tohumu": e,
+                     "S0 bekleme (sn)": fmt(g0.ort_toplam_bekleme_sn.mean(), ci95(g0.ort_toplam_bekleme_sn)),
+                     "S1 bekleme (sn)": fmt(g1.ort_toplam_bekleme_sn.mean(), ci95(g1.ort_toplam_bekleme_sn)),
+                     "S1 giremeyen araç": fmt(g1.giremeyen_arac.mean(), ci95(g1.giremeyen_arac), 0),
+                     L("bozulma_yuzde"): fmt(boz.mean(), ci95(boz)),
+                     "Toparlanan test tohumu": f"{len(ok)}/{len(rec)}",
+                     "Toparlanma süresi (sn, toparlananlar)": (fmt(ok.mean(), ci95(ok), 0) if len(ok) > 1
+                                                                 else f"{ok[0]:.0f} (tek tohum)" if len(ok) else "—")})
+    save(pd.DataFrame(rows), "tablo_dqn_basinc_s1",
+         "DQN + basınç ödülü, S1 (tüm kollar ×2, 1200–1500 sn), eğitim tohumu başına; test tohumları 101–110, "
+         "ortalama ± %95 GA; toparlanma tanımı tablo_soklar ile aynı")
+
+
+def table_reward_seed_level():
+    """Ödül karşılaştırması, birim = eğitim tohumu (n=5). Test: tam Mann–Whitney (bağımsız modeller; ödüller arası
+    eğitim tohumu eşleşmesi anlamsız), her (algoritma, senaryo) içinde 3 ödül çifti için Holm."""
+    d = load_summary(per_train_seed=True)
+    rows, tests = [], []
+    for m in ["q_learning", "dqn"]:
+        for sc, lab in REWARD_SCEN:
+            vals = {r: per_model(d, m, r, sc) for r in config.RL_REWARDS}
+            for r in config.RL_REWARDS:
+                v = vals[r]
+                rows.append({L("yontem"): L(m), "Senaryo": lab, "Ödül": L(r), "n": len(v),
+                             "Ortalama [en küçük–en büyük]": f"{v.mean():.1f} [{v.min():.1f}–{v.max():.1f}]",
+                             "Medyan": f"{v.median():.1f}"})
+            pairs = [(a, b) for i, a in enumerate(config.RL_REWARDS) for b in config.RL_REWARDS[i + 1:]]
+            ps = [mannwhitney_exact(vals[a].values, vals[b].values) for a, b in pairs]
+            for (a, b), pr, pa in zip(pairs, ps, holm(ps)):
+                da = vals[a].median() - vals[b].median()
+                tests.append({L("yontem"): L(m), "Senaryo": lab, "Karşılaştırma": f"{L(a)} – {L(b)}",
+                              "Medyan farkı (sn)": f"{da:+.1f}", "p (ham)": round(pr, 3), "p (Holm)": round(pa, 3),
+                              "Anlamlı (p<0,05)": "evet" if pa < 0.05 else "hayır"})
+    save(pd.DataFrame(rows), "tablo_odul_tohum",
+         "Ödül × senaryo, birim = eğitim tohumu (n=5 bağımsız model), değer = 10 test tohumunun ortalaması; ort. "
+         "toplam bekleme (sn)")
+    save(pd.DataFrame(tests), "tablo_odul_testleri",
+         "Ödül çiftleri, birim = eğitim tohumu (n=5 / n=5), tam iki yönlü Mann–Whitney (modeller bağımsız; aynı "
+         "modelin 10 test koşusu ayrı gözlem sayılmaz). Holm: her algoritma × senaryo içinde 3 çift. 5'e 5'te en "
+         "küçük ham p = 2/252 = 0,008, Holm sonrası en küçük 0,024: ancak iki grup tamamen ayrışırsa anlamlı çıkar")
 
 
 if __name__ == "__main__":
@@ -355,5 +465,8 @@ if __name__ == "__main__":
     table_breakpoint(df)
     table_reward_shock()
     table_demand(df)
+    table_ql_median()
+    table_dqn_pressure_s1()
+    table_reward_seed_level()
     table_fairness(df)
     table_training_time()

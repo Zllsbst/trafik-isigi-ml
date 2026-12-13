@@ -1,0 +1,32 @@
+% Ödül × senaryo, birim = eğitim tohumu (n=5 bağımsız model), değer = 10 test tohumunun ortalaması; ort. toplam bekleme (sn)
+% Üreten: src/analysis/make_tables.py
+\begin{tabular}{lrrrrr}
+\toprule
+Yöntem & Senaryo & Ödül & n & Ortalama [en küçük–en büyük] & Medyan \\
+\midrule
+Q-Learning & S0 & bekleme farkı & 5 & 9.4 [7.1–11.5] & 8.8 \\
+Q-Learning & S0 & kuyruk & 5 & 16.0 [7.2–39.2] & 12.0 \\
+Q-Learning & S0 & basınç & 5 & 26.9 [8.2–83.4] & 16.2 \\
+Q-Learning & S1 & bekleme farkı & 5 & 11.6 [9.4–13.7] & 11.7 \\
+Q-Learning & S1 & kuyruk & 5 & 33.6 [9.0–98.5] & 20.6 \\
+Q-Learning & S1 & basınç & 5 & 28.9 [11.8–68.9] & 22.3 \\
+Q-Learning & S2 & bekleme farkı & 5 & 9.5 [7.3–12.0] & 9.0 \\
+Q-Learning & S2 & kuyruk & 5 & 23.4 [7.8–74.0] & 11.7 \\
+Q-Learning & S2 & basınç & 5 & 39.9 [10.1–90.9] & 20.9 \\
+Q-Learning & S3 (k=4) & bekleme farkı & 5 & 10.9 [7.7–14.9] & 11.0 \\
+Q-Learning & S3 (k=4) & kuyruk & 5 & 12.0 [7.9–15.6] & 12.1 \\
+Q-Learning & S3 (k=4) & basınç & 5 & 28.7 [11.3–81.7] & 17.9 \\
+DQN & S0 & bekleme farkı & 5 & 5.4 [4.7–6.6] & 5.2 \\
+DQN & S0 & kuyruk & 5 & 3.6 [3.2–4.5] & 3.4 \\
+DQN & S0 & basınç & 5 & 3.4 [3.2–3.6] & 3.4 \\
+DQN & S1 & bekleme farkı & 5 & 6.7 [6.1–7.5] & 6.2 \\
+DQN & S1 & kuyruk & 5 & 4.9 [4.5–5.6] & 4.8 \\
+DQN & S1 & basınç & 5 & 57.9 [4.8–164.9] & 7.6 \\
+DQN & S2 & bekleme farkı & 5 & 5.8 [5.3–6.9] & 5.6 \\
+DQN & S2 & kuyruk & 5 & 4.2 [3.9–5.0] & 4.0 \\
+DQN & S2 & basınç & 5 & 4.3 [4.0–4.5] & 4.3 \\
+DQN & S3 (k=4) & bekleme farkı & 5 & 6.5 [5.7–8.8] & 5.9 \\
+DQN & S3 (k=4) & kuyruk & 5 & 5.6 [4.0–6.4] & 6.2 \\
+DQN & S3 (k=4) & basınç & 5 & 6.5 [6.3–6.8] & 6.4 \\
+\bottomrule
+\end{tabular}

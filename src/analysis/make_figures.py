@@ -222,6 +222,42 @@ def fig_sensor_breakdown(df):
          "(S0 değeri). y ekseni logaritmik.")
 
 
+REWARD_COLORS = {"basinc": "#CC79A7", "bekleme_farki": "#0072B2", "kuyruk": "#009E73"}
+METHOD_MARKERS = {"sabit_zamanli": "s", "webster": "D", "genetik_algoritma": "P", "kural_tabanli": "^",
+                  "q_learning": "o", "dqn": "X"}
+
+
+def fig_robustness_profile(df):
+    """Dayanıklılık profili: x = S1 bozulma %, y = S3 (k=4) bozulma %; her (yöntem, ödül) bir nokta.
+    Bozulma, aynı test tohumunun S0 sonucuna göre; nokta = test tohumu ortalaması, çubuk = %95 GA."""
+    s0 = df[df.senaryo == "S0_normal"]
+
+    def boz(sc, m, r):
+        a = df[(df.senaryo == sc) & (df.yontem == m) & (df.odul == r)].set_index("tohum").ort_toplam_bekleme_sn
+        b = s0[(s0.yontem == m) & (s0.odul == r)].set_index("tohum").ort_toplam_bekleme_sn
+        c = a.index.intersection(b.index)
+        return 100 * (a[c] - b[c]) / b[c]
+
+    fig, ax = plt.subplots(figsize=(ONE_COL, 2.8))
+    for m, r in method_order(s0):
+        x, y = boz("S1_yogunluk", m, r), boz("S3_k4", m, r)
+        if not len(x) or not len(y):
+            continue
+        col = REWARD_COLORS.get(r, COLORS.get(m, "grey"))
+        ax.errorbar(x.mean(), y.mean(), xerr=ci95(x), yerr=ci95(y), fmt=METHOD_MARKERS.get(m, "o"), color=col,
+                    ms=5, mec="black", mew=0.4, elinewidth=0.6, capsize=1.5, label=method_label(m, r))
+    ax.set_xscale("log")
+    ax.set_xlabel("S1 bozulma (%), log")
+    ax.set_ylabel("S3 (k=4) bozulma (%)")
+    ax.axhline(0, color="grey", lw=0.5, ls=":")
+    ax.legend(frameon=False, fontsize=5, ncol=2, loc="upper left", handletextpad=0.3, columnspacing=0.6)
+    save(fig, "dayaniklilik_profili",
+         "Dayanıklılık profili, test tohumları 101–110: x = S1 (tüm kollar ×2) bozulması, y = S3 (4 şerit sensörü "
+         "bozuk, şeritler tohumdan rastgele) bozulması; bozulma = (şoklu − S0) / S0, aynı yöntem ve tohum, ort. toplam "
+         "bekleme. İşaret = yöntem, renk = ödül tanımı (Q-Learning/DQN; 5 eğitim tohumunun ortalaması), çubuk = %95 GA. "
+         "Sabit, Webster ve GA sensör kullanmaz: S3 bozulması 0. Sol alt köşe = iki şoka da dayanıklı.")
+
+
 if __name__ == "__main__":
     df = load_summary()
     fig_comparison(df, "ort_toplam_bekleme_sn")
@@ -231,4 +267,5 @@ if __name__ == "__main__":
     fig_ga_convergence()
     fig_fairness(df)
     fig_sensor_breakdown(df)
+    fig_robustness_profile(df)
     write_readme()

@@ -9,6 +9,8 @@ _L = {
         # ödüller
         "bekleme_farki": "bekleme farkı", "kuyruk": "kuyruk", "basinc": "basınç", "-": "",
         "webster": "Webster", "rastgele": "Rastgele",
+        "webster_yogun": "Webster (yoğunda hesaplandı)", "genetik_algoritma_yogun": "Genetik algoritma (yoğunda eğitildi)",
+        "dqn_yogun": "DQN (yoğunda eğitildi)",
         # senaryolar
         "S0_normal": "S0 Normal", "S1_yogunluk": "S1 Yoğunluk ×2", "S2_tek_kol": "S2 Tek kol ×3",
         "S0_az": "S0 Az talep", "S0_yogun": "S0 Yoğun talep",
@@ -37,6 +39,8 @@ _L = {
         "genetik_algoritma": "Genetic algorithm", "q_learning": "Q-Learning", "dqn": "DQN",
         "bekleme_farki": "wait diff.", "kuyruk": "queue", "basinc": "pressure", "-": "",
         "webster": "Webster", "rastgele": "Random",
+        "webster_yogun": "Webster (computed for high demand)", "genetik_algoritma_yogun": "Genetic algorithm (trained on high demand)",
+        "dqn_yogun": "DQN (trained on high demand)",
         "S0_normal": "S0 Normal", "S1_yogunluk": "S1 Surge ×2", "S2_tek_kol": "S2 One arm ×3",
         "S0_az": "S0 Low demand", "S0_yogun": "S0 High demand",
         **{f"S3_k{k}": f"S3 Sensor fault ({k} lanes)" for k in (1, 2, 3, 4, 6, 8)},

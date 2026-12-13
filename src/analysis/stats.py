@@ -59,6 +59,23 @@ def _rank(a):
     return ranks
 
 
+def mannwhitney_exact(a, b) -> float:
+    """İki bağımsız küçük örnek için tam (permütasyon) Mann–Whitney testi, iki yönlü.
+    Bütün C(n1+n2, n1) ayrım sayılır; istatistik = a grubunun sıra toplamı."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    pooled = np.concatenate([a, b])
+    ranks = _rank(pooled)
+    n1, n = len(a), len(pooled)
+    mid = n1 * (n + 1) / 2
+    obs = abs(ranks[:n1].sum() - mid)
+    count = total = 0
+    for idx in itertools.combinations(range(n), n1):
+        total += 1
+        if abs(ranks[list(idx)].sum() - mid) >= obs - 1e-9:
+            count += 1
+    return count / total
+
+
 def holm(pvals) -> list:
     """Holm–Bonferroni düzeltmesi: düzeltilmiş p değerleri (aynı sırada). NaN'lar dokunulmadan kalır."""
     p = np.asarray(pvals, dtype=float)
