@@ -23,10 +23,10 @@ from analysis.stats import ci95  # noqa: E402
 ONE_COL, TWO_COL = 3.5, 7.16  # IEEE sütun genişliği (inç)
 OUT = config.FIGURES_DIR
 # Renk körü dostu Okabe–Ito paleti; her yöntemin rengi bütün grafiklerde aynı
-COLORS = {"sabit_zamanli": "#000000", "genetik_algoritma": "#E69F00", "kural_tabanli": "#56B4E9",
-          "q_learning": "#009E73", "dqn": "#D55E00"}
-REWARD_STYLE = {"-": "-", "diff-waiting-time": "-", "queue": "--", "pressure": ":"}
-REWARD_HATCH = {"-": "", "diff-waiting-time": "", "queue": "//", "pressure": ".."}
+COLORS = {"sabit_zamanli": "#000000", "webster": "#999999", "genetik_algoritma": "#E69F00",
+          "kural_tabanli": "#56B4E9", "q_learning": "#009E73", "dqn": "#D55E00"}
+REWARD_STYLE = {"-": "-", "bekleme_farki": "-", "kuyruk": "--", "basinc": ":"}
+REWARD_HATCH = {"-": "", "bekleme_farki": "", "kuyruk": "//", "basinc": ".."}
 
 plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "legend.fontsize": 7, "xtick.labelsize": 7,
                      "ytick.labelsize": 7, "pdf.fonttype": 42, "axes.spines.top": False,
@@ -111,27 +111,35 @@ def fig_shock_timeseries(df):
          f"gri bant = şok aralığı {config.SHOCK_START}–{config.SHOCK_END} sn; RL için S0'daki en iyi ödül.")
 
 
-def fig_learning_curves(window=10):
-    files = [p for p in sorted((config.RESULTS_DIR / "learning").glob("*.csv")) if "_duman" not in p.stem]
+def fig_learning_curves():
+    """Öğrenme eğrisi: 10 bölümde bir yapılan açgözlü değerlendirmeler (ε = 0, eğitim tohumu RL_EVAL_SEED).
+    Çizgi = 3 eğitim tohumunun ortalaması, gölge = en küçük–en büyük."""
+    files = [p for p in sorted((config.RESULTS_DIR / "learning").glob("*_deger.csv")) if "_duman" not in p.stem]
     if not files:
         return
-    fig, axes = plt.subplots(1, 2, figsize=(TWO_COL, 2.2), sharey=True)
+    rows = []
     for p in files:
-        algo, reward = p.stem.split("_", 1)
-        m = "q_learning" if algo == "qlearning" else "dqn"
-        ax = axes[0] if m == "q_learning" else axes[1]
+        algo, rest = p.stem.split("_", 1)            # q_kuyruk_0_deger / dqn_bekleme_farki_1_deger
+        reward, seed = rest[:-len("_deger")].rsplit("_", 1)
         c = pd.read_csv(p)
-        y = c.ort_toplam_bekleme_sn.rolling(window, min_periods=1).mean()
-        ax.plot(c.bolum, y, ls=REWARD_STYLE.get(reward, "-"), color=COLORS[m], lw=1, label=L(reward))
+        c["yontem"] = "q_learning" if algo == "q" else "dqn"
+        c["odul"], c["egitim_tohumu"] = reward, seed
+        rows.append(c)
+    d = pd.concat(rows)
+    fig, axes = plt.subplots(1, 2, figsize=(TWO_COL, 2.2), sharey=True)
+    for ax, m in zip(axes, ["q_learning", "dqn"]):
+        for r, g in d[d.yontem == m].groupby("odul"):
+            st = g.groupby("bolum").ort_toplam_bekleme_sn.agg(["mean", "min", "max"])
+            ax.plot(st.index, st["mean"], ls=REWARD_STYLE.get(r, "-"), color=COLORS[m], lw=1, label=L(r))
+            ax.fill_between(st.index, st["min"], st["max"], color=COLORS[m], alpha=0.12, lw=0)
         ax.set_title(L(m), fontsize=8)
         ax.set_xlabel(L("bolum"))
-    axes[0].set_ylabel(L("ort_toplam_bekleme_sn"))
-    for ax in axes:
         ax.legend(frameon=False)
+    axes[0].set_ylabel(L("ort_toplam_bekleme_sn"))
     save(fig, "ogrenme_egrileri",
-         f"Eğitim (tohumlar {seeds_txt(config.TRAIN_SEEDS)} sırayla), {window} bölümlük kayan ortalama; "
-         "ε ilk %80 bölümde 1.0→0.05.")
-
+         f"Açgözlü değerlendirme (ε = 0) her {config.RL_EVAL_EVERY} bölümde, eğitim tohumu {config.RL_EVAL_SEED}; "
+         "çizgi = 3 bağımsız eğitimin ortalaması, gölge = en küçük–en büyük; "
+         f"Q-Learning ε ilk %{int(100 * config.QL_EPS_DECAY_FRAC)} bölümde, DQN ilk %{int(100 * config.DQN_EPS_DECAY_FRAC)} adımda 1.0→0.05.")
 
 def fig_ga_convergence():
     p = config.RESULTS_DIR / "ga_yakinsama.csv"

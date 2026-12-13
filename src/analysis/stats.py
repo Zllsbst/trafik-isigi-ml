@@ -57,3 +57,16 @@ def _rank(a):
         ranks[order[i:j + 1]] = (i + j) / 2 + 1
         i = j + 1
     return ranks
+
+
+def holm(pvals) -> list:
+    """Holm–Bonferroni düzeltmesi: düzeltilmiş p değerleri (aynı sırada). NaN'lar dokunulmadan kalır."""
+    p = np.asarray(pvals, dtype=float)
+    idx = [i for i in np.argsort(p) if not np.isnan(p[i])]
+    m = len(idx)
+    out = p.copy()
+    running = 0.0
+    for k, i in enumerate(idx):
+        running = max(running, min(1.0, (m - k) * p[i]))
+        out[i] = running
+    return out.tolist()

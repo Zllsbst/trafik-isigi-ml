@@ -18,6 +18,7 @@ Kavşaktan bağımsızdır: kollar, şeritler ve faz sayısı ortamdan okunur.
 from __future__ import annotations
 
 import json
+import random
 import subprocess
 import time
 import xml.etree.ElementTree as ET
@@ -234,7 +235,7 @@ def run_episode(controller, seed: int, scenario: str = "S0_normal", reward: str 
     if scale is None:
         scale = config.DEMAND_SCALES[spec.get("talep", "normal")]
 
-    env = SumoEnvironment(
+    env_kwargs = dict(
         net_file=str(config.NET_FILE),
         route_file=str(route),
         single_agent=True,
@@ -250,9 +251,8 @@ def run_episode(controller, seed: int, scenario: str = "S0_normal", reward: str 
         ),
         **extra,
     )
-
     t0 = time.perf_counter()
-    obs, info = env.reset()
+    env, obs, info = start_env(env_kwargs, rid)
     ts_id = env.ts_ids[0]
     red = RedTimer(env.sumo, ts_id)
 
@@ -330,6 +330,48 @@ def run_episode(controller, seed: int, scenario: str = "S0_normal", reward: str 
 def _job(args):
     controller, kwargs = args
     return run_episode(controller, **kwargs)
+
+
+START_ATTEMPTS = 3  # SUMO'ya bağlanma denemesi (her denemede yeni boş port)
+
+
+def _log_error(msg: str):
+    logs = config.RESULTS_DIR / "logs"
+    logs.mkdir(parents=True, exist_ok=True)
+    with open(logs / "kosu_hatalari.log", "a", encoding="utf-8") as f:
+        f.write(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] {msg}\n")
+
+
+def start_env(env_kwargs: dict, rid: str):
+    """SUMO'yu başlatır ve bağlanır; bağlantı kurulamazsa en fazla START_ATTEMPTS kez yeniden dener.
+
+    Port: TraCI her denemede işletim sisteminden boş bir port ister (sumolib getFreeSocketPort, port 0'a
+    bağlanıp OS'nin verdiği rastgele boş port). Aynı port üzerinde TraCI zaten ~60 sn bekler ("Could not
+    connect ... Retrying" satırları: SUMO yük altında portu geç açıyor). Bu fonksiyon onun üstüne, deneme
+    tamamen başarısız olursa yeni SUMO süreci + yeni port ile tekrar dener. Yalnızca başlangıçta yeniden
+    denenir (henüz hiçbir adım/öğrenme yapılmamıştır). Üç deneme de başarısız olursa hata fırlatılır:
+    sessizce geçilmez, sahte bir sonuç yazılmaz.
+    """
+    import traci
+    last = None
+    for attempt in range(1, START_ATTEMPTS + 1):
+        env = None
+        try:
+            env = SumoEnvironment(**env_kwargs)
+            obs, info = env.reset()
+            if attempt > 1:
+                _log_error(f"{rid}: {attempt}. denemede bağlandı")
+            return env, obs, info
+        except (traci.exceptions.TraCIException, traci.exceptions.FatalTraCIError, OSError) as e:
+            last = e
+            _log_error(f"{rid}: SUMO bağlantısı başarısız (deneme {attempt}/{START_ATTEMPTS}): {e!r}")
+            try:
+                if env is not None:
+                    env.close()
+            except Exception:  # noqa: BLE001
+                pass
+            time.sleep(2 * attempt + random.random())
+    raise RuntimeError(f"{rid}: SUMO'ya {START_ATTEMPTS} denemede bağlanılamadı, son hata: {last!r}")
 
 
 def _safe_job(args):

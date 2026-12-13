@@ -7,10 +7,12 @@ _L = {
         "sabit_zamanli": "Sabit zamanlı", "kural_tabanli": "Kural tabanlı",
         "genetik_algoritma": "Genetik algoritma", "q_learning": "Q-Learning", "dqn": "DQN",
         # ödüller
-        "diff-waiting-time": "bekleme farkı", "queue": "kuyruk", "pressure": "basınç", "-": "",
+        "bekleme_farki": "bekleme farkı", "kuyruk": "kuyruk", "basinc": "basınç", "-": "",
+        "webster": "Webster", "rastgele": "Rastgele",
         # senaryolar
         "S0_normal": "S0 Normal", "S1_yogunluk": "S1 Yoğunluk ×2", "S2_tek_kol": "S2 Tek kol ×3",
-        "S3_sensor": "S3 Sensör arızası",
+        "S3_k2": "S3 Sensör arızası (2 şerit)", "S3_k4": "S3 Sensör arızası (4 şerit)",
+        "S3_k8": "S3 Sensör arızası (8 şerit)",
         # ölçütler
         "ort_toplam_bekleme_sn": "Ort. toplam bekleme (sn)", "ort_bekleme_sn": "Ort. bekleme, bitirenler (sn)",
         "ort_zaman_kaybi_sn": "Ort. zaman kaybı (sn)", "gecen_arac": "Geçen araç",
@@ -31,9 +33,11 @@ _L = {
     "en": {
         "sabit_zamanli": "Fixed-time", "kural_tabanli": "Rule-based",
         "genetik_algoritma": "Genetic algorithm", "q_learning": "Q-Learning", "dqn": "DQN",
-        "diff-waiting-time": "wait diff.", "queue": "queue", "pressure": "pressure", "-": "",
+        "bekleme_farki": "wait diff.", "kuyruk": "queue", "basinc": "pressure", "-": "",
+        "webster": "Webster", "rastgele": "Random",
         "S0_normal": "S0 Normal", "S1_yogunluk": "S1 Surge ×2", "S2_tek_kol": "S2 One arm ×3",
-        "S3_sensor": "S3 Sensor fault",
+        "S3_k2": "S3 Sensor fault (2 lanes)", "S3_k4": "S3 Sensor fault (4 lanes)",
+        "S3_k8": "S3 Sensor fault (8 lanes)",
         "ort_toplam_bekleme_sn": "Mean total delay (s)", "ort_bekleme_sn": "Mean waiting, finished (s)",
         "ort_zaman_kaybi_sn": "Mean time loss (s)", "gecen_arac": "Throughput (veh)",
         "giremeyen_arac": "Vehicles not inserted", "ort_duran_arac": "Mean halted vehicles",

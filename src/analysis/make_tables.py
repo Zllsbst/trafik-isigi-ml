@@ -2,10 +2,14 @@
 
 Çalıştırma (proje kökünden): .\\.venv\\Scripts\\python.exe src\\analysis\\make_tables.py
 Çıktı: paper/tables/*.csv ve *.tex
-  tablo_s0_karsilastirma   S0'da yöntemler: ortalama ± %95 GA, baz yönteme göre değişim, Wilcoxon p
-  tablo_soklar             S1–S3: zirve kuyruk, bozulma %, toparlanma süresi, şok alanı
+  tablo_s0_karsilastirma   S0'da yöntemler: ortalama ± %95 GA; sabit ve Webster'a göre % değişim,
+                           eşleştirilmiş Wilcoxon p (Holm düzeltmeli, her baz için ayrı aile)
+  tablo_soklar             S1, S2, S3_k*: zirve kuyruk, bozulma %, toparlanma süresi (sansürlü), şok alanı
+  tablo_egitim_tohumu      Q-Learning/DQN: her bağımsız eğitim tohumunun S0 sonucu (eğitim değişkenliği)
   tablo_adalet             S0'da kol başına ort. toplam bekleme ve en uzun kırmızı
   tablo_egitim_suresi      GA, Q-Learning ve DQN eğitim süreleri
+Şartname bölüm 9. Q-Learning/DQN satırları: her test tohumunda 3 eğitim tohumu modelinin ortalaması
+(eşleştirme test tohumu üzerinden). Rastgele politika tablolara girmez (yalnızca sağlık kontrolü).
 """
 import json
 import sys
@@ -17,27 +21,42 @@ import config  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from analysis.labels import L, method_label  # noqa: E402
-from analysis.stats import ci95, wilcoxon_exact  # noqa: E402
+from analysis.stats import ci95, holm, wilcoxon_exact  # noqa: E402
 
 BASELINE = "sabit_zamanli"
+BASELINES = ["sabit_zamanli", "webster"]
+RECOVERY_HOLD_S = 60    # toparlanma: 60 sn kayan ortalama ...
+RECOVERY_RATIO = 1.10   # ... aynı tohumun normal ortalamasının %110'u altında, 60 sn boyunca kalmalı
 MAIN_METRICS = ["ort_toplam_bekleme_sn", "ort_bekleme_sn", "gecen_arac", "giremeyen_arac",
                 "ort_duran_arac", "toplam_co2_mg", "kol_bekleme_farki_sn", "max_kirmizi_sn"]
 TS_DIR = config.RESULTS_DIR / "timeseries"
 OUT = config.TABLES_DIR
 
 
-def load_summary():
+def load_summary(per_train_seed=False):
+    """Test tohumlarındaki sonuçlar. per_train_seed=False: RL'de eğitim tohumları test tohumu başına ortalanır."""
     df = pd.read_csv(config.RESULTS_DIR / "summary_all.csv")
-    df = df[df.tohum.isin(config.TEST_SEEDS)]  # yalnızca test tohumları
+    df = df[df.tohum.isin(config.TEST_SEEDS) & (df.yontem != "rastgele")]
     df["odul"] = df["odul"].fillna("-")
+    df["egitim_tohumu"] = df.get("egitim_tohumu", "-")
+    df["egitim_tohumu"] = df["egitim_tohumu"].fillna("-").astype(str)
+    if "kopya_S0" not in df:
+        df["kopya_S0"] = False
     for c in ("toplam_co2_mg", "toplam_yakit_mg"):
         if c in df:
             df[c] = df[c] / 1e6  # mg -> kg
-    return df
+    if per_train_seed:
+        return df
+    num = df.select_dtypes("number").columns.difference(["tohum"])
+    keys = ["senaryo", "yontem", "odul", "tohum"]
+    agg = df.groupby(keys)[list(num)].mean().reset_index()
+    agg["kopya_S0"] = df.groupby(keys)["kopya_S0"].first().values
+    agg["n_egitim"] = df.groupby(keys).size().values
+    return agg
 
 
 def method_order(df):
-    order = ["sabit_zamanli", "genetik_algoritma", "kural_tabanli", "q_learning", "dqn"]
+    order = ["sabit_zamanli", "webster", "genetik_algoritma", "kural_tabanli", "q_learning", "dqn"]
     keys = df[["yontem", "odul"]].drop_duplicates()
     keys["o"] = keys.yontem.map({m: i for i, m in enumerate(order)}).fillna(99)
     return [tuple(x) for x in keys.sort_values(["o", "odul"])[["yontem", "odul"]].values]
@@ -59,69 +78,116 @@ def save(table: pd.DataFrame, name: str, caption: str):
 # ----------------------------------------------------------------------------
 def table_s0(df):
     s0 = df[df.senaryo == "S0_normal"]
-    base = s0[s0.yontem == BASELINE].set_index("tohum")
-    rows = []
-    for m, r in method_order(s0):
-        g = s0[(s0.yontem == m) & (s0.odul == r)].set_index("tohum")
-        row = {L("yontem"): method_label(m, r)}
+    keys = method_order(s0)
+    rows = [{L("yontem"): method_label(m, r)} for m, r in keys]
+    for row, (m, r) in zip(rows, keys):
+        g = s0[(s0.yontem == m) & (s0.odul == r)]
         for c in MAIN_METRICS:
             row[L(c)] = fmt(g[c].mean(), ci95(g[c]), 2 if c == "toplam_co2_mg" else 1)
-        if m != BASELINE and len(base):
+    for b in BASELINES:
+        base = s0[s0.yontem == b].set_index("tohum")
+        pvals = []
+        for row, (m, r) in zip(rows, keys):
+            g = s0[(s0.yontem == m) & (s0.odul == r)].set_index("tohum")
+            if m == b or base.empty:
+                row[f"{L(b)}: değişim (%)"] = "—"
+                pvals.append(np.nan)
+                continue
             common = g.index.intersection(base.index)
             d = g.loc[common, "ort_toplam_bekleme_sn"] - base.loc[common, "ort_toplam_bekleme_sn"]
-            row[L("degisim")] = f"{100 * d.mean() / base.loc[common, 'ort_toplam_bekleme_sn'].mean():+.1f}"
-            row[L("p")] = f"{wilcoxon_exact(d.values):.3f}"
-        else:
-            row[L("degisim")], row[L("p")] = "—", "—"
-        rows.append(row)
+            row[f"{L(b)}: değişim (%)"] = f"{100 * d.mean() / base.loc[common, 'ort_toplam_bekleme_sn'].mean():+.1f}"
+            pvals.append(wilcoxon_exact(d.values))
+        for row, p_raw, p_adj in zip(rows, pvals, holm(pvals)):
+            row[f"{L(b)}: p (Holm)"] = "—" if np.isnan(p_raw) else f"{p_adj:.3f}"
     seeds = sorted(s0.tohum.unique())
     save(pd.DataFrame(rows), "tablo_s0_karsilastirma",
-         f"S0 normal, test tohumları {seeds[0]}–{seeds[-1]} (n={len(seeds)}); değişim ve p ort. toplam bekleme için")
+         f"S0 normal, test tohumları {seeds[0]}–{seeds[-1]} (n={len(seeds)}); değişim ve p ort. toplam bekleme için; "
+         "eşleştirilmiş tam Wilcoxon, her baz yöntem için Holm düzeltmesi; Q-Learning/DQN = 3 eğitim tohumu ortalaması")
+
+
+def table_train_seeds():
+    """Şartname 9: eğitim tohumları arasındaki değişkenlik (S0, test tohumları)."""
+    d = load_summary(per_train_seed=True)
+    d = d[(d.senaryo == "S0_normal") & d.yontem.isin(["q_learning", "dqn"])]
+    if d.empty:
+        return
+    rows = []
+    for (m, r, e), g in d.groupby(["yontem", "odul", "egitim_tohumu"]):
+        rows.append({L("yontem"): method_label(m, r), "Eğitim tohumu": e,
+                     L("ort_toplam_bekleme_sn"): fmt(g.ort_toplam_bekleme_sn.mean(), ci95(g.ort_toplam_bekleme_sn)),
+                     L("gecen_arac"): fmt(g.gecen_arac.mean(), ci95(g.gecen_arac), 0), "n": len(g)})
+    save(pd.DataFrame(rows), "tablo_egitim_tohumu",
+         "S0 normal, test tohumları; her bağımsız eğitim tohumunun modeli ayrı (eğitim değişkenliği)")
 
 
 # ----------------------------------------------------------------------------
-def recovery_time(shock: pd.DataFrame, normal: pd.DataFrame, window_s=60) -> float:
-    """Şok bittikten sonra duran araç sayısının normal seviyenin %10 yakınına dönme süresi (sn).
-
-    İki seri 60 sn'lik kayan ortalama ile yumuşatılır (5 sn'lik adımlar gürültülü).
-    Koşul: şoklu ≤ 1.1 × normal + 1 araç. Hiç sağlanmazsa NaN (toparlanmadı).
-    """
-    k = max(1, int(window_s / (shock.t.iloc[1] - shock.t.iloc[0])))
+def recovery_time(shock: pd.DataFrame, normal: pd.DataFrame) -> float:
+    """Şartname 9: şok bittikten sonra, duran araç sayısının 60 sn kayan ortalaması, aynı tohumun normal
+    koşusunun ortalamasının %110'unun altına iner ve 60 sn boyunca orada kalırsa toparlanmış sayılır.
+    Dönen değer: şok bitişinden bu 60 sn'lik dönemin başına kadar geçen süre (sn).
+    Simülasyon bitene kadar sağlanmazsa NaN (sansürlü: "toparlanmadı")."""
+    dt = shock.t.iloc[1] - shock.t.iloc[0]
+    k = max(1, int(RECOVERY_HOLD_S / dt))
     a = shock.set_index("t").duran_arac.rolling(k, min_periods=1).mean()
-    b = normal.set_index("t").duran_arac.rolling(k, min_periods=1).mean()
-    after = a.index[a.index >= config.SHOCK_END]
-    ok = [t for t in after if a[t] <= 1.1 * b.get(t, np.nan) + 1]
-    return float(ok[0] - config.SHOCK_END) if ok else float("nan")
+    limit = RECOVERY_RATIO * normal.duran_arac.mean()
+    after = a[a.index >= config.SHOCK_END]
+    ok = (after <= limit).values
+    for i in range(len(ok) - k + 1):
+        if ok[i:i + k].all():
+            return float(after.index[i] - config.SHOCK_END)
+    return float("nan")
 
 
-def read_ts(scenario, m, r, seed):
-    p = TS_DIR / f"{scenario}__{m}__{r}__{seed}.csv"
-    return pd.read_csv(p) if p.exists() else None
+def _ts_path(scenario, m, r, seed, e=None):
+    return TS_DIR / (f"{scenario}__{m}__{r}__{seed}" + (f"__e{e}" if e not in (None, "-") else "") + ".csv")
+
+
+def read_ts(scenario, m, r, seed, e=None):
+    """Zaman serisi. RL'de e verilmezse eğitim tohumlarının ortalaması alınır."""
+    p = _ts_path(scenario, m, r, seed, e)
+    if p.exists():
+        return pd.read_csv(p)
+    if e is None:
+        parts = [pd.read_csv(q) for q in sorted(TS_DIR.glob(f"{scenario}__{m}__{r}__{seed}__e*.csv"))]
+        if parts:
+            out = parts[0].copy()
+            out["duran_arac"] = np.mean([x.duran_arac.values for x in parts], axis=0)
+            return out
+    return None
 
 
 def table_shocks(df):
     s0 = df[df.senaryo == "S0_normal"]
     rows = []
+    full = load_summary(per_train_seed=True)
     for sc in [s for s in config.SCENARIOS if s != "S0_normal"]:
         d = df[df.senaryo == sc]
         if d.empty:
             continue
         for m, r in method_order(d):
+            kopya = bool(d[(d.yontem == m) & (d.odul == r)].kopya_S0.any())
             g = d[(d.yontem == m) & (d.odul == r)].set_index("tohum")
             n = s0[(s0.yontem == m) & (s0.odul == r)].set_index("tohum")
             common = g.index.intersection(n.index)
             bozulma = 100 * (g.loc[common, "ort_toplam_bekleme_sn"] - n.loc[common, "ort_toplam_bekleme_sn"]) \
                 / n.loc[common, "ort_toplam_bekleme_sn"]
             rec = []
-            for s in common:
-                a, b = read_ts(sc, m, r, s), read_ts("S0_normal", m, r, s)
-                if a is not None and b is not None:
+            runs = full[(full.senaryo == sc) & (full.yontem == m) & (full.odul == r)]
+            for _, x in runs.iterrows():  # RL'de her (test tohumu, eğitim tohumu) koşusu ayrı
+                a = read_ts(sc, m, r, x.tohum, x.egitim_tohumu)
+                b = read_ts("S0_normal", m, r, x.tohum, x.egitim_tohumu)
+                if a is not None and b is not None and not kopya:
                     rec.append(recovery_time(a, b))
             rec = np.array(rec)
             n_fail = int(np.isnan(rec).sum())
-            rec_txt = fmt(np.nanmean(rec), ci95(rec), 0) if len(rec) and n_fail < len(rec) else L("toparlanmadi")
-            if n_fail and n_fail < len(rec):
-                rec_txt += f" ({n_fail}/{len(rec)} {L('toparlanmadi')})"
+            if kopya:
+                rec_txt = "— (sensör kullanmaz, S0 kopyası)"
+            elif not len(rec):
+                rec_txt = "—"
+            elif n_fail == len(rec):
+                rec_txt = f"{L('toparlanmadi')} ({n_fail}/{len(rec)} sansürlü)"
+            else:
+                rec_txt = fmt(np.nanmean(rec), ci95(rec), 0) + (f" ({n_fail}/{len(rec)} sansürlü)" if n_fail else "")
             rows.append({
                 "Senaryo": L(sc), L("yontem"): method_label(m, r),
                 L("zirve_kuyruk_sok"): fmt(g.zirve_kuyruk_sok.mean(), ci95(g.zirve_kuyruk_sok)),
@@ -132,7 +198,8 @@ def table_shocks(df):
     if rows:
         save(pd.DataFrame(rows), "tablo_soklar",
              f"Şok senaryoları, şok aralığı {config.SHOCK_START}–{config.SHOCK_END} sn; bozulma = (şoklu − S0) / S0, "
-             "aynı yöntem ve tohum, ort. toplam bekleme")
+             "aynı yöntem ve tohum, ort. toplam bekleme; toparlanma: duran araç 60 sn kayan ortalaması aynı tohumun "
+             "S0 ortalamasının %110'u altında 60 sn kalana dek geçen süre, sağlanmazsa sansürlü (ortalamaya girmez)")
 
 
 # ----------------------------------------------------------------------------
@@ -162,13 +229,13 @@ def table_training_time():
         d = json.loads(ga.read_text(encoding="utf-8"))
         rows.append({L("yontem"): L("genetik_algoritma"), L("egitim_suresi_dk"): d["sure_dk"],
                      "Simülasyon": d["farkli_birey_sayisi"] * len(d["uygunluk_tohumlari"])})
-    for p in sorted((config.RESULTS_DIR / "learning").glob("*.csv")):
+    for p in sorted(config.MODELS_DIR.glob("*_egitim_durumu.json")):
         if "_duman" in p.stem:
             continue
-        algo, reward = p.stem.split("_", 1)
-        c = pd.read_csv(p)
-        rows.append({L("yontem"): method_label("q_learning" if algo == "qlearning" else "dqn", reward),
-                     L("egitim_suresi_dk"): round(c.sure_sn.sum() / 60, 1), "Simülasyon": len(c)})
+        d = json.loads(p.read_text(encoding="utf-8"))
+        m = "q_learning" if d["algo"] == "qlearning" else "dqn"
+        rows.append({L("yontem"): method_label(m, d["odul"]) + f", tohum {d.get('egitim_tohumu', '-')}",
+                     L("egitim_suresi_dk"): d["sure_dk"], "Simülasyon": d["bolum"]})
     if rows:
         save(pd.DataFrame(rows), "tablo_egitim_suresi",
              "Eğitim süresi (duvar saati; paralel koşulduğu için süreç başına süre), simülasyon sayısı")
@@ -178,5 +245,6 @@ if __name__ == "__main__":
     df = load_summary()
     table_s0(df)
     table_shocks(df)
+    table_train_seeds()
     table_fairness(df)
     table_training_time()
