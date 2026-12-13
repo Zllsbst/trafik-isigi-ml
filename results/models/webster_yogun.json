@@ -1,0 +1,81 @@
+{
+ "talep": "yogun",
+ "talep_olcegi": 1.0,
+ "olcum_tohumlari": [
+  1,
+  2
+ ],
+ "doygun_akis_arac_sn": {
+  "e_t_0": 0.49,
+  "e_t_1": 0.31,
+  "n_t_0": 0.49,
+  "n_t_1": 0.31,
+  "s_t_0": 0.49,
+  "s_t_1": 0.31,
+  "w_t_0": 0.49,
+  "w_t_1": 0.31
+ },
+ "doygun_akis_arac_sa": {
+  "e_t_0": 1763,
+  "e_t_1": 1115,
+  "n_t_0": 1763,
+  "n_t_1": 1115,
+  "s_t_0": 1763,
+  "s_t_1": 1115,
+  "w_t_0": 1763,
+  "w_t_1": 1115
+ },
+ "olcum_ozeti": {
+  "serit_0": {
+   "doygun_yesil_sayisi": 164,
+   "olcum_suresi_sn": 5248.0,
+   "gecen_arac": 2570.0
+  },
+  "serit_1": {
+   "doygun_yesil_sayisi": 164,
+   "olcum_suresi_sn": 820.0,
+   "gecen_arac": 254.0
+  }
+ },
+ "faz_kayip_sn": [
+  0.96,
+  -0.23,
+  0.96,
+  -0.23
+ ],
+ "akim_arac_sa": {
+  "n_t_0": 700.0,
+  "n_t_1": 300.0,
+  "s_t_1": 300.0,
+  "s_t_0": 700.0,
+  "e_t_0": 200.0,
+  "e_t_1": 50.0,
+  "w_t_1": 50.0,
+  "w_t_0": 200.0
+ },
+ "y": [
+  0.397,
+  0.269,
+  0.113,
+  0.045
+ ],
+ "Y": 0.824,
+ "L": 1.46,
+ "doygun_mu": false,
+ "C0_formul": 40.9,
+ "C_kurulabilir_alt_sinir": 28.0,
+ "C_kullanilan": 40.9,
+ "etkin_yesil_sn": [
+  19.0,
+  12.9,
+  5.4,
+  2.1
+ ],
+ "yesil_sureler_sn": [
+  18,
+  11,
+  5,
+  5
+ ],
+ "cevrim_sn": 47.0
+}

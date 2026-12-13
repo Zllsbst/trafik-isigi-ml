@@ -94,6 +94,18 @@ QL_BINS_FILE = RESULTS_DIR / "kalibrasyon" / "ql_kutu_esikleri.json"
 # DQN ödül ölçeği: aynı kalibrasyon koşusundan, her ödül için adım başı |ödül| ortalaması.
 DQN_REWARD_SCALE_FILE = RESULTS_DIR / "kalibrasyon" / "dqn_odul_olcegi.json"
 
+
+# Ek deney (opsiyonel, 2026-12-13): GA ve DQN'i yoğun talepte eğitmek için. Ortam değişkeni
+# EGITIM_TALEBI=yogun verilirse ga_train / train_rl / calibrate_obs yoğun talepte (S0_yogun) çalışır;
+# çıktı adlarına "_yogun" eklenir, normal talep modellerine dokunulmaz. Varsayılan: normal.
+import os as _os
+TRAIN_DEMAND = _os.environ.get("EGITIM_TALEBI", "normal")
+assert TRAIN_DEMAND in DEMAND_SCALES
+TRAIN_SCENARIO = f"S0_{TRAIN_DEMAND}"
+TRAIN_SUFFIX = "" if TRAIN_DEMAND == "normal" else f"_{TRAIN_DEMAND}"
+if TRAIN_SUFFIX:
+    DQN_REWARD_SCALE_FILE = RESULTS_DIR / "kalibrasyon" / f"dqn_odul_olcegi{TRAIN_SUFFIX}.json"
+
 # --- Şok senaryoları (yalnızca test) ---
 # Ayrıntılar CLAUDE.md "Senaryolar" bölümünde. Uygulama: src/scenarios.py ve runner.py.
 SHOCK_START = 1200  # sn

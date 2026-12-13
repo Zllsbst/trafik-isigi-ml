@@ -87,6 +87,38 @@ def build_controllers(methods):
     return out
 
 
+YOGUN_SEEDS = [1, 2, 3]  # yoğun talepte eğitilen DQN tohumları (ek deney)
+
+
+def build_heavy_controllers():
+    """Ek deney: yoğun talepte eğitilmiş / hesaplanmış GA, Webster ve DQN (3 ödül × 3 tohum).
+    Adları "_yogun" ile biter; yalnızca S0_yogun'da test edilir."""
+    from agents.ga import GAFixedController
+    out = []
+    for fname, key, name in [("webster_yogun.json", "yesil_sureler_sn", "webster_yogun"),
+                             ("ga_yogun_best.json", "en_iyi_birey", "genetik_algoritma_yogun")]:
+        p = config.MODELS_DIR / fname
+        if p.exists():
+            out.append((name, GAFixedController(json.loads(p.read_text(encoding="utf-8"))[key], name=name), "-"))
+        else:
+            print("ATLANDI: yok", p, flush=True)
+    from agents.dqn import DQNAgent
+    for reward in config.RL_REWARDS:
+        for seed in YOGUN_SEEDS:
+            p = config.MODELS_DIR / f"dqn_yogun_{reward}_{seed}.pt"
+            st = config.MODELS_DIR / f"dqn_yogun_{reward}_{seed}_egitim_durumu.json"
+            if not p.exists() or not st.exists():
+                print("ATLANDI: model yok", p, flush=True)
+                continue
+            agent = DQNAgent(seed=seed)
+            agent.load(p)
+            agent.name = "dqn_yogun"
+            agent.training, agent.epsilon = False, 0.0
+            agent.buffer.clear()
+            out.append(("dqn_yogun", agent, reward))
+    return out
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--methods", nargs="+", default=METHODS, choices=METHODS + ["rastgele"])
@@ -95,9 +127,14 @@ if __name__ == "__main__":
     ap.add_argument("--seeds", nargs="+", type=int, default=config.TEST_SEEDS)
     ap.add_argument("--resume", action="store_true", help="sonucu zaten olan koşuları atla")
     ap.add_argument("--processes", type=int, default=config.N_PROCESSES)
+    ap.add_argument("--yogun-egitimli", action="store_true",
+                    help="yalnızca yoğun talepte eğitilmiş GA/Webster/DQN'i S0_yogun'da test et (ek deney)")
     args = ap.parse_args()
 
-    controllers = build_controllers(args.methods)
+    if args.yogun_egitimli:
+        controllers, args.scenarios = build_heavy_controllers(), ["S0_yogun"]
+    else:
+        controllers = build_controllers(args.methods)
     jobs = []
     for key, c, r in controllers:
         for sc in args.scenarios:

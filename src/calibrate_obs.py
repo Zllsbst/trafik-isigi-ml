@@ -38,7 +38,7 @@ def _job(args):
     from runner import run_episode
     reward, seed = args
     c = RecordingRule()
-    run_episode(c, seed=seed, reward=reward, save=False, tag="kalibrasyon")
+    run_episode(c, seed=seed, scenario=config.TRAIN_SCENARIO, reward=reward, save=False, tag="kalibrasyon")
     return reward, c.phase_q, c.rewards
 
 
@@ -83,12 +83,16 @@ if __name__ == "__main__":
     scale = {}
     for r in config.RL_REWARDS:
         vals = np.array([v for rr, _, rw in res if rr == r for v in rw])
-        scale[r] = {"olcek": float(np.mean(np.abs(vals))), "ortalama": float(vals.mean()),
+        scale[r] = {"talep": config.TRAIN_DEMAND, "tohumlar": SEEDS,
+                    "olcek": float(np.mean(np.abs(vals))), "ortalama": float(vals.mean()),
                     "std": float(vals.std()), "min": float(vals.min()), "max": float(vals.max())}
 
     out = config.QL_BINS_FILE.parent
     out.mkdir(parents=True, exist_ok=True)
-    config.QL_BINS_FILE.write_text(json.dumps(ql, ensure_ascii=False, indent=1), encoding="utf-8")
+    if config.TRAIN_SUFFIX:  # yoğun talep ek deneyi: yalnızca DQN ödül ölçeği yazılır, Q-Learning eğitilmiyor
+        print("talep", config.TRAIN_DEMAND, "- Q-Learning kutu eşikleri yazılmadı")
+    else:
+        config.QL_BINS_FILE.write_text(json.dumps(ql, ensure_ascii=False, indent=1), encoding="utf-8")
     config.DQN_REWARD_SCALE_FILE.write_text(json.dumps(scale, ensure_ascii=False, indent=1), encoding="utf-8")
     print("Q-Learning kutu eşikleri:", json.dumps(ql, ensure_ascii=False))
     print("DQN ödül ölçekleri:", json.dumps(scale, ensure_ascii=False))

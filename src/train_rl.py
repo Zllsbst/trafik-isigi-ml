@@ -48,7 +48,7 @@ def make_agent(algo, reward, seed, episodes):
 
 
 def run_tag(algo, reward, seed, smoke=False):
-    return f"{KISA[algo]}_{reward}_{seed}" + ("_duman" if smoke else "")
+    return f"{KISA[algo]}{config.TRAIN_SUFFIX}_{reward}_{seed}" + ("_duman" if smoke else "")
 
 
 def model_path(algo, reward, seed, smoke=False):
@@ -59,7 +59,8 @@ def model_path(algo, reward, seed, smoke=False):
 def evaluate(agent, reward):
     """Açgözlü değerlendirme: keşif yok, öğrenme yok, sabit eğitim tohumu."""
     eps, agent.training, agent.epsilon = agent.epsilon, False, 0.0
-    row = run_episode(agent, seed=config.RL_EVAL_SEED, reward=reward, save=False, tag="deger")
+    row = run_episode(agent, seed=config.RL_EVAL_SEED, scenario=config.TRAIN_SCENARIO, reward=reward,
+                      save=False, tag="deger")
     agent.training, agent.epsilon = True, eps
     return row
 
@@ -97,7 +98,7 @@ def train(algo, reward, seed, episodes, resume=False, smoke=False, job_no=""):
         evals = pd.read_csv(eval_path).to_dict("records") if eval_path.exists() else []
         evals = [c for c in evals if c["bolum"] <= start_ep]
         log(f"checkpoint yüklendi, bölüm {start_ep}'den devam")
-    log(f"İŞ BAŞLADI{job_no}: ödül {reward}, eğitim tohumu {seed}, bölüm {start_ep + 1}/{episodes}'den; ayarlar {agent.params()}")
+    log(f"İŞ BAŞLADI{job_no}: talep {config.TRAIN_DEMAND}, ödül {reward}, eğitim tohumu {seed}, bölüm {start_ep + 1}/{episodes}'den; ayarlar {agent.params()}")
 
     def do_eval(ep_done):
         r = evaluate(agent, reward)
@@ -118,7 +119,8 @@ def train(algo, reward, seed, episodes, resume=False, smoke=False, job_no=""):
         if algo == "qlearning":  # DQN'de ε adım başına ajanın içinde azalır
             agent.epsilon = linear_epsilon(ep, episodes, decay_frac=config.QL_EPS_DECAY_FRAC)
         eps_start = agent.epsilon
-        row = run_episode(agent, seed=tseed, reward=reward, save=False, tag="egitim")
+        row = run_episode(agent, seed=tseed, scenario=config.TRAIN_SCENARIO, reward=reward, save=False,
+                          tag="egitim")
         extra = {"ziyaret_orani": round(agent.visited_ratio(), 4)} if algo == "qlearning" else {}
         curve.append({"bolum": ep, "trafik_tohumu": tseed, "epsilon_bas": round(eps_start, 4),
                       "epsilon_son": round(agent.epsilon, 4), **extra,
@@ -140,7 +142,7 @@ def train(algo, reward, seed, episodes, resume=False, smoke=False, job_no=""):
             os.replace(tmp_model, mpath)
             tmp_state = state_path.with_suffix(".tmp")
             tmp_state.write_text(json.dumps({
-                "bolum": ep + 1, "toplam_bolum": episodes, "odul": reward, "algo": algo, "egitim_tohumu": seed,
+                "bolum": ep + 1, "toplam_bolum": episodes, "odul": reward, "algo": algo, "egitim_tohumu": seed, "talep": config.TRAIN_DEMAND,
                 "tarih": datetime.now().isoformat(timespec="seconds"), "git_commit": git_commit(),
                 "parametreler": agent.params(),
                 "sure_dk": round((time.perf_counter() - t_all) / 60, 1),

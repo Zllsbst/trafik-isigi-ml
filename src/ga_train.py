@@ -42,10 +42,10 @@ def main():
     args.gen = args.gen or mode["gen"]
     seeds = config.GA_FIT_SEEDS
     assert set(seeds).isdisjoint(config.TEST_SEEDS), "GA uygunluk tohumları test tohumlarıyla kesişmemeli"
-    tag = "ga"
+    tag = "ga" + config.TRAIN_SUFFIX
     if args.smoke:
         # duman testi: küçük popülasyon, 1 tohum; --pop / --gen verilirse onlar kullanılır
-        args.pop, args.gen, seeds, tag = pop_given or 4, gen_given or 1, seeds[:1], "ga_duman"
+        args.pop, args.gen, seeds, tag = pop_given or 4, gen_given or 1, seeds[:1], tag + "_duman"
 
     models = config.MODELS_DIR
     logs = config.RESULTS_DIR / "logs"
@@ -61,9 +61,9 @@ def main():
         logf.flush()
 
     original = read_green_durations(config.NET_FILE, config.TS_ID)
-    webster_file = config.MODELS_DIR / "webster_normal.json"
+    webster_file = config.MODELS_DIR / f"webster_{config.TRAIN_DEMAND}.json"
     if not webster_file.exists():
-        raise SystemExit("Önce Webster programını hesapla: src\\webster.py")
+        raise SystemExit(f"Önce Webster programını hesapla: src\\webster.py --talep {config.TRAIN_DEMAND}")
     webster = json.loads(webster_file.read_text(encoding="utf-8"))["yesil_sureler_sn"]
     ga = GeneticAlgorithm(n_genes=len(original), pop_size=args.pop, generations=args.gen,
                           seed=config.GA_RNG_SEED, initial=[original, webster],
@@ -72,13 +72,14 @@ def main():
         ga.load(ckpt)
         log(f"checkpoint yüklendi, nesil {ga.generation}'dan devam")
     log(f"mod {'hızlı' if args.hizli else 'tam'}; başlangıçta sabit {original} ve Webster {webster}; "
-        f"uygunluk tohumları {seeds}, talep 'normal' (ölçek {config.DEMAND_SCALES['normal']}); ayarlar {ga.params()}")
+        f"uygunluk tohumları {seeds}, talep '{config.TRAIN_DEMAND}' (ölçek {config.DEMAND_SCALES[config.TRAIN_DEMAND]}); "
+        f"ayarlar {ga.params()}")
 
     with Pool(args.processes) as pool:
         def fitness_fn(individuals):
             """Her birey x her tohum bir simülasyon; uygunluk = tohumlar üzerinden ortalama."""
             jobs = [(GAFixedController(ind, name="ga_birey"),
-                     {"seed": s, "save": False, "tag": "-".join(map(str, ind))})
+                     {"seed": s, "scenario": config.TRAIN_SCENARIO, "save": False, "tag": "-".join(map(str, ind))})
                     for ind in individuals for s in seeds]
             rows = pool.map(_job, jobs)
             n = len(seeds)
@@ -106,7 +107,7 @@ def main():
     out = {
         "en_iyi_birey": best, "uygunluk": best_fit, "olcut": FITNESS_METRIC,
         "baslangic_programi": original, "webster_programi": webster, "uygunluk_tohumlari": seeds,
-        "mod": "hizli" if args.hizli else "tam", "talep": "normal",
+        "mod": "hizli" if args.hizli else "tam", "talep": config.TRAIN_DEMAND,
         "ayarlar": ga.params(), "farkli_birey_sayisi": len(ga.cache),
         "tarih": datetime.now().isoformat(timespec="seconds"), "git_commit": git_commit(),
         "sure_dk": round(total / 60, 1),
