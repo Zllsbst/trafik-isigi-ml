@@ -2,12 +2,18 @@
 
 Bu dosya Claude Code için proje bağlamıdır. Her oturumun başında oku.
 
+## Güncel hedef ve şartname (2026-12-13)
+- Tasarımın tek kaynağı repo kökündeki **`ALGORITMA_SPEC.md`** (öğrenci yazdı). Bu dosyadaki eski başlangıç değerleriyle çelişirse şartname geçerli.
+- Hedef: 2 gün içinde bütün eğitim ve test koşuları bitsin, sonuçlar `results/summary_all.csv`'de olsun. **Makale yazımı ve Ankara kavşağı şimdilik kapsam dışı.**
+- Talep seviyeleri yeniden tanımlandı (`notes/talep_seviyeleri.md`): az 0,30, **normal 0,40**, yoğun 1,00 (vhvh × SUMO `--scale`). Aşağıdaki "Baz sonuç" ve "Kural tabanlı sonuç" bölümleri eski tanımla (vhvh tam = ölçek 1,0) yapıldı; o koşular `results/arsiv/2026-12-02_vhvh_olcek1/` altına taşındı, makalede kullanılmaz.
+- Doğrulama testleri: `src/validate.py` (şartname bölüm 10), sonuç `results/kalibrasyon/dogrulama.txt`.
+
 ## Proje nedir?
 Zülal Öz'ün (22290481) YMH453 Makine Öğrenmesi dersi projesi. Konu hocaya sunuldu ve onaylandı. Sonuçlar bir **IEEE formatında makaleye** dönüşecek; bu yüzden her çıktı makalede kullanılabilecek kalitede olmalı.
 
 **Başlık:** Ankara'daki Bir Kavşak İçin Akıllı Trafik Işığı Kontrolü: Sabit Zamanlı, Kural Tabanlı, Q-Learning, DQN ve Genetik Algoritma Yöntemlerinin Karşılaştırılması
 
-**Teslimatlar:** kod + sonuçlar, IEEE makale, sunum (canlı SUMO-GUI demosu), final sınavında projeyle ilgili soru. Makale ve sunum tarihleri henüz duyurulmadı. Makale dili henüz belli değil (Türkçe mi İngilizce mi öğrenciye sor); grafik ve tablo etiketlerini tek bir yerde tanımla ki dil kolay değişsin.
+**Teslimatlar:** kod + sonuçlar, IEEE makale, sunum (canlı SUMO-GUI demosu), final sınavında projeyle ilgili soru. Makale ve sunum tarihleri henüz duyurulmadı. **Makale dili Türkçe** (öğrenci kararı, 2026-12-13; `labels.py` LANG="tr"). Etiketler tek yerde, dil gerekirse değişebilir.
 
 **Araştırma sorusu:** Hangi yöntem ve hangi ödül tanımı, gerçek bir Ankara kavşağında bekleme süresini, emisyonu ve adaleti birlikte iyileştiriyor? Bu yöntemler ani trafik değişimlerinde ne kadar bozuluyor ve ne kadar hızlı toparlanıyor?
 

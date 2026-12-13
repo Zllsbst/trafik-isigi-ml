@@ -8,7 +8,7 @@
 Çıktılar:
     results/models/ga_checkpoint.json   her nesilden sonra (devam etmek için)
     results/models/ga_best.json         en iyi birey ve uygunluğu
-    results/ga_history.csv              nesil başına en iyi / ortalama (yakınsama grafiği için)
+    results/ga_yakinsama.csv            nesil başına en iyi / ortalama (yakınsama grafiği için)
     results/logs/ga_train.log           log
 """
 import argparse
@@ -18,6 +18,7 @@ from datetime import datetime
 from multiprocessing import Pool
 
 import config
+import numpy as np
 import pandas as pd
 from agents.ga import GAFixedController, GeneticAlgorithm, read_green_durations
 from runner import _job, git_commit
@@ -29,12 +30,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--smoke", action="store_true")
-    ap.add_argument("--pop", type=int, default=20)
-    ap.add_argument("--gen", type=int, default=30)
+    ap.add_argument("--hizli", action="store_true", help="hızlı mod: popülasyon 16, nesil 20")
+    ap.add_argument("--pop", type=int, default=None)
+    ap.add_argument("--gen", type=int, default=None)
     ap.add_argument("--processes", type=int, default=config.N_PROCESSES)
     args = ap.parse_args()
 
-    seeds = config.GA_FITNESS_SEEDS
+    mode = config.GA_FAST if args.hizli else config.GA_FULL
+    args.pop = args.pop or mode["pop"]
+    args.gen = args.gen or mode["gen"]
+    seeds = config.GA_FIT_SEEDS
+    assert set(seeds).isdisjoint(config.TEST_SEEDS), "GA uygunluk tohumları test tohumlarıyla kesişmemeli"
     tag = "ga"
     if args.smoke:
         args.pop, args.gen, seeds, tag = 4, 1, seeds[:1], "ga_duman"
@@ -53,12 +59,18 @@ def main():
         logf.flush()
 
     original = read_green_durations(config.NET_FILE, config.TS_ID)
+    webster_file = config.MODELS_DIR / "webster_normal.json"
+    if not webster_file.exists():
+        raise SystemExit("Önce Webster programını hesapla: src\\webster.py")
+    webster = json.loads(webster_file.read_text(encoding="utf-8"))["yesil_sureler_sn"]
     ga = GeneticAlgorithm(n_genes=len(original), pop_size=args.pop, generations=args.gen,
-                          seed=config.GA_RNG_SEED, initial=original)
+                          seed=config.GA_RNG_SEED, initial=[original, webster],
+                          mutation_rate=config.GA_MUTATION_RATE)
     if args.resume and ckpt.exists():
         ga.load(ckpt)
         log(f"checkpoint yüklendi, nesil {ga.generation}'dan devam")
-    log(f"başlangıç programı {original}, uygunluk tohumları {seeds}, ayarlar {ga.params()}")
+    log(f"mod {'hızlı' if args.hizli else 'tam'}; başlangıçta sabit {original} ve Webster {webster}; "
+        f"uygunluk tohumları {seeds}, talep 'normal' (ölçek {config.DEMAND_SCALES['normal']}); ayarlar {ga.params()}")
 
     with Pool(args.processes) as pool:
         def fitness_fn(individuals):
@@ -72,20 +84,33 @@ def main():
                     for i in range(len(individuals))]
 
         t0 = time.perf_counter()
-        best, best_fit = ga.run(fitness_fn, checkpoint=ckpt, log=log)
+        best, best_fit = ga.run(fitness_fn, checkpoint=ckpt, log=log,
+                                history_csv=config.RESULTS_DIR / f"{tag}_yakinsama.csv")
         total = time.perf_counter() - t0
 
     log(f"BİTTİ: en iyi birey {best}, uygunluk {best_fit:.2f} sn, süre {total / 60:.1f} dk, "
         f"simüle edilen farklı birey {len(ga.cache)}")
+    # Şartname 3 testleri: (a) en iyi uygunluk nesiller boyunca artmamalı (elitizm)
+    bests = [h["en_iyi"] for h in ga.history]
+    if any(b2 > b1 + 1e-9 for b1, b2 in zip(bests, bests[1:])):
+        log("UYARI: en iyi uygunluk bir nesilde arttı (elitizm bozuk olabilir)")
+    # (b) en iyi birey sabit ya da Webster programından kötüyse açıkça logla
+    for ad, ind in (("sabit", original), ("Webster", webster)):
+        f = ga.cache.get(tuple(int(g) for g in np.clip(ind, ga.low, ga.high)))
+        if f is not None and best_fit > f:
+            log(f"UYARI: GA en iyisi ({best_fit:.2f}) {ad} programından ({f:.2f}) kötü")
+        elif f is not None:
+            log(f"GA en iyisi {ad} programından iyi ya da eşit: {best_fit:.2f} <= {f:.2f}")
     out = {
         "en_iyi_birey": best, "uygunluk": best_fit, "olcut": FITNESS_METRIC,
-        "baslangic_programi": original, "uygunluk_tohumlari": seeds,
+        "baslangic_programi": original, "webster_programi": webster, "uygunluk_tohumlari": seeds,
+        "mod": "hizli" if args.hizli else "tam", "talep": "normal",
         "ayarlar": ga.params(), "farkli_birey_sayisi": len(ga.cache),
         "tarih": datetime.now().isoformat(timespec="seconds"), "git_commit": git_commit(),
         "sure_dk": round(total / 60, 1),
     }
     (models / f"{tag}_best.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    pd.DataFrame(ga.history).to_csv(config.RESULTS_DIR / f"{tag}_history.csv", index=False)
+    pd.DataFrame(ga.history).to_csv(config.RESULTS_DIR / f"{tag}_yakinsama.csv", index=False)
 
 
 if __name__ == "__main__":

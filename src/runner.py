@@ -27,6 +27,7 @@ from pathlib import Path
 
 import config  # SUMO_HOME burada ayarlanır, sumo_rl'den önce gelmeli
 import pandas as pd
+from rewards import REWARD_FUNCS
 from scenarios import SensorFault, make_shock_route
 from sumo_rl import SumoEnvironment
 
@@ -78,15 +79,37 @@ def vehicle_arm_lookup(route_file: Path):
         first[el.get("id")] = edge
 
     def lookup(vid: str) -> str:
-        if vid in first:
-            return first[vid] or ""
-        return first.get(vid.rsplit(".", 1)[0]) or ""
+        # "flow_ns.12" -> "flow_ns"; --scale ile çoğaltılan "flow_ns.12.1" -> ... -> "flow_ns"
+        while vid:
+            if vid in first:
+                return first[vid] or ""
+            if "." not in vid:
+                return ""
+            vid = vid.rsplit(".", 1)[0]
+        return ""
 
     return lookup
 
 
 def run_id(scenario: str, method: str, reward: str, seed: int) -> str:
     return f"{scenario}__{method}__{reward}__{seed}"
+
+
+def full_run_id(controller, seed, scenario="S0_normal", reward="-", tag=None, save=True) -> str:
+    """Koşunun dosya adı (results/runs/<id>.json). --resume için önceden hesaplanabilir."""
+    rid = run_id(scenario, controller.name, reward, seed)
+    egitim_tohumu = getattr(controller, "train_seed", None)
+    if egitim_tohumu is not None:
+        rid += f"__e{egitim_tohumu}"
+    if tag:  # aynı anda aynı tohumla koşan farklı bireylerin dosyaları çakışmasın diye
+        rid += "__" + tag
+    if not save:
+        rid = "gecici__" + rid
+    return rid
+
+
+def run_done(controller, **kw) -> bool:
+    return (RUNS_DIR / f"{full_run_id(controller, **{k: kw[k] for k in kw if k in ('seed', 'scenario', 'reward', 'tag', 'save')})}.json").exists()
 
 
 # ----------------------------------------------------------------------------
@@ -183,15 +206,17 @@ def read_tripinfo(path: Path, arms: list[str], arm_of) -> dict:
 # ----------------------------------------------------------------------------
 def run_episode(controller, seed: int, scenario: str = "S0_normal", reward: str = "-",
                 route_file: Path | None = None, save: bool = True, tag: str = "",
-                reward_fn=None) -> dict:
+                reward_fn=None, scale: float | None = None) -> dict:
     """Bir yöntemi bir senaryo ve bir tohumda 3600 sn koşturur, ölçütleri döndürür.
 
     save=False: duman testi / eğitim içi değerlendirme. Ölçütler döner ama results/runs ve
     timeseries'e yazılmaz, böylece summary_all.csv'ye karışmaz.
     tag: dosya adına eklenen ek etiket (örn. GA bireyi "33-6-33-6").
-    reward: ödül tanımının adı. "-" dışındaysa SUMO-RL'ye ödül fonksiyonu olarak verilir
-            (ör. "diff-waiting-time", "queue", "pressure"). reward_fn verilirse o kullanılır.
-    Kontrolcüde `learn(obs, action, reward, next_obs, done)` varsa her adımda çağrılır (eğitim).
+    reward: ödül tanımının adı (config.RL_REWARDS, kodu src/rewards.py). reward_fn verilirse o kullanılır.
+    scale: talep ölçeği; verilmezse senaryonun talep seviyesinden (config.DEMAND_SCALES) gelir.
+    Kontrolcüde `learn(obs, action, reward, next_obs, terminal)` varsa her adımda çağrılır (eğitim).
+    Bölüm süre dolunca KESİLİR (truncated), gerçek bitiş değildir: terminal=False gider, böylece
+    ajan son geçişte de sonraki durumun değeriyle hedef kurar (bootstrap).
     """
     spec = config.SCENARIOS[scenario]
     route = Path(route_file or config.ROUTE_FILE)
@@ -200,13 +225,14 @@ def run_episode(controller, seed: int, scenario: str = "S0_normal", reward: str 
 
     for d in (TRIPINFO_DIR, TIMESERIES_DIR, RUNS_DIR):
         d.mkdir(parents=True, exist_ok=True)
-    rid = run_id(scenario, controller.name, reward, seed)
-    if tag:  # aynı anda aynı tohumla koşan farklı bireylerin dosyaları çakışmasın diye
-        rid += "__" + tag
-    if not save:
-        rid = "gecici__" + rid
+    egitim_tohumu = getattr(controller, "train_seed", None)
+    rid = full_run_id(controller, seed, scenario, reward, tag, save)
     trip_file = TRIPINFO_DIR / f"{rid}.xml"
-    extra = {"reward_fn": reward_fn or reward} if (reward_fn or reward != "-") else {}
+    if reward_fn is None and reward in REWARD_FUNCS:
+        reward_fn = REWARD_FUNCS[reward]
+    extra = {"reward_fn": reward_fn} if reward_fn is not None else {}
+    if scale is None:
+        scale = config.DEMAND_SCALES[spec.get("talep", "normal")]
 
     env = SumoEnvironment(
         net_file=str(config.NET_FILE),
@@ -220,7 +246,7 @@ def run_episode(controller, seed: int, scenario: str = "S0_normal", reward: str 
         additional_sumo_cmd=(
             f"--tripinfo-output {trip_file} "
             "--tripinfo-output.write-unfinished --tripinfo-output.write-undeparted "
-            "--device.emissions.probability 1 --no-step-log"
+            f"--device.emissions.probability 1 --no-step-log --scale {scale}"
         ),
         **extra,
     )
@@ -254,7 +280,7 @@ def run_episode(controller, seed: int, scenario: str = "S0_normal", reward: str 
         t = info["step"]
         toplam_odul += float(r)
         if learns:
-            controller.learn(seen, action, float(r), fault.apply(obs, t) if fault else obs, done)
+            controller.learn(seen, action, float(r), fault.apply(obs, t) if fault else obs, terminated)
         series.append({
             "t": t,
             "duran_arac": info["system_total_stopped"],
@@ -267,7 +293,8 @@ def run_episode(controller, seed: int, scenario: str = "S0_normal", reward: str 
     if save:
         ts_df.to_csv(TIMESERIES_DIR / f"{rid}.csv", index=False)
 
-    row = {"senaryo": scenario, "yontem": controller.name, "odul": reward, "tohum": seed}
+    row = {"senaryo": scenario, "yontem": controller.name, "odul": reward, "tohum": seed,
+           "egitim_tohumu": "-" if egitim_tohumu is None else egitim_tohumu, "talep_olcegi": scale}
     row["ort_duran_arac"] = ts_df.duran_arac.mean()
     row["max_duran_arac"] = int(ts_df.duran_arac.max())
     # Şok aralığı ölçütleri (S0'da da hesaplanır, bozulma yüzdesi için karşılaştırma tabanı olur)
@@ -305,14 +332,36 @@ def _job(args):
     return run_episode(controller, **kwargs)
 
 
-def run_many(jobs: list[tuple], processes: int | None = None) -> list[dict]:
+def _safe_job(args):
+    """Hata veren koşu tüm işi durdurmasın: hata results/logs/kosu_hatalari.log'a yazılır, None döner."""
+    try:
+        return _job(args)
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        controller, kwargs = args
+        logs = config.RESULTS_DIR / "logs"
+        logs.mkdir(parents=True, exist_ok=True)
+        with open(logs / "kosu_hatalari.log", "a", encoding="utf-8") as f:
+            f.write(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] {controller.name} {kwargs}: {e!r}\n"
+                    f"{traceback.format_exc()}\n")
+        print(f"HATA: {controller.name} {kwargs}: {e!r}", flush=True)
+        return None
+
+
+def run_many(jobs: list[tuple], processes: int | None = None, safe: bool = False) -> list[dict]:
     """jobs = [(controller, {"seed": 101, ...}), ...] listesini paralel koşturur.
 
+    safe=True: hata veren koşu loglanır ve atlanır (sonuç listesinde None).
     Windows'ta bu fonksiyonu çağıran script `if __name__ == "__main__":` içinde olmalı.
     """
     processes = processes or config.N_PROCESSES
     with Pool(min(processes, len(jobs))) as pool:
-        return pool.map(_job, jobs)
+        return pool.map(_safe_job if safe else _job, jobs, chunksize=1)
+
+
+# Sensör kullanmayan yöntemler S3 (sensör arızası) senaryosundan etkilenmez: fizik aynı, gözlem kullanılmaz.
+# Şartname bölüm 7: bunların S3 satırları yeniden koşulmaz, S0_normal satırlarından kopyalanır (kopya_S0 = True).
+SENSORSUZ_YONTEMLER = ("sabit_zamanli", "webster", "genetik_algoritma")
 
 
 def collect_summary() -> pd.DataFrame:
@@ -321,7 +370,19 @@ def collect_summary() -> pd.DataFrame:
     for p in sorted(RUNS_DIR.glob("*.json")):
         with open(p, encoding="utf-8") as f:
             d = json.load(f)
-        rows.append({**d["olcutler"], "sure_sn": d["meta"]["sure_sn"], "git_commit": d["meta"]["git_commit"]})
+        rows.append({**d["olcutler"], "sure_sn": d["meta"]["sure_sn"], "git_commit": d["meta"]["git_commit"],
+                     "tarih": d["meta"]["tarih"]})
     df = pd.DataFrame(rows)
+    if df.empty:
+        df.to_csv(SUMMARY_FILE, index=False)
+        return df
+    df["kopya_S0"] = False
+    base = df[(df["senaryo"] == "S0_normal") & df["yontem"].isin(SENSORSUZ_YONTEMLER)]
+    copies = []
+    for sc in config.TEST_SCENARIOS_SENSOR:
+        c = base.copy()
+        c["senaryo"], c["kopya_S0"] = sc, True
+        copies.append(c)
+    df = pd.concat([df, *copies], ignore_index=True)
     df.to_csv(SUMMARY_FILE, index=False)
     return df

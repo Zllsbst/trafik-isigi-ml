@@ -28,35 +28,40 @@ Anlamı: Tahminini, "aldığım ödül + bundan sonra alabileceğim en iyi şey"
 **Keşif (ε-açgözlü):**
 - ε olasılıkla rastgele bir faz denenir. Bu keşiftir: daha önce denenmeyen bir şeyin daha iyi olup olmadığını öğrenmek için.
 - Geri kalan durumlarda tablodaki en iyi faz seçilir.
-- ε eğitimin başında 1 (hep rastgele). İlk %80 bölümde doğrusal olarak 0,05'e iner ve orada kalır.
+- ε eğitimin başında 1 (hep rastgele). İlk %70 bölümde doğrusal olarak 0,05'e iner ve orada kalır (şartname bölüm 4).
 - **Testte ε = 0** ve öğrenme kapalı.
 
 ## Durum / eylem / ödül
 - **Durum:** üç parçadan oluşuyor:
   1. Şu an hangi faz yeşil (4 seçenek)
   2. Minimum yeşil süresi doldu mu (2 seçenek)
-  3. Her fazın kuyruk seviyesi (her faz için 4 seviye)
-  - Kuyruk seviyesi, o fazda yeşil alan şeritlerin ortalama kuyruk doluluğundan hesaplanıyor: **boş** < 0,02 ≤ **az** < 0,15 ≤ **orta** < 0,40 ≤ **çok**.
-  - Toplam durum sayısı: 4 × 2 × 4⁴ = **2048** (`CLAUDE.md`'deki 500–2000 hedefine uygun).
+  3. Her fazın kuyruk seviyesi (her faz için 3 seviye: boş / az / çok)
+  - Kuyruk seviyesi, o fazda yeşil alan şeritlerin ortalama kuyruk doluluğundan hesaplanıyor.
+  - **Eşikler elle seçilmedi, veriden hesaplandı** (`src/calibrate_obs.py`): kural tabanlı yöntem eğitim tohumları 1–3'te, normal talepte koşturuldu, faz kuyruklarının dağılımına bakıldı. Değerlerin %72'si tam 0 (fazda duran araç yok) olduğu için yüzdelikler çakışıyor (25. ve 50. yüzdelik 0). Bu yüzden **boş** = tam 0; **az / çok** sınırı, kutuları en dengeli dolduran noktadan seçildi: 0,066 (fazda ortalama ~2,5 duran araç). Doluluk: boş %72, az %19, çok %9. Sonuç: `results/kalibrasyon/ql_kutu_esikleri.json`.
+  - Toplam durum sayısı: 4 × 2 × 3⁴ = **648** (şartnamedeki 500–2000 aralığında). 4 seviye 2048 durum verip aralığın dışına çıkıyordu.
   - Kuyruk tek tek şerit yerine faz başına gruplandı. Tek tek şeritle 4⁸ = 65 536 durum olurdu ve tablo dolmazdı.
 - **Eylem:** hangi yeşil faz yansın (4 seçenek; SUMO-RL eylemi). Faz değişirse araya 2 sn sarı girer. Minimum yeşil (5 sn) dolmadan verilen değişiklik isteğini SUMO-RL yok sayar.
 - **Ödül (üç ayrı model eğitilir):**
 
 | Ad | Ne ölçer | Kodda |
 |---|---|---|
-| `diff-waiting-time` | Bekleme süresindeki azalma: önceki adımın toplam beklemesi − şimdiki (÷100). Bekleme azalırsa pozitif. | SUMO-RL hazır |
-| `queue` | −(kavşakta duran araç sayısı). Kuyruk kısaldıkça artar. | SUMO-RL hazır |
-| `pressure` | Çıkış şeritlerindeki araç − giriş şeritlerindeki araç. Kavşaktan araç akıttıkça artar. | SUMO-RL hazır |
+| `bekleme_farki` | Önceki adımın toplam birikmiş beklemesi − şimdiki. Bekleme azalırsa pozitif. | `src/rewards.py`, kendi kodumuz |
+| `kuyruk` | −(giriş şeritlerinde duran araç sayısı). Kuyruk kısaldıkça artar. | `src/rewards.py` |
+| `basinc` | −(giriş şeritlerindeki araç − çıkış şeritlerindeki araç). Kavşaktan araç akıttıkça artar. | `src/rewards.py` |
+
+Ödül işaret testi (doğrulama testi 3) geçti: kural tabanlı her üç ödülde rastgele politikadan daha yüksek getiri alıyor. `bekleme_farki` bir fark ödülü olduğu için bölüm toplamı kendini götürüyor; karşılaştırma eyleme bağlı getiri kısmıyla yapıldı (`src/validate.py`).
 
 ## Ayarlar (hiperparametreler)
 | Ad | Değer | Anlamı |
 |---|---|---|
 | α (`alpha`) | 0,1 | Her güncellemede ne kadar değişsin |
 | γ (`gamma`) | 0,95 | Gelecekteki ödülün bugünkü değeri. Adım 5 sn olduğu için yaklaşık 1–2 dk ilerisi hesaba katılıyor. |
-| ε | 1,0 → 0,05 | İlk %80 bölümde doğrusal azalır |
+| ε | 1,0 → 0,05 | İlk %70 bölümde doğrusal azalır |
 | kuyruk sınırları | 0,02 / 0,15 / 0,40 | Boş / az / orta / çok |
 | bölüm sayısı | 100 | Her bölüm 3600 sn. Eğitim tohumları 1–10 sırayla döner, yani her tohum 10 kez görülür. |
-| checkpoint | 5 bölümde bir | `results/models/qlearning_<ödül>.npz` |
+| checkpoint | 5 bölümde bir | `results/models/q_<ödül>_<tohum>.npz` |
+| eğitim tohumu | 0, 1, 2 | Her ödül için 3 bağımsız eğitim (ajanın rastgeleliği farklı) |
+| değerlendirme | 10 bölümde bir | Açgözlü (ε = 0), eğitim tohumu 1'de; öğrenme eğrisi buradan |
 
 ## Neden seçildi?
 - Pekiştirmeli öğrenmenin en temel ve en anlaşılır yöntemi. Tablo açıkça görülebiliyor, "neyi öğrendi" sorusuna cevap verilebiliyor.

@@ -68,7 +68,7 @@ class GAFixedController:
 # ----------------------------------------------------------------------------
 class GeneticAlgorithm:
     def __init__(self, n_genes, low=5, high=60, pop_size=20, generations=30,
-                 tournament=3, crossover_rate=0.9, mutation_rate=0.1, mutation_step=5,
+                 tournament=3, crossover_rate=0.9, mutation_rate=0.2, mutation_step=5,
                  elitism=2, seed=0, initial=None):
         self.n_genes = n_genes
         self.low, self.high = low, high            # yeşil süre alt / üst sınırı (sn)
@@ -80,7 +80,8 @@ class GeneticAlgorithm:
         self.mutation_step = mutation_step        # mutasyonda en fazla ± kaç sn
         self.elitism = elitism                    # doğrudan sonraki nesle geçen en iyi birey sayısı
         self.rng = np.random.default_rng(seed)
-        self.initial = initial                    # başlangıç popülasyonuna konacak birey (ör. mevcut program)
+        # başlangıç popülasyonuna konacak bireyler (mevcut sabit program, Webster programı)
+        self.initial = [] if initial is None else [list(x) for x in initial]
 
         self.cache: dict[tuple, float] = {}       # aynı birey iki kez simüle edilmesin
         self.history: list[dict] = []             # nesil başına en iyi / ortalama uygunluk
@@ -95,8 +96,8 @@ class GeneticAlgorithm:
     # --- operatörler ---
     def random_population(self):
         pop = self.rng.integers(self.low, self.high + 1, size=(self.pop_size, self.n_genes))
-        if self.initial is not None:
-            pop[0] = np.clip(self.initial, self.low, self.high)
+        for i, ind in enumerate(self.initial[:self.pop_size]):
+            pop[i] = np.clip(ind, self.low, self.high)
         return pop
 
     def select(self, pop, fit):
@@ -161,7 +162,7 @@ class GeneticAlgorithm:
         self.rng.bit_generator.state = state["rng"]
 
     # --- ana döngü ---
-    def run(self, fitness_fn, checkpoint: Path | None = None, log=print):
+    def run(self, fitness_fn, checkpoint: Path | None = None, log=print, history_csv: Path | None = None):
         if self.population is None:
             self.population = self.random_population()
         while self.generation < self.generations:
@@ -181,5 +182,8 @@ class GeneticAlgorithm:
             self.generation += 1
             if checkpoint:
                 self.save(checkpoint)
+            if history_csv:  # yakınsama kaydı her nesilde güncellenir
+                import pandas as pd
+                pd.DataFrame(self.history).to_csv(history_csv, index=False)
         best_ind = min(self.cache, key=self.cache.get)
         return list(best_ind), self.cache[best_ind]

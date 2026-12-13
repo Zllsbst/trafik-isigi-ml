@@ -22,6 +22,7 @@ import numpy as np
 import torch
 from torch import nn
 
+import config
 from agents.common import ObsLayout
 
 torch.set_num_threads(1)  # paralel koşularda süreçler birbirinin çekirdeğini kapmasın
@@ -45,7 +46,8 @@ class DQNAgent:
     fixed_ts = False
 
     def __init__(self, gamma=0.95, lr=1e-3, buffer_size=50_000, batch_size=64,
-                 learning_starts=1_000, target_update=500, hidden=64, seed=0):
+                 learning_starts=1_000, target_update=500, hidden=64, seed=0, reward_scale=1.0,
+                 eps_total_steps=None, eps_decay_frac=config.DQN_EPS_DECAY_FRAC):
         self.gamma = gamma                    # gelecekteki ödülün bugünkü değeri
         self.lr = lr                          # Adam öğrenme oranı
         self.buffer_size = buffer_size        # tekrar belleğinin kapasitesi (adım)
@@ -53,6 +55,11 @@ class DQNAgent:
         self.learning_starts = learning_starts  # bu kadar adım birikmeden öğrenme başlamaz
         self.target_update = target_update    # hedef ağ kaç adımda bir kopyalanır
         self.hidden = hidden
+        self.reward_scale = reward_scale      # ödül bu sayıya bölünür (büyük değerlerden korunmak için)
+        # ε adım başına azalır: toplam adımların ilk eps_decay_frac kısmında 1.0 -> 0.05
+        self.eps_total_steps = eps_total_steps
+        self.eps_decay_frac = eps_decay_frac
+        self.train_seed = seed
         self.epsilon = 1.0
         self.training = True
         self.steps = 0
@@ -65,8 +72,9 @@ class DQNAgent:
 
     def params(self):
         return {k: getattr(self, k) for k in ["gamma", "lr", "buffer_size", "batch_size",
-                                                "learning_starts", "target_update", "hidden"]} | \
-               {"epsilon": round(self.epsilon, 4), "adim": self.steps}
+                                                "learning_starts", "target_update", "hidden",
+                                                "reward_scale", "eps_total_steps", "eps_decay_frac"]} | \
+               {"epsilon": round(self.epsilon, 4), "adim": self.steps, "egitim_tohumu": self.train_seed}
 
     def _build(self, obs_dim, n_actions):
         self.q = QNetwork(obs_dim, n_actions, self.hidden)
@@ -89,12 +97,16 @@ class DQNAgent:
         return int(q.argmax())
 
     # --- öğrenme ---
-    def learn(self, obs, action, reward, next_obs, done):
+    def learn(self, obs, action, reward, next_obs, terminal):
+        """terminal yalnızca gerçek bitişte True; süre dolması kesilmedir, hedefte bootstrap yapılır."""
         if not self.training:
             return
-        self.buffer.append((np.asarray(obs, dtype=np.float32), action, reward,
-                            np.asarray(next_obs, dtype=np.float32), float(done)))
+        self.buffer.append((np.asarray(obs, dtype=np.float32), action, reward / self.reward_scale,
+                            np.asarray(next_obs, dtype=np.float32), float(terminal)))
         self.steps += 1
+        if self.eps_total_steps:  # adım başına doğrusal ε azalması
+            frac = min(1.0, self.steps / (self.eps_decay_frac * self.eps_total_steps))
+            self.epsilon = 1.0 + frac * (0.05 - 1.0)
         if len(self.buffer) < self.learning_starts:
             return
 
@@ -137,6 +149,10 @@ class DQNAgent:
         self.q_target.load_state_dict(ck["q_target"])
         self.opt.load_state_dict(ck["opt"])
         self.steps, self.epsilon = ck["steps"], ck["epsilon"]
+        p = ck.get("params", {})
+        self.reward_scale = p.get("reward_scale", self.reward_scale)
+        self.eps_total_steps = p.get("eps_total_steps", self.eps_total_steps)
+        self.train_seed = p.get("egitim_tohumu", self.train_seed)
         self.buffer = deque(ck["buffer"], maxlen=self.buffer_size)
         self.rng.bit_generator.state = ck["rng"]
         torch.set_rng_state(ck["torch_rng"])

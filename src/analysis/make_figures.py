@@ -134,7 +134,7 @@ def fig_learning_curves(window=10):
 
 
 def fig_ga_convergence():
-    p = config.RESULTS_DIR / "ga_history.csv"
+    p = config.RESULTS_DIR / "ga_yakinsama.csv"
     if not p.exists():
         return
     h = pd.read_csv(p)

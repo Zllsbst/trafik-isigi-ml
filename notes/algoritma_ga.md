@@ -23,10 +23,12 @@ Işık yine **sabit zamanlı** çalışıyor, yani trafiğe bakmıyor. Farkı, y
 1. **Elitizm:** En iyi 2 birey değişmeden sonraki nesle geçiyor. Böylece en iyi çözüm hiç kaybolmuyor.
 2. **Turnuva seçimi:** Rastgele 3 birey seçiliyor, aralarındaki en iyisi ebeveyn oluyor. Bu iki kez yapılıyor ve iki ebeveyn elde ediliyor.
 3. **Çaprazlama (gen bazlı):** %90 olasılıkla çocuk, her faz süresini yazı-tura atarak iki ebeveynden birinden alıyor. Kalan %10'da birinci ebeveynin kopyası oluyor.
-4. **Mutasyon:** Çocuğun her faz süresi %10 olasılıkla 1–5 sn artıyor ya da azalıyor. Süreler 5–60 sn aralığının dışına çıkamıyor.
+4. **Mutasyon:** Çocuğun her faz süresi %20 olasılıkla 1–5 sn artıyor ya da azalıyor. Süreler 5–60 sn aralığının dışına çıkamıyor.
 5. Popülasyon 20 bireye ulaşana kadar 2–4 tekrarlanıyor.
 
-**Başlangıç popülasyonu:** Mevcut program `[33, 6, 33, 6]` ve 19 rastgele birey. Mevcut programın popülasyona konması, GA'nın en kötü ihtimalle bu programı bulmasını garanti ediyor.
+**Başlangıç popülasyonu:** Mevcut program `[33, 6, 33, 6]`, **Webster programı** `[12, 6, 5, 5]` (`src/webster.py`) ve 18 rastgele birey. İkisinin popülasyona konması ve elitizm, GA'nın en kötü ihtimalle ikisinin iyisini bulmasını garanti ediyor. Bitince en iyi birey ikisinden kötüyse log açıkça uyarır.
+
+**Hızlı mod** (`--hizli`): popülasyon 16, nesil 20 (zaman yetmezse). Yakınsama kaydı: `results/ga_yakinsama.csv`.
 
 **Aynı birey iki kez simüle edilmiyor:** Sonuçlar önbellekte tutuluyor, çünkü aynı tohumda aynı program her zaman aynı sonucu veriyor.
 

@@ -1,8 +1,9 @@
 """Q-Learning (tablo tabanlı), NumPy ile sıfırdan.
 
 Durum: (şu anki yeşil faz, minimum yeşil doldu mu, her fazın kuyruk seviyesi)
-       Kuyruk seviyesi 4 gruptan biri: 0 boş, 1 az, 2 orta, 3 çok.
-       Bu kavşakta 4 faz × 2 × 4^4 = 2048 durum.
+       Kuyruk seviyesi config.QL_N_LEVELS gruptan biri (3 seviye: 0 boş, 1 az, 2 çok). Eşikler elle
+       seçilmedi: src/calibrate_obs.py eğitim tohumlarındaki kural tabanlı koşudan hesaplar
+       (config.QL_BINS_FILE). Bu kavşakta 4 faz × 2 × 3^4 = 648 durum.
 Eylem: hangi yeşil faz yansın (SUMO-RL eylemi, 4 seçenek).
 Öğrenme: Q[s, a] <- Q[s, a] + α · (r + γ · max_a' Q[s', a'] − Q[s, a])
 Keşif: ε-açgözlü; ε olasılıkla rastgele eylem, yoksa Q değeri en yüksek eylem.
@@ -12,6 +13,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import config
 import numpy as np
 
 from agents.common import ObsLayout
@@ -21,10 +23,13 @@ class QLearningAgent:
     name = "q_learning"
     fixed_ts = False
 
-    def __init__(self, alpha=0.1, gamma=0.95, bins=(0.02, 0.15, 0.40), seed=0):
+    def __init__(self, alpha=0.1, gamma=0.95, bins=None, seed=0):
         self.alpha = alpha        # öğrenme oranı
         self.gamma = gamma        # gelecekteki ödülün bugünkü değeri (5 sn'lik adım başına)
-        self.bins = list(bins)    # kuyruk doluluğu sınırları: <0.02 boş, <0.15 az, <0.40 orta, üstü çok
+        if bins is None:          # kalibrasyon dosyasından (boş / az / orta / çok sınırları)
+            bins = json.loads(config.QL_BINS_FILE.read_text(encoding="utf-8"))["esikler"]
+        self.bins = list(bins)
+        self.train_seed = seed    # bağımsız eğitim numarası (sonuç tablosunda "egitim_tohumu")
         self.epsilon = 1.0
         self.training = True
         self.rng = np.random.default_rng(seed)
@@ -33,7 +38,13 @@ class QLearningAgent:
 
     def params(self):
         return {"alpha": self.alpha, "gamma": self.gamma, "kuyruk_sinirlari": self.bins,
-                "epsilon": round(self.epsilon, 4), "durum_sayisi": None if self.Q is None else self.Q.shape[0]}
+                "epsilon": round(self.epsilon, 4), "durum_sayisi": None if self.Q is None else self.Q.shape[0],
+                "ziyaret_edilen_durum_orani": None if self.visits is None else round(self.visited_ratio(), 4),
+                "egitim_tohumu": self.train_seed}
+
+    def visited_ratio(self) -> float:
+        """Tablonun ne kadarı kullanıldı: en az bir kez güncellenen durumların oranı."""
+        return float((self.visits > 0).mean())
 
     # --- durum ---
     def reset(self, env):
@@ -66,11 +77,13 @@ class QLearningAgent:
         return int(self.rng.choice(np.flatnonzero(q == q.max())))  # eşitlikte rastgele
 
     # --- öğrenme ---
-    def learn(self, obs, action, reward, next_obs, done):
+    def learn(self, obs, action, reward, next_obs, terminal):
+        """terminal yalnızca gerçek bir bitişte True olur. Süre dolması (kesilme) terminal değildir,
+        o yüzden son geçişte de sonraki durumun değeri hedefe eklenir (bootstrap)."""
         if not self.training:
             return
         s, s2 = self.state(obs), self.state(next_obs)
-        target = reward + (0.0 if done else self.gamma * self.Q[s2].max())
+        target = reward + (0.0 if terminal else self.gamma * self.Q[s2].max())
         self.Q[s, action] += self.alpha * (target - self.Q[s, action])
         self.visits[s] += 1
 
@@ -87,3 +100,5 @@ class QLearningAgent:
         meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
         self.rng.bit_generator.state = meta["rng"]
         self.epsilon = meta["epsilon"]
+        self.bins = meta["kuyruk_sinirlari"]
+        self.train_seed = meta.get("egitim_tohumu", self.train_seed)

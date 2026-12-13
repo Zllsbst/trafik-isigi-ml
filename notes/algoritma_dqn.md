@@ -23,7 +23,7 @@ Fark şu: Q değerleri bir tabloda tutulmuyor, **küçük bir sinir ağı** tahm
 2. **Hedef ağ:** Hedef değer, ağın ayrı bir kopyasıyla hesaplanıyor. Bu kopya 500 adımda bir güncelleniyor.
    - Neden? Ağ hem tahmin edip hem de hedefi kendisi belirlerse, sürekli kaçan bir hedefi kovalar.
 
-**Keşif:** Q-Learning ile aynı. ε, ilk %80 bölümde 1,0'dan 0,05'e iniyor. Testte ε = 0.
+**Keşif:** ε **adım başına**, toplam eğitim adımlarının ilk %50'sinde 1,0'dan 0,05'e iniyor (şartname bölüm 5). Testte ε = 0.
 
 ## Durum / eylem / ödül
 - **Durum:** SUMO-RL gözleminin tamamı, 21 sayı (0–1 arası):
@@ -32,7 +32,7 @@ Fark şu: Q değerleri bir tabloda tutulmuyor, **küçük bir sinir ağı** tahm
   - 8: şerit yoğunluğu
   - 8: şerit kuyruğu
 - **Eylem:** hangi yeşil faz yansın (4 seçenek). Q-Learning ve kural tabanlı ile aynı.
-- **Ödül:** Q-Learning ile aynı üç tanım, her biri için ayrı model: `diff-waiting-time`, `queue`, `pressure`. Ayrıntı `algoritma_qlearning.md` dosyasında.
+- **Ödül:** Q-Learning ile aynı üç tanım, her biri için ayrı model: `bekleme_farki`, `kuyruk`, `basinc` (`src/rewards.py`). Ayrıntı `algoritma_qlearning.md` dosyasında.
 
 ## Ayarlar (hiperparametreler)
 | Ad | Değer | Anlamı |
@@ -45,9 +45,11 @@ Fark şu: Q değerleri bir tabloda tutulmuyor, **küçük bir sinir ağı** tahm
 | öğrenme başlangıcı | 1000 adım | Bellek biraz dolmadan öğrenme başlamaz |
 | hedef ağ güncellemesi | 500 adımda bir | |
 | gradyan kırpma | 10 | Ani büyük güncellemeleri önler |
-| ε | 1,0 → 0,05 | İlk %80 bölümde |
+| ε | 1,0 → 0,05 | Toplam adımların ilk %50'sinde |
+| ödül ölçeği | bekleme_farki 17,5; kuyruk 2,7; basinc 4,1 | Ödül bu sayıya bölünür. Kural tabanlı koşudan (eğitim tohumu 1–3) adım başı ortalama mutlak ödül; `results/kalibrasyon/dqn_odul_olcegi.json` |
+| eğitim tohumu | 0, 1, 2 | Her ödül için 3 bağımsız eğitim |
 | bölüm sayısı | 100 | Q-Learning ile aynı |
-| checkpoint | 5 bölümde bir | Bellek dahil, `results/models/dqn_<ödül>.pt` |
+| checkpoint | 5 bölümde bir | Bellek dahil, `results/models/dqn_<ödül>_<tohum>.pt` |
 
 Bu değerler DQN uygulamalarında yaygın başlangıç değerleri, ayar yapılmadı.
 
@@ -67,4 +69,4 @@ DQN için ek olarak: Ödüllerin büyüklükleri çok farklı.
 - `diff-waiting-time`: bölüm başına toplam ~ −20
 - `queue` ve `pressure`: ~ −25 000
 
-Huber kaybı bu farkı kısmen tolere eder. Eğitim eğrisi kararsız çıkarsa ödül ölçekleme eklenebilir.
+Bu yüzden ödül ölçekleme eklendi (şartname bölüm 5): her ödül, eğitim tohumlarında ölçülen adım başı ortalama mutlak değerine bölünüyor.

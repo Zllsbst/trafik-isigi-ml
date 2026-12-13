@@ -1,0 +1,35 @@
+{
+ "esikler": [
+  1e-09,
+  0.0660445
+ ],
+ "seviye_sayisi": 3,
+ "kural": "boş = 0; diğer eşikler farklı değerler arası orta noktalardan, 3 kutuyu en dengeli dolduran (entropisi en büyük) seçim",
+ "tohumlar": [
+  1,
+  2,
+  3
+ ],
+ "talep": "normal",
+ "yuzdelikler_25_50_75": [
+  0.0,
+  0.0,
+  0.026417752727866173
+ ],
+ "sifir_orani": 0.7203703703703703,
+ "kutu_dagilimi": [
+  0.7203703703703703,
+  0.19293981481481481,
+  0.08668981481481482
+ ],
+ "ornek_sayisi": 8640,
+ "deger_dagilimi": {
+  "0.0000": 6224,
+  "0.0264": 348,
+  "0.0528": 1319,
+  "0.0793": 123,
+  "0.1057": 613,
+  "0.1321": 11,
+  "0.1585": 2
+ }
+}
