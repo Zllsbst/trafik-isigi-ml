@@ -34,11 +34,14 @@ Bu eşleşme koda elle yazılmadı, ışığın kendi tanımından okunuyor. Bu 
 ## Ayarlar (hiperparametreler)
 | Ad | Değer | Anlamı |
 |---|---|---|
-| `min_green` | 10 sn | Bir faz en az bu kadar yeşil kalır |
+| `min_green` | 5 sn (2026-12-13'e kadar 10 sn) | Bir faz en az bu kadar yeşil kalır; Seçenek A ile bütün yöntemlerde ortak |
 | `max_green` | 60 sn | Başka yönde bekleyen varsa bir faz en fazla bu kadar yeşil kalır |
 | karar aralığı | 5 sn | SUMO-RL'nin `delta_time` değeri, bütün yöntemlerde aynı |
 
-Kararlar 5 saniyede bir verildiği ve sarı 2 saniye sürdüğü için gerçekte en kısa yeşil yaklaşık **13 saniye** oluyor.
+Kararlar 5 saniyede bir verildiği için ölçülen yeşil süreler 5 sn'nin katlarına yakın çıkar. (Eski ayarda, min_green
+10 sn iken, gerçekte en kısa yeşil yaklaşık 13 sn oluyordu. Seçenek A, 2026-12-13: en kısa yeşil bütün yöntemlerde 5 sn,
+en uzun 60 sn; ayrıntı `notes/algoritma_qlearning.md` "Seçenek A" bölümü. İlk koşunun sonuçları
+`results/arsiv/ilk_kosu_esitsiz_sinirlar/`.)
 
 Bu değerler ayar yapılmadan seçildi. Ayar yapılacaksa yalnızca eğitim tohumlarıyla (1–10) yapılmalı.
 

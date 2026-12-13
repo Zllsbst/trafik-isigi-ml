@@ -60,7 +60,8 @@ Anlamı: Tahminini, "aldığım ödül + bundan sonra alabileceğim en iyi şey"
 | kuyruk sınırları | 0,02 / 0,15 / 0,40 | Boş / az / orta / çok |
 | bölüm sayısı | 100 | Her bölüm 3600 sn. Eğitim tohumları 1–10 sırayla döner, yani her tohum 10 kez görülür. |
 | checkpoint | 5 bölümde bir | `results/models/q_<ödül>_<tohum>.npz` |
-| eğitim tohumu | 0, 1, 2 | Her ödül için 3 bağımsız eğitim (ajanın rastgeleliği farklı) |
+| eğitim tohumu | 1, 2, 3, 4, 5 | Her ödül için 5 bağımsız eğitim (ajanın rastgeleliği farklı; 2026-12-13'e kadar 0, 1, 2) |
+| en uzun yeşil | 60 sn | Ortak koşucu zorlar; aşağıdaki "Seçenek A" bölümü |
 | değerlendirme | 10 bölümde bir | Açgözlü (ε = 0), eğitim tohumu 1'de; öğrenme eğrisi buradan |
 
 ## Neden seçildi?

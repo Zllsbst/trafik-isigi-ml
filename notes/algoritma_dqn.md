@@ -47,7 +47,8 @@ Fark şu: Q değerleri bir tabloda tutulmuyor, **küçük bir sinir ağı** tahm
 | gradyan kırpma | 10 | Ani büyük güncellemeleri önler |
 | ε | 1,0 → 0,05 | Toplam adımların ilk %50'sinde |
 | ödül ölçeği | bekleme_farki 17,5; kuyruk 2,7; basinc 4,1 | Ödül bu sayıya bölünür. Kural tabanlı koşudan (eğitim tohumu 1–3) adım başı ortalama mutlak ödül; `results/kalibrasyon/dqn_odul_olcegi.json` |
-| eğitim tohumu | 0, 1, 2 | Her ödül için 3 bağımsız eğitim |
+| eğitim tohumu | 1, 2, 3, 4, 5 | Her ödül için 5 bağımsız eğitim (2026-12-13'e kadar 0, 1, 2). Yoğun talep ek deneyi: 1, 2, 3 |
+| en uzun yeşil | 60 sn | SUMO-RL uygulamıyor; ortak koşucu zorlar (fazı koru → sıradaki yeşil faz), eğitimde ve testte. Ayrıntı `notes/algoritma_qlearning.md` "Seçenek A" |
 | bölüm sayısı | 100 | Q-Learning ile aynı |
 | checkpoint | 5 bölümde bir | Bellek dahil, `results/models/dqn_<ödül>_<tohum>.pt` |
 
