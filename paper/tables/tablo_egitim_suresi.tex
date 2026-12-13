@@ -1,27 +1,27 @@
-% Eğitim süresi (duvar saati; paralel koşulduğu için süreç başına süre), simülasyon sayısı
+% Eğitim süresi (duvar saati, dk). GA: nesil sürelerinin toplamı, her nesilde bireyler 10 süreçle paralel. RL: model başına, 18 model 10 süreçle aynı anda koştu (her model tek süreç). Simülasyon: GA = farklı birey × uygunluk tohumu; RL = eğitim bölümü + açgözlü değerlendirme
 % Üreten: src/analysis/make_tables.py
 \begin{tabular}{lrr}
 \toprule
 Yöntem & Eğitim süresi (dk) & Simülasyon \\
 \midrule
-Genetik algoritma & 4.900000 & 468 \\
-DQN (basınç), tohum 0 & 20.000000 & 100 \\
-DQN (basınç), tohum 1 & 19.900000 & 100 \\
-DQN (basınç), tohum 2 & 19.700000 & 100 \\
-DQN (bekleme farkı), tohum 0 & 23.900000 & 100 \\
-DQN (bekleme farkı), tohum 1 & 21.000000 & 100 \\
-DQN (bekleme farkı), tohum 2 & 21.100000 & 100 \\
-DQN (kuyruk), tohum 0 & 19.600000 & 100 \\
-DQN (kuyruk), tohum 1 & 19.400000 & 100 \\
-DQN (kuyruk), tohum 2 & 19.300000 & 100 \\
-Q-Learning (basınç), tohum 0 & 20.900000 & 100 \\
-Q-Learning (basınç), tohum 1 & 20.200000 & 100 \\
-Q-Learning (basınç), tohum 2 & 20.800000 & 100 \\
-Q-Learning (bekleme farkı), tohum 0 & 20.500000 & 100 \\
-Q-Learning (bekleme farkı), tohum 1 & 20.600000 & 100 \\
-Q-Learning (bekleme farkı), tohum 2 & 20.500000 & 100 \\
-Q-Learning (kuyruk), tohum 0 & 18.800000 & 100 \\
-Q-Learning (kuyruk), tohum 1 & 18.800000 & 100 \\
-Q-Learning (kuyruk), tohum 2 & 19.200000 & 100 \\
+Genetik algoritma & 11.500000 & 468 \\
+DQN (basınç), tohum 0 & 20.000000 & 111 \\
+DQN (basınç), tohum 1 & 19.900000 & 111 \\
+DQN (basınç), tohum 2 & 19.700000 & 111 \\
+DQN (bekleme farkı), tohum 0 & 23.900000 & 111 \\
+DQN (bekleme farkı), tohum 1 & 21.000000 & 111 \\
+DQN (bekleme farkı), tohum 2 & 21.100000 & 111 \\
+DQN (kuyruk), tohum 0 & 19.600000 & 111 \\
+DQN (kuyruk), tohum 1 & 19.400000 & 111 \\
+DQN (kuyruk), tohum 2 & 19.300000 & 111 \\
+Q-Learning (basınç), tohum 0 & 20.900000 & 111 \\
+Q-Learning (basınç), tohum 1 & 20.200000 & 111 \\
+Q-Learning (basınç), tohum 2 & 20.800000 & 111 \\
+Q-Learning (bekleme farkı), tohum 0 & 20.500000 & 111 \\
+Q-Learning (bekleme farkı), tohum 1 & 20.600000 & 111 \\
+Q-Learning (bekleme farkı), tohum 2 & 20.500000 & 111 \\
+Q-Learning (kuyruk), tohum 0 & 18.800000 & 111 \\
+Q-Learning (kuyruk), tohum 1 & 18.800000 & 111 \\
+Q-Learning (kuyruk), tohum 2 & 19.200000 & 111 \\
 \bottomrule
 \end{tabular}

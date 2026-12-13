@@ -129,16 +129,17 @@ def fig_learning_curves():
     fig, axes = plt.subplots(1, 2, figsize=(TWO_COL, 2.2), sharey=True)
     for ax, m in zip(axes, ["q_learning", "dqn"]):
         for r, g in d[d.yontem == m].groupby("odul"):
-            st = g.groupby("bolum").ort_toplam_bekleme_sn.agg(["mean", "min", "max"])
-            ax.plot(st.index, st["mean"], ls=REWARD_STYLE.get(r, "-"), color=COLORS[m], lw=1, label=L(r))
+            st = g.groupby("bolum").ort_toplam_bekleme_sn.agg(["median", "min", "max"])
+            ax.plot(st.index, st["median"], ls=REWARD_STYLE.get(r, "-"), color=COLORS[m], lw=1, label=L(r))
             ax.fill_between(st.index, st["min"], st["max"], color=COLORS[m], alpha=0.12, lw=0)
         ax.set_title(L(m), fontsize=8)
         ax.set_xlabel(L("bolum"))
+        ax.set_yscale("log")  # tek bir kilitlenen değerlendirme (~1000 sn) düz kısmı görünmez yapmasın
         ax.legend(frameon=False)
-    axes[0].set_ylabel(L("ort_toplam_bekleme_sn"))
+    axes[0].set_ylabel(L("ort_toplam_bekleme_sn") + ", log")
     save(fig, "ogrenme_egrileri",
          f"Açgözlü değerlendirme (ε = 0) her {config.RL_EVAL_EVERY} bölümde, eğitim tohumu {config.RL_EVAL_SEED}; "
-         "çizgi = 3 bağımsız eğitimin ortalaması, gölge = en küçük–en büyük; "
+         "çizgi = 3 bağımsız eğitimin medyanı, gölge = en küçük–en büyük; y ekseni logaritmik; "
          f"Q-Learning ε ilk %{int(100 * config.QL_EPS_DECAY_FRAC)} bölümde, DQN ilk %{int(100 * config.DQN_EPS_DECAY_FRAC)} adımda 1.0→0.05.")
 
 def fig_ga_convergence():

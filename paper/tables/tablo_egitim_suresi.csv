@@ -1,20 +1,20 @@
 Yöntem,Eğitim süresi (dk),Simülasyon
-Genetik algoritma,4.9,468
-"DQN (basınç), tohum 0",20.0,100
-"DQN (basınç), tohum 1",19.9,100
-"DQN (basınç), tohum 2",19.7,100
-"DQN (bekleme farkı), tohum 0",23.9,100
-"DQN (bekleme farkı), tohum 1",21.0,100
-"DQN (bekleme farkı), tohum 2",21.1,100
-"DQN (kuyruk), tohum 0",19.6,100
-"DQN (kuyruk), tohum 1",19.4,100
-"DQN (kuyruk), tohum 2",19.3,100
-"Q-Learning (basınç), tohum 0",20.9,100
-"Q-Learning (basınç), tohum 1",20.2,100
-"Q-Learning (basınç), tohum 2",20.8,100
-"Q-Learning (bekleme farkı), tohum 0",20.5,100
-"Q-Learning (bekleme farkı), tohum 1",20.6,100
-"Q-Learning (bekleme farkı), tohum 2",20.5,100
-"Q-Learning (kuyruk), tohum 0",18.8,100
-"Q-Learning (kuyruk), tohum 1",18.8,100
-"Q-Learning (kuyruk), tohum 2",19.2,100
+Genetik algoritma,11.5,468
+"DQN (basınç), tohum 0",20.0,111
+"DQN (basınç), tohum 1",19.9,111
+"DQN (basınç), tohum 2",19.7,111
+"DQN (bekleme farkı), tohum 0",23.9,111
+"DQN (bekleme farkı), tohum 1",21.0,111
+"DQN (bekleme farkı), tohum 2",21.1,111
+"DQN (kuyruk), tohum 0",19.6,111
+"DQN (kuyruk), tohum 1",19.4,111
+"DQN (kuyruk), tohum 2",19.3,111
+"Q-Learning (basınç), tohum 0",20.9,111
+"Q-Learning (basınç), tohum 1",20.2,111
+"Q-Learning (basınç), tohum 2",20.8,111
+"Q-Learning (bekleme farkı), tohum 0",20.5,111
+"Q-Learning (bekleme farkı), tohum 1",20.6,111
+"Q-Learning (bekleme farkı), tohum 2",20.5,111
+"Q-Learning (kuyruk), tohum 0",18.8,111
+"Q-Learning (kuyruk), tohum 1",18.8,111
+"Q-Learning (kuyruk), tohum 2",19.2,111

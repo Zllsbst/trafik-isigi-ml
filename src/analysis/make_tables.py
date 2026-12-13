@@ -227,18 +227,26 @@ def table_training_time():
     ga = config.MODELS_DIR / "ga_best.json"
     if ga.exists():
         d = json.loads(ga.read_text(encoding="utf-8"))
-        rows.append({L("yontem"): L("genetik_algoritma"), L("egitim_suresi_dk"): d["sure_dk"],
+        # ga_best.json'daki sure_dk yalnızca son başlatmadan sonrasını sayar (--resume ile devam edildiyse eksik).
+        # Nesil süreleri checkpoint'le korunduğu için toplam süre yakınsama kaydından alınır.
+        conv = config.RESULTS_DIR / "ga_yakinsama.csv"
+        sure = round(pd.read_csv(conv).sure_sn.sum() / 60, 1) if conv.exists() else d["sure_dk"]
+        rows.append({L("yontem"): L("genetik_algoritma"), L("egitim_suresi_dk"): sure,
                      "Simülasyon": d["farkli_birey_sayisi"] * len(d["uygunluk_tohumlari"])})
     for p in sorted(config.MODELS_DIR.glob("*_egitim_durumu.json")):
         if "_duman" in p.stem:
             continue
         d = json.loads(p.read_text(encoding="utf-8"))
         m = "q_learning" if d["algo"] == "qlearning" else "dqn"
+        ev = config.RESULTS_DIR / "learning" / (p.stem.replace("_egitim_durumu", "") + "_deger.csv")
+        n_eval = len(pd.read_csv(ev)) if ev.exists() else 0
         rows.append({L("yontem"): method_label(m, d["odul"]) + f", tohum {d.get('egitim_tohumu', '-')}",
-                     L("egitim_suresi_dk"): d["sure_dk"], "Simülasyon": d["bolum"]})
+                     L("egitim_suresi_dk"): d["sure_dk"], "Simülasyon": d["bolum"] + n_eval})
     if rows:
         save(pd.DataFrame(rows), "tablo_egitim_suresi",
-             "Eğitim süresi (duvar saati; paralel koşulduğu için süreç başına süre), simülasyon sayısı")
+             "Eğitim süresi (duvar saati, dk). GA: nesil sürelerinin toplamı, her nesilde bireyler 10 süreçle paralel. "
+             "RL: model başına, 18 model 10 süreçle aynı anda koştu (her model tek süreç). "
+             "Simülasyon: GA = farklı birey × uygunluk tohumu; RL = eğitim bölümü + açgözlü değerlendirme")
 
 
 if __name__ == "__main__":

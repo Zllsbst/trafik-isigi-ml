@@ -81,3 +81,18 @@ Anlamı: Tahminini, "aldığım ödül + bundan sonra alabileceğim en iyi şey"
 
 ## Süre tahmini
 3 ödül × 100 bölüm, DQN ile birlikte 6 model paralel. Bölüm başına ~30 sn olduğu için **yaklaşık 50–60 dk**.
+
+## Bulgu: basınç ödülüyle Q-Learning kararsız (2026-12-13, yalnızca eğitim verisiyle incelendi)
+Açgözlü değerlendirmeler (ε = 0, eğitim tohumu 1, 10 bölümde bir; `results/learning/q_basinc_<tohum>_deger.csv`):
+
+| Eğitim tohumu | Bölüm 50'ye kadar | Kilitlenen değerlendirmeler (ort. toplam bekleme) | Son değerlendirme (bölüm 100) | Ziyaret oranı (ilk → son) |
+|---|---|---|---|---|
+| 0 | 6–13 sn, düzgün | bölüm 80: 1045 sn, 100: 915 sn (582 / 538 araç giremedi) | 914,6 sn, kilitli | 0,21 → 0,49 |
+| 1 | 8–18 sn | bölüm 70: 225 sn | 10,8 sn | 0,21 → 0,49 |
+| 2 | 12–14 sn | bölüm 60: 1255 sn, 90: 240 sn | 24,2 sn | 0,23 → 0,50 |
+
+- Keşifli eğitim bölümlerinde (ε = 0,05) üç tohum da sağlıklı: son 10 bölümde ort. toplam bekleme ~10 sn, ödül ~−2500.
+- Ödülün işareti doğru (kötü değerlendirmede ödül çok daha negatif; işaret testi 3 de geçmişti). Ölçeği normal: adım başı ~−3,4, kilitlenmede ~−75.
+- **Kod hatası bulunmadı.** Neden: (1) SUMO-RL `max_green` değerini saklıyor ama uygulamıyor (`traffic_signal.py`, `set_next_phase`), yani ajan bir fazı sonsuza dek yeşil tutabilir. (2) 3 seviyeli durumda kuyruklar dolunca farklı durumlar aynı görünür. Açgözlü politika böyle bir durumda "fazı koru" eylemine kilitlenirse diğer kollar aç kalır. Eğitimde %5 rastgele eylem bu döngüyü kırdığı için eğitim ölçüleri iyi görünür.
+- Basınç ödülü (giriş − çıkış araç) ağa giremeyen araçları görmez; şerit dolunca ceza artmaz. Bu yüzden kilitlenme kuyruk ve bekleme farkı ödüllerine göre daha az cezalanır. Kuyruk ödülünde de bir kez (tohum 2, bölüm 80) kilitlenme görüldü; bekleme farkında hiç görülmedi.
+- Üç tohum da etkileniyor, yalnızca biri değil. Yeniden eğitim yapılmadı (kod hatası yok). Olası düzeltmeler (öğrenci kararı bekliyor): RL için de en uzun yeşil sınırı uygulamak, ya da modeli son bölüm yerine eğitim tohumundaki en iyi açgözlü değerlendirmeden seçmek.
