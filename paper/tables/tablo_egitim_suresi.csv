@@ -1,5 +1,6 @@
 Yöntem,Eğitim süresi (dk),Simülasyon
 Genetik algoritma,11.5,468
+Genetik algoritma (yoğunda eğitildi),49.1,1056
 "DQN (basınç), tohum 1",20.7,111
 "DQN (basınç), tohum 2",20.6,111
 "DQN (basınç), tohum 3",20.5,111
@@ -15,6 +16,15 @@ Genetik algoritma,11.5,468
 "DQN (kuyruk), tohum 3",22.1,111
 "DQN (kuyruk), tohum 4",22.2,111
 "DQN (kuyruk), tohum 5",22.1,111
+"DQN (yoğunda eğitildi) (basınç), tohum 1",40.1,111
+"DQN (yoğunda eğitildi) (basınç), tohum 2",40.1,111
+"DQN (yoğunda eğitildi) (basınç), tohum 3",40.0,111
+"DQN (yoğunda eğitildi) (bekleme farkı), tohum 1",48.0,111
+"DQN (yoğunda eğitildi) (bekleme farkı), tohum 2",48.0,111
+"DQN (yoğunda eğitildi) (bekleme farkı), tohum 3",48.2,111
+"DQN (yoğunda eğitildi) (kuyruk), tohum 1",41.1,111
+"DQN (yoğunda eğitildi) (kuyruk), tohum 2",41.0,111
+"DQN (yoğunda eğitildi) (kuyruk), tohum 3",40.9,111
 "Q-Learning (basınç), tohum 1",20.5,111
 "Q-Learning (basınç), tohum 2",20.3,111
 "Q-Learning (basınç), tohum 3",20.2,111

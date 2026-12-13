@@ -1,0 +1,26 @@
+{
+ "bolum": 100,
+ "toplam_bolum": 100,
+ "odul": "basinc",
+ "algo": "dqn",
+ "egitim_tohumu": 1,
+ "talep": "yogun",
+ "tarih": "2026-12-13T23:28:14",
+ "git_commit": "5211ba0",
+ "parametreler": {
+  "gamma": 0.95,
+  "lr": 0.001,
+  "buffer_size": 50000,
+  "batch_size": 64,
+  "learning_starts": 1000,
+  "target_update": 500,
+  "hidden": 64,
+  "reward_scale": 27.363425925925927,
+  "eps_total_steps": 72000,
+  "eps_decay_frac": 0.5,
+  "epsilon": 0.05,
+  "adim": 72000,
+  "egitim_tohumu": 1
+ },
+ "sure_dk": 40.1
+}
