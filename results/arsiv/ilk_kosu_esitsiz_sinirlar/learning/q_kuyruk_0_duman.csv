@@ -1,0 +1,4 @@
+bolum,trafik_tohumu,epsilon_bas,epsilon_son,ziyaret_orani,toplam_odul,ort_toplam_bekleme_sn,ort_duran_arac,gecen_arac,giremeyen_arac,sure_sn
+0,1,1.0,1.0,0.2114,-10402.0,53.8626,14.447222222222223,994,0,11.2
+1,2,0.5476,0.5476,0.2747,-3073.0,16.2316,4.268055555555556,992,0,4.6
+2,3,0.0952,0.0952,0.2963,-1800.0,9.915599999999998,2.5,996,0,3.6

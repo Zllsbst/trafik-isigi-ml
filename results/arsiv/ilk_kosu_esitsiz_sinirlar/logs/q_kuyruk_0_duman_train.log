@@ -1,0 +1,12 @@
+[16:34:14] q_kuyruk_0_duman: İŞ BAŞLADI: ödül kuyruk, eğitim tohumu 0, bölüm 1/3'den; ayarlar {'alpha': 0.1, 'gamma': 0.95, 'kuyruk_sinirlari': [1e-09, 0.0660445], 'epsilon': 1.0, 'durum_sayisi': None, 'ziyaret_edilen_durum_orani': None, 'egitim_tohumu': 0}
+[16:34:25] q_kuyruk_0_duman: DEĞERLENDİRME bölüm   0: ödül= -9138.00 ort_toplam_bekleme=  46.62 sn
+[16:34:37] q_kuyruk_0_duman: bölüm   1/3 trafik tohumu  1 ε=1.000->1.000 ödül=-10402.00 ziyaret=0.211 ort_toplam_bekleme=  53.86 sn (11.2 sn)
+[16:34:37] q_kuyruk_0_duman: checkpoint: bölüm 1/3 kaydedildi
+[16:34:44] q_kuyruk_0_duman: checkpoint yüklendi, bölüm 1'den devam
+[16:34:44] q_kuyruk_0_duman: İŞ BAŞLADI: ödül kuyruk, eğitim tohumu 0, bölüm 2/3'den; ayarlar {'alpha': 0.1, 'gamma': 0.95, 'kuyruk_sinirlari': [1e-09, 0.0660445], 'epsilon': 1.0, 'durum_sayisi': 648, 'ziyaret_edilen_durum_orani': 0.2114, 'egitim_tohumu': 0}
+[16:34:49] q_kuyruk_0_duman: bölüm   2/3 trafik tohumu  2 ε=0.548->0.548 ödül= -3073.00 ziyaret=0.275 ort_toplam_bekleme=  16.23 sn (4.6 sn)
+[16:34:50] q_kuyruk_0_duman: checkpoint: bölüm 2/3 kaydedildi
+[16:34:54] q_kuyruk_0_duman: bölüm   3/3 trafik tohumu  3 ε=0.095->0.095 ödül= -1800.00 ziyaret=0.296 ort_toplam_bekleme=   9.92 sn (3.6 sn)
+[16:34:58] q_kuyruk_0_duman: DEĞERLENDİRME bölüm   3: ödül= -2804.00 ort_toplam_bekleme=  14.91 sn
+[16:34:58] q_kuyruk_0_duman: checkpoint: bölüm 3/3 kaydedildi
+[16:34:58] q_kuyruk_0_duman: BİTTİ: 0.2 dk

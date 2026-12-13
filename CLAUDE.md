@@ -6,7 +6,9 @@ Bu dosya Claude Code için proje bağlamıdır. Her oturumun başında oku.
 - Tasarımın tek kaynağı repo kökündeki **`ALGORITMA_SPEC.md`** (öğrenci yazdı). Bu dosyadaki eski başlangıç değerleriyle çelişirse şartname geçerli.
 - Hedef: 2 gün içinde bütün eğitim ve test koşuları bitsin, sonuçlar `results/summary_all.csv`'de olsun. **Makale yazımı ve Ankara kavşağı şimdilik kapsam dışı.**
 - Talep seviyeleri yeniden tanımlandı (`notes/talep_seviyeleri.md`): az 0,30, **normal 0,40**, yoğun 1,00 (vhvh × SUMO `--scale`). Aşağıdaki "Baz sonuç" ve "Kural tabanlı sonuç" bölümleri eski tanımla (vhvh tam = ölçek 1,0) yapıldı; o koşular `results/arsiv/2026-12-02_vhvh_olcek1/` altına taşındı, makalede kullanılmaz.
-- Doğrulama testleri: `src/validate.py` (şartname bölüm 10), sonuç `results/kalibrasyon/dogrulama.txt`.
+- Doğrulama testleri: `src/validate.py` (şartname bölüm 10 + test 10: en uzun yeşil ≤ 60 sn), sonuç `results/kalibrasyon/dogrulama.txt`.
+- **Seçenek A (2026-12-13):** bütün yöntemlerde en kısa yeşil 5 sn, en uzun yeşil 60 sn (`config.MIN_GREEN/MAX_GREEN`); RL'de koşucu zorlar (`notes/algoritma_qlearning.md`). İlk koşu (eşit olmayan sınırlar) `results/arsiv/ilk_kosu_esitsiz_sinirlar/`. Yeni matris: 5 eğitim tohumu (1–5), S0 az/normal/yoğun, S1, S2, S3 k=1,2,3,4,6,8 + kol karartması; S3 bozuk şeritleri test tohumundan rastgele (`scenarios.fault_lanes`).
+- Emisyon birimi teyit edildi: tripinfo `CO2_abs` ve `fuel_abs` mg (sumo.dlr.de/docs/Simulation/Output/TripInfo.html; yakıt SUMO 1.14.0'dan beri mg, sumo.dlr.de/docs/Models/Emissions.html).
 
 ## Proje nedir?
 Zülal Öz'ün (22290481) YMH453 Makine Öğrenmesi dersi projesi. Konu hocaya sunuldu ve onaylandı. Sonuçlar bir **IEEE formatında makaleye** dönüşecek; bu yüzden her çıktı makalede kullanılabilecek kalitede olmalı.
@@ -25,7 +27,7 @@ Zülal Öz'ün (22290481) YMH453 Makine Öğrenmesi dersi projesi. Konu hocaya s
 
 ## Yöntemler
 1. Sabit zamanlı kontrol (baz yöntem) — **tamamlandı**
-2. Kural tabanlı kontrol (en uzun kuyruğa yeşil, min 10 / max 60 sn yeşil) — **tamamlandı**, onaylandı 2026-12-02; not: `notes/algoritma_kural_tabanli.md`
+2. Kural tabanlı kontrol (en uzun kuyruğa yeşil, min 5 / max 60 sn yeşil; 2026-12-13'e kadar min 10) — **tamamlandı**, onaylandı 2026-12-02; not: `notes/algoritma_kural_tabanli.md`
 3. Q-Learning (tablo tabanlı) — kod yazıldı, duman testi geçti, **onay bekliyor**; not: `notes/algoritma_qlearning.md`
 4. DQN — kod yazıldı, duman testi geçti, **onay bekliyor**; not: `notes/algoritma_dqn.md`
 5. Genetik Algoritma (yeşil süreleri optimize eder) — kod yazıldı, duman testi geçti, **onay bekliyor**; not: `notes/algoritma_ga.md`

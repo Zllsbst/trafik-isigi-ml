@@ -1,0 +1,11 @@
+[16:37:00] mod tam; başlangıçta sabit [33, 6, 33, 6] ve Webster [12, 6, 5, 5]; uygunluk tohumları [1], talep 'normal' (ölçek 0.4); ayarlar {'n_genes': 4, 'low': 5, 'high': 60, 'pop_size': 8, 'generations': 5, 'tournament': 3, 'crossover_rate': 0.9, 'mutation_rate': 0.2, 'mutation_step': 5, 'elitism': 2}
+[16:37:31] nesil   1/5  en iyi     9.68  ort   102.77  birey [12, 6, 5, 5]  (30.8 sn)
+[16:37:52] nesil   2/5  en iyi     9.12  ort    52.68  birey [12, 6, 5, 6]  (20.5 sn)
+[16:38:03] checkpoint yüklendi, nesil 2'dan devam
+[16:38:03] mod tam; başlangıçta sabit [33, 6, 33, 6] ve Webster [12, 6, 5, 5]; uygunluk tohumları [1], talep 'normal' (ölçek 0.4); ayarlar {'n_genes': 4, 'low': 5, 'high': 60, 'pop_size': 8, 'generations': 5, 'tournament': 3, 'crossover_rate': 0.9, 'mutation_rate': 0.2, 'mutation_step': 5, 'elitism': 2}
+[16:38:13] nesil   3/5  en iyi     9.05  ort    15.38  birey [12, 6, 6, 5]  (10.0 sn)
+[16:38:23] nesil   4/5  en iyi     9.05  ort     9.66  birey [12, 6, 6, 5]  (9.6 sn)
+[16:38:32] nesil   5/5  en iyi     9.05  ort     9.54  birey [12, 6, 6, 5]  (8.7 sn)
+[16:38:32] BİTTİ: en iyi birey [12, 6, 6, 5], uygunluk 9.05 sn, süre 0.5 dk, simüle edilen farklı birey 23
+[16:38:32] GA en iyisi sabit programından iyi ya da eşit: 9.05 <= 66.84
+[16:38:32] GA en iyisi Webster programından iyi ya da eşit: 9.05 <= 9.68

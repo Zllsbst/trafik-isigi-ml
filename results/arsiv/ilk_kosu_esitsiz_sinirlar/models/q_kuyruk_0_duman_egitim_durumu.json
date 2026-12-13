@@ -1,0 +1,22 @@
+{
+ "bolum": 3,
+ "toplam_bolum": 3,
+ "odul": "kuyruk",
+ "algo": "qlearning",
+ "egitim_tohumu": 0,
+ "tarih": "2026-12-13T16:34:58",
+ "git_commit": "f288603+degisiklik",
+ "parametreler": {
+  "alpha": 0.1,
+  "gamma": 0.95,
+  "kuyruk_sinirlari": [
+   1e-09,
+   0.0660445
+  ],
+  "epsilon": 0.0952,
+  "durum_sayisi": 648,
+  "ziyaret_edilen_durum_orani": 0.2963,
+  "egitim_tohumu": 0
+ },
+ "sure_dk": 0.2
+}

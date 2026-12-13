@@ -1,4 +1,4 @@
-"""Şartname bölüm 10: eğitimden önce geçmesi gereken 9 doğrulama testi.
+"""Şartname bölüm 10: 9 doğrulama testi + test 10 (en uzun yeşil <= config.MAX_GREEN, Seçenek A).
 
 Yalnızca EĞİTİM tohumları kullanılır (test tohumları 101–110'a bakılmaz). Koşular save=False ile
 yapılır (results/runs'a yazılmaz, summary_all.csv'yi kirletmez).
@@ -83,6 +83,25 @@ def action_part(rewards, gamma=0.95):
     W = -np.cumsum(rewards)
     W_prev = np.concatenate([[0.0], W[:-1]])
     return float(np.mean(G - W_prev))
+
+
+class Inatci:
+    """Her zaman mevcut fazı korumak isteyen kontrolcü: en uzun yeşil sınırının zorlandığını test eder."""
+    name, fixed_ts = "inatci", False
+
+    def params(self):
+        return {}
+
+    def reset(self, env):
+        pass
+
+    def act(self, obs, env):
+        return env.traffic_signals[env.ts_ids[0]].green_phase
+
+
+def run_inatci():
+    from runner import run_episode
+    return run_episode(Inatci(), seed=SEED, save=False, tag="v")
 
 
 def _rec_job(args):
@@ -240,17 +259,28 @@ if __name__ == "__main__":
     class _Env:
         traffic_signals = {"t": _TS()}
         ts_ids = ["t"]
-    sf = SensorFault(_Env(), config.SCENARIOS["S3_k8"]["seritler"])
+    from scenarios import fault_lanes
+    sf = SensorFault(_Env(), fault_lanes("S3_k8", SEED, _TS.lanes))
+    # tohuma bağlı şerit seçimi: aynı tohum aynı şeritler, tohumlar arası farklı, k düzeyleri iç içe
+    sel = {s: fault_lanes("S3_k2", s, _TS.lanes) for s in config.TEST_SEEDS}
+    same_seed = all(fault_lanes("S3_k2", s, _TS.lanes) == sel[s] for s in config.TEST_SEEDS)
+    varies = len({tuple(v) for v in sel.values()}) > 1
+    nested = all(set(fault_lanes("S3_k2", s, _TS.lanes)) <= set(fault_lanes("S3_k3", s, _TS.lanes))
+                 for s in config.TEST_SEEDS)
+    sizes = all(len(fault_lanes(f"S3_k{k}", s, _TS.lanes)) == k for k in config.S3_K_LEVELS for s in config.TEST_SEEDS)
     o = np.ones(21)
     zero_in = np.all(sf.apply(o, 1300)[5:] == 0) and np.all(sf.apply(o, 1300)[:5] == 1)
     untouched = np.all(sf.apply(o, 1100) == 1) and np.all(sf.apply(o, 1500) == 1)
     phys = all(np.isclose(rows["s3_sabit"][m], rows["s0_sabit"][m]) for m in M if m != "toplam_odul")
     acts = not np.isclose(rows["s3_kural"]["ort_toplam_bekleme_sn"], rows["kural_1"]["ort_toplam_bekleme_sn"])
-    ok8 = 1.7 <= a1 / a0 <= 2.3 and 2.4 <= e2 / max(e0, 1) <= 3.6 and zero_in and untouched and phys and acts
+    ok8 = (1.7 <= a1 / a0 <= 2.3 and 2.4 <= e2 / max(e0, 1) <= 3.6 and zero_in and untouched and phys and acts
+           and same_seed and varies and nested and sizes)
     report(8, "şoklar uygulanıyor", ok8,
            f"S1 şok aralığı geliş {a1}/{a0} = {a1 / a0:.2f}x; S2 Doğu kolu {e2}/{e0} = {e2 / max(e0, 1):.2f}x; "
            f"S3 aralıkta sıfırlama {zero_in}, aralık dışı dokunulmamış {untouched}; sabit S3 = S0 (fizik aynı) {phys}; "
-           f"kural S3 ≠ S0 (yöntem etkileniyor) {acts} "
+           f"kural S3 ≠ S0 (yöntem etkileniyor) {acts}; bozuk şeritler tohumdan: aynı tohum aynı {same_seed}, "
+           f"tohumlar arası farklı {varies} ({len({tuple(v) for v in sel.values()})} farklı k=2 seçimi / 10 tohum), "
+           f"iç içe {nested}, boyut = k {sizes} "
            f"({rows['s3_kural']['ort_toplam_bekleme_sn']:.2f} vs {rows['kural_1']['ort_toplam_bekleme_sn']:.2f} sn)")
 
     # 9. Duman testleri (ayrı süreçte: GA ve RL eğitim scriptleri)
@@ -264,8 +294,28 @@ if __name__ == "__main__":
     report(9, "duman testleri", ok9, ", ".join(f"{k}: çıkış kodu {rc}, bitti {d}, hata {e}"
                                                for k, (rc, d, e) in outs.items()))
 
+    # 10. En uzun yeşil <= MAX_GREEN: (a) bu doğrulamanın bütün koşuları, (b) her zaman "fazı koru" diyen
+    # inatçı bir kontrolcü (sınır zorlanmalı), (c) summary_all.csv varsa oradaki bütün koşular
+    inat = run_inatci()
+    own = max(r["max_yesil_sn"] for r in rows.values())
+    ok10 = own <= config.MAX_GREEN and inat["max_yesil_sn"] <= config.MAX_GREEN and inat["zorunlu_faz_degisimi"] > 0
+    det10 = (f"doğrulama koşularında en uzun yeşil {own} sn; inatçı kontrolcü {inat['max_yesil_sn']} sn "
+             f"({inat['zorunlu_faz_degisimi']} zorunlu faz değişimi)")
+    summ = config.RESULTS_DIR / "summary_all.csv"
+    if summ.exists():
+        d = pd.read_csv(summ)
+        if "max_yesil_sn" in d:
+            ok10 &= bool((d.max_yesil_sn <= config.MAX_GREEN).all())
+            det10 += (f"; summary_all.csv: {len(d)} satırın en uzunu {d.max_yesil_sn.max()} sn, "
+                      f"sınırı aşan {(d.max_yesil_sn > config.MAX_GREEN).sum()} satır; yöntem başına en uzun "
+                      + ", ".join(f"{k} {v}" for k, v in d.groupby("yontem").max_yesil_sn.max().items()))
+        else:
+            ok10 = False
+            det10 += "; summary_all.csv'de max_yesil_sn sütunu yok"
+    report(10, f"en uzun yeşil <= {config.MAX_GREEN} sn", ok10, det10)
+
     n_ok = sum(ok for _, ok, _ in RESULTS)
-    summary = f"\n{n_ok}/9 test geçti ({(datetime.now() - t0).seconds // 60} dk)"
+    summary = f"\n{n_ok}/{len(RESULTS)} test geçti ({(datetime.now() - t0).seconds // 60} dk)"
     print(summary)
     out = config.RESULTS_DIR / "kalibrasyon" / "dogrulama.txt"
     out.write_text(f"{datetime.now():%Y-%m-%d %H:%M}\n" + "\n".join(l for *_, l in RESULTS) + summary + "\n",

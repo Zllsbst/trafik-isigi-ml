@@ -1,0 +1,11 @@
+2026-12-13 15:34
+[GEÇTİ] 1. belirlenimcilik: aynı tohum iki kez -> sabit: 66.840 / 66.840 sn, kural: 10.694 / 10.694 sn, rast: 46.620 / 46.620 sn
+[GEÇTİ] 2. rastgele < kural tabanlı: tohum 1–3 toplam bekleme, rastgele [46.6, 52.0, 45.0] vs kural [10.7, 10.3, 11.1] sn
+[GEÇTİ] 3. ödül işaret testi: bekleme_farki ham indirimli getiri (tohum 1) kural -0.12, rastgele 5.90 (durum terimi W dahil, politikaları ayırmaz); bekleme_farki: eyleme bağlı getiri kural [-40.54, -37.37] > rastgele [-621.1, -761.08] (bölüm toplamı kural [-34.0, -20.0], rastgele [-19.0, -38.0]); kuyruk: indirimli getiri kural [-53.38, -50.85] > rastgele [-249.83, -280.21] (bölüm toplamı kural [-1968.0, -1881.0], rastgele [-9138.0, -10235.0]); basinc: indirimli getiri kural [-72.66, -68.83] > rastgele [-305.98, -345.36] (bölüm toplamı kural [-2690.0, -2558.0], rastgele [-11208.0, -12627.0]); kuyruk ödülü en büyük adım değeri -0.0 (≤ 0 olmalı)
+[GEÇTİ] 4. tohum ayrıklığı: eğitim ∩ test = ∅: True, GA uygunluk ⊂ eğitim: True, RL değerlendirme ∈ eğitim: True, ql_kutu_esikleri.json tohumları ⊂ eğitim: True, webster_normal.json tohumları ⊂ eğitim: True, talep kalibrasyonu ⊂ eğitim: True, gözlem kalibrasyonu ⊂ eğitim: True
+[GEÇTİ] 5. Q-Learning durum sayısı: 648 durum (3 seviye), eşikler [0.0, 0.066] kalibrasyon dosyasından (boş = 0; diğer eşikler farklı değerler arası orta noktalardan, 3 kutuyu en dengeli dolduran (entropisi en büyük) seçim); kutu doluluğu [0.72, 0.193, 0.087]
+[GEÇTİ] 6. GA tekdüze + başlangıçta sabit/Webster: en iyi uygunluk nesillere göre [97.0, 55.0, 4.0, 4.0, 4.0, 4.0]; ilk popülasyonda sabit [33, 6, 33, 6]: True, Webster [12, 6, 5, 5]: True; mutasyon 0.2
+[GEÇTİ] 7. ölçüt tutarlılığı: XML'den 66.840 sn vs koşucu 66.840 sn; araç sayısı 1000 = 964+36+0
+[GEÇTİ] 8. şoklar uygulanıyor: S1 şok aralığı geliş 172/84 = 2.05x; S2 Doğu kolu 26/8 = 3.25x; S3 aralıkta sıfırlama True, aralık dışı dokunulmamış True; sabit S3 = S0 (fizik aynı) True; kural S3 ≠ S0 (yöntem etkileniyor) True (24.56 vs 10.69 sn)
+[GEÇTİ] 9. duman testleri: GA: çıkış kodu 0, bitti True, hata 0, RL: çıkış kodu 0, bitti True, hata 0
+9/9 test geçti (2 dk)

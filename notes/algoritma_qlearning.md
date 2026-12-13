@@ -96,3 +96,15 @@ Açgözlü değerlendirmeler (ε = 0, eğitim tohumu 1, 10 bölümde bir; `resul
 - **Kod hatası bulunmadı.** Neden: (1) SUMO-RL `max_green` değerini saklıyor ama uygulamıyor (`traffic_signal.py`, `set_next_phase`), yani ajan bir fazı sonsuza dek yeşil tutabilir. (2) 3 seviyeli durumda kuyruklar dolunca farklı durumlar aynı görünür. Açgözlü politika böyle bir durumda "fazı koru" eylemine kilitlenirse diğer kollar aç kalır. Eğitimde %5 rastgele eylem bu döngüyü kırdığı için eğitim ölçüleri iyi görünür.
 - Basınç ödülü (giriş − çıkış araç) ağa giremeyen araçları görmez; şerit dolunca ceza artmaz. Bu yüzden kilitlenme kuyruk ve bekleme farkı ödüllerine göre daha az cezalanır. Kuyruk ödülünde de bir kez (tohum 2, bölüm 80) kilitlenme görüldü; bekleme farkında hiç görülmedi.
 - Üç tohum da etkileniyor, yalnızca biri değil. Yeniden eğitim yapılmadı (kod hatası yok). Olası düzeltmeler (öğrenci kararı bekliyor): RL için de en uzun yeşil sınırı uygulamak, ya da modeli son bölüm yerine eğitim tohumundaki en iyi açgözlü değerlendirmeden seçmek.
+
+## Seçenek A: ortak yeşil sınırları (2026-12-13, öğrenci kararı)
+- Bütün yöntemlerde en kısa yeşil 5 sn, en uzun yeşil 60 sn (`config.MIN_GREEN`, `config.MAX_GREEN`).
+- SUMO-RL en uzun yeşili uygulamadığı için sınır ortak koşucuda zorlanır (`runner.run_episode`, eğitimde ve testte aynı kod):
+  ajan mevcut yeşil fazı seçtiyse ve bu adımla (5 sn) yeşil 60 sn'yi aşacaksa, eylem faz sırasındaki **bir sonraki yeşil faza**
+  çevrilir: (faz + 1) mod 4. Yani Kuzey/Güney düz → Kuzey/Güney sola → Doğu/Batı düz → Doğu/Batı sola → başa.
+  Arada SUMO-RL'nin normal 2 sn sarısı yanar. Q-tablosu / DQN, ajanın istediği değil **gerçekten uygulanan** eylemden öğrenir.
+- Yeşil süresi her simülasyon saniyesinde ışığın durum metninden ölçülür (`RedTimer`): yeşil içeren durum metni değişmeden
+  kaç saniye sürdü. Her koşuda `max_yesil_sn` ve `zorunlu_faz_degisimi` sütunları yazılır.
+- Kural tabanlı en kısa yeşil 10 → 5 sn. Sabit, Webster ve GA etkilenmez (yeşilleri zaten 5–60 sn içinde).
+- Eğitim: 5 bağımsız eğitim tohumu (1–5; ajanın kendi rastgeleliği). Trafik tohumları yine 1–10.
+- Önceki koşu: `results/arsiv/ilk_kosu_esitsiz_sinirlar/`.

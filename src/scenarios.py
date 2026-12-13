@@ -96,6 +96,24 @@ def make_shock_route(base_route: Path, scenario: str) -> Path:
     return out
 
 
+def fault_lanes(scenario: str, seed: int, lanes: list[str]) -> list[str]:
+    """S3: bu tohumda bozulacak şeritler. Yalnızca tohuma bağlı (aynı tohum -> aynı şeritler).
+
+    k düzeyi: şeritlerin tohuma özgü rastgele sıralamasının ilk k'sı (iç içe alt kümeler).
+    Kol karartması: tohuma özgü rastgele bir kolun bütün şeritleri.
+    """
+    spec = config.SCENARIOS[scenario]
+    rng = np.random.default_rng([int(seed), config.S3_LANE_SALT])
+    order = [str(x) for x in rng.permutation(sorted(lanes))]
+    if spec.get("kol"):
+        arms = sorted({ln.rsplit("_", 1)[0] for ln in lanes})
+        arm = arms[int(np.random.default_rng([int(seed), config.S3_LANE_SALT, 1]).integers(len(arms)))]
+        return sorted(ln for ln in lanes if ln.rsplit("_", 1)[0] == arm)
+    if "k" in spec:
+        return order[:spec["k"]]
+    return list(spec["seritler"])
+
+
 class SensorFault:
     """S3: şok aralığında gözlemdeki seçilen şeritlerin yoğunluk ve kuyruk değerlerini 0 yapar."""
 

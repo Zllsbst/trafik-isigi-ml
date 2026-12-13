@@ -1,0 +1,1 @@
+{"alpha": 0.1, "gamma": 0.95, "kuyruk_sinirlari": [1e-09, 0.0660445], "epsilon": 0.3214, "durum_sayisi": 648, "ziyaret_edilen_durum_orani": 0.2731, "egitim_tohumu": 0, "rng": {"bit_generator": "PCG64", "state": {"state": 295503015099074780780367528624959708123, "inc": 87136372517582989555478159403783844777}, "has_uint32": 0, "uinteger": 3053956825}}

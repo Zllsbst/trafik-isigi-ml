@@ -1,0 +1,213 @@
+[16:54:23] q_kuyruk_1: İŞ BAŞLADI (iş 5/18): ödül kuyruk, eğitim tohumu 1, bölüm 1/100'den; ayarlar {'alpha': 0.1, 'gamma': 0.95, 'kuyruk_sinirlari': [1e-09, 0.0660445], 'epsilon': 1.0, 'durum_sayisi': None, 'ziyaret_edilen_durum_orani': None, 'egitim_tohumu': 1}
+[16:54:38] q_kuyruk_1: DEĞERLENDİRME bölüm   0: ödül= -8370.00 ort_toplam_bekleme=  42.82 sn
+[16:54:51] q_kuyruk_1: bölüm   1/100 trafik tohumu  1 ε=1.000->1.000 ödül= -7662.00 ziyaret=0.207 ort_toplam_bekleme=  39.34 sn (13.4 sn)
+[16:54:51] q_kuyruk_1: checkpoint: bölüm 1/100 kaydedildi
+[16:55:03] q_kuyruk_1: bölüm   2/100 trafik tohumu  2 ε=0.986->0.986 ödül= -5819.00 ziyaret=0.276 ort_toplam_bekleme=  29.95 sn (11.9 sn)
+[16:55:03] q_kuyruk_1: checkpoint: bölüm 2/100 kaydedildi
+[16:55:17] q_kuyruk_1: bölüm   3/100 trafik tohumu  3 ε=0.973->0.973 ödül= -7453.00 ziyaret=0.306 ort_toplam_bekleme=  38.67 sn (13.5 sn)
+[16:55:17] q_kuyruk_1: checkpoint: bölüm 3/100 kaydedildi
+[16:55:33] q_kuyruk_1: bölüm   4/100 trafik tohumu  4 ε=0.959->0.959 ödül= -5769.00 ziyaret=0.316 ort_toplam_bekleme=  29.67 sn (15.2 sn)
+[16:55:34] q_kuyruk_1: checkpoint: bölüm 4/100 kaydedildi
+[16:55:46] q_kuyruk_1: bölüm   5/100 trafik tohumu  5 ε=0.946->0.946 ödül= -5735.00 ziyaret=0.341 ort_toplam_bekleme=  29.51 sn (11.9 sn)
+[16:55:46] q_kuyruk_1: checkpoint: bölüm 5/100 kaydedildi
+[16:55:58] q_kuyruk_1: bölüm   6/100 trafik tohumu  6 ε=0.932->0.932 ödül= -5175.00 ziyaret=0.352 ort_toplam_bekleme=  26.75 sn (11.5 sn)
+[16:55:58] q_kuyruk_1: checkpoint: bölüm 6/100 kaydedildi
+[16:56:09] q_kuyruk_1: bölüm   7/100 trafik tohumu  7 ε=0.919->0.919 ödül= -4511.00 ziyaret=0.355 ort_toplam_bekleme=  23.44 sn (11.1 sn)
+[16:56:09] q_kuyruk_1: checkpoint: bölüm 7/100 kaydedildi
+[16:56:20] q_kuyruk_1: bölüm   8/100 trafik tohumu  8 ε=0.905->0.905 ödül= -4608.00 ziyaret=0.356 ort_toplam_bekleme=  23.86 sn (11.1 sn)
+[16:56:20] q_kuyruk_1: checkpoint: bölüm 8/100 kaydedildi
+[16:56:31] q_kuyruk_1: bölüm   9/100 trafik tohumu  9 ε=0.891->0.891 ödül= -4110.00 ziyaret=0.364 ort_toplam_bekleme=  21.39 sn (10.7 sn)
+[16:56:31] q_kuyruk_1: checkpoint: bölüm 9/100 kaydedildi
+[16:56:43] q_kuyruk_1: bölüm  10/100 trafik tohumu 10 ε=0.878->0.878 ödül= -4342.00 ziyaret=0.370 ort_toplam_bekleme=  22.54 sn (10.9 sn)
+[16:56:52] q_kuyruk_1: DEĞERLENDİRME bölüm  10: ödül= -1866.00 ort_toplam_bekleme=  10.22 sn
+[16:56:53] q_kuyruk_1: checkpoint: bölüm 10/100 kaydedildi
+[16:57:03] q_kuyruk_1: bölüm  11/100 trafik tohumu  1 ε=0.864->0.864 ödül= -3912.00 ziyaret=0.372 ort_toplam_bekleme=  20.44 sn (10.7 sn)
+[16:57:04] q_kuyruk_1: checkpoint: bölüm 11/100 kaydedildi
+[16:57:15] q_kuyruk_1: bölüm  12/100 trafik tohumu  2 ε=0.851->0.851 ödül= -4326.00 ziyaret=0.380 ort_toplam_bekleme=  22.49 sn (11.0 sn)
+[16:57:15] q_kuyruk_1: checkpoint: bölüm 12/100 kaydedildi
+[16:57:26] q_kuyruk_1: bölüm  13/100 trafik tohumu  3 ε=0.837->0.837 ödül= -4222.00 ziyaret=0.384 ort_toplam_bekleme=  22.00 sn (10.9 sn)
+[16:57:26] q_kuyruk_1: checkpoint: bölüm 13/100 kaydedildi
+[16:57:37] q_kuyruk_1: bölüm  14/100 trafik tohumu  4 ε=0.824->0.824 ödül= -3934.00 ziyaret=0.384 ort_toplam_bekleme=  20.48 sn (10.8 sn)
+[16:57:37] q_kuyruk_1: checkpoint: bölüm 14/100 kaydedildi
+[16:57:48] q_kuyruk_1: bölüm  15/100 trafik tohumu  5 ε=0.810->0.810 ödül= -3551.00 ziyaret=0.386 ort_toplam_bekleme=  18.66 sn (10.5 sn)
+[16:57:48] q_kuyruk_1: checkpoint: bölüm 15/100 kaydedildi
+[16:57:59] q_kuyruk_1: bölüm  16/100 trafik tohumu  6 ε=0.796->0.796 ödül= -3677.00 ziyaret=0.387 ort_toplam_bekleme=  19.18 sn (10.5 sn)
+[16:57:59] q_kuyruk_1: checkpoint: bölüm 16/100 kaydedildi
+[16:58:10] q_kuyruk_1: bölüm  17/100 trafik tohumu  7 ε=0.783->0.783 ödül= -4423.00 ziyaret=0.389 ort_toplam_bekleme=  23.03 sn (11.0 sn)
+[16:58:10] q_kuyruk_1: checkpoint: bölüm 17/100 kaydedildi
+[16:58:21] q_kuyruk_1: bölüm  18/100 trafik tohumu  8 ε=0.769->0.769 ödül= -3432.00 ziyaret=0.392 ort_toplam_bekleme=  18.04 sn (10.5 sn)
+[16:58:21] q_kuyruk_1: checkpoint: bölüm 18/100 kaydedildi
+[16:58:31] q_kuyruk_1: bölüm  19/100 trafik tohumu  9 ε=0.756->0.756 ödül= -3146.00 ziyaret=0.401 ort_toplam_bekleme=  16.56 sn (10.4 sn)
+[16:58:31] q_kuyruk_1: checkpoint: bölüm 19/100 kaydedildi
+[16:58:42] q_kuyruk_1: bölüm  20/100 trafik tohumu 10 ε=0.742->0.742 ödül= -3802.00 ziyaret=0.407 ort_toplam_bekleme=  19.89 sn (10.7 sn)
+[16:58:52] q_kuyruk_1: DEĞERLENDİRME bölüm  20: ödül= -1400.00 ort_toplam_bekleme=   7.84 sn
+[16:58:52] q_kuyruk_1: checkpoint: bölüm 20/100 kaydedildi
+[16:59:02] q_kuyruk_1: bölüm  21/100 trafik tohumu  1 ε=0.729->0.729 ödül= -3179.00 ziyaret=0.407 ort_toplam_bekleme=  16.78 sn (10.4 sn)
+[16:59:02] q_kuyruk_1: checkpoint: bölüm 21/100 kaydedildi
+[16:59:13] q_kuyruk_1: bölüm  22/100 trafik tohumu  2 ε=0.715->0.715 ödül= -2933.00 ziyaret=0.409 ort_toplam_bekleme=  15.53 sn (10.2 sn)
+[16:59:13] q_kuyruk_1: checkpoint: bölüm 22/100 kaydedildi
+[16:59:23] q_kuyruk_1: bölüm  23/100 trafik tohumu  3 ε=0.701->0.701 ödül= -2917.00 ziyaret=0.409 ort_toplam_bekleme=  15.39 sn (10.3 sn)
+[16:59:23] q_kuyruk_1: checkpoint: bölüm 23/100 kaydedildi
+[16:59:34] q_kuyruk_1: bölüm  24/100 trafik tohumu  4 ε=0.688->0.688 ödül= -3260.00 ziyaret=0.410 ort_toplam_bekleme=  17.10 sn (10.4 sn)
+[16:59:34] q_kuyruk_1: checkpoint: bölüm 24/100 kaydedildi
+[16:59:45] q_kuyruk_1: bölüm  25/100 trafik tohumu  5 ε=0.674->0.674 ödül= -2897.00 ziyaret=0.410 ort_toplam_bekleme=  15.35 sn (10.3 sn)
+[16:59:45] q_kuyruk_1: checkpoint: bölüm 25/100 kaydedildi
+[16:59:55] q_kuyruk_1: bölüm  26/100 trafik tohumu  6 ε=0.661->0.661 ödül= -2580.00 ziyaret=0.410 ort_toplam_bekleme=  13.81 sn (10.1 sn)
+[16:59:55] q_kuyruk_1: checkpoint: bölüm 26/100 kaydedildi
+[17:00:05] q_kuyruk_1: bölüm  27/100 trafik tohumu  7 ε=0.647->0.647 ödül= -2537.00 ziyaret=0.410 ort_toplam_bekleme=  13.61 sn (10.0 sn)
+[17:00:05] q_kuyruk_1: checkpoint: bölüm 27/100 kaydedildi
+[17:00:16] q_kuyruk_1: bölüm  28/100 trafik tohumu  8 ε=0.634->0.634 ödül= -2964.00 ziyaret=0.427 ort_toplam_bekleme=  15.75 sn (10.2 sn)
+[17:00:16] q_kuyruk_1: checkpoint: bölüm 28/100 kaydedildi
+[17:00:26] q_kuyruk_1: bölüm  29/100 trafik tohumu  9 ε=0.620->0.620 ödül= -3022.00 ziyaret=0.427 ort_toplam_bekleme=  15.96 sn (10.2 sn)
+[17:00:26] q_kuyruk_1: checkpoint: bölüm 29/100 kaydedildi
+[17:00:37] q_kuyruk_1: bölüm  30/100 trafik tohumu 10 ε=0.606->0.606 ödül= -2582.00 ziyaret=0.427 ort_toplam_bekleme=  13.76 sn (10.2 sn)
+[17:00:46] q_kuyruk_1: DEĞERLENDİRME bölüm  30: ödül= -1348.00 ort_toplam_bekleme=   7.57 sn
+[17:00:46] q_kuyruk_1: checkpoint: bölüm 30/100 kaydedildi
+[17:00:56] q_kuyruk_1: bölüm  31/100 trafik tohumu  1 ε=0.593->0.593 ödül= -2279.00 ziyaret=0.427 ort_toplam_bekleme=  12.24 sn (10.0 sn)
+[17:00:56] q_kuyruk_1: checkpoint: bölüm 31/100 kaydedildi
+[17:01:07] q_kuyruk_1: bölüm  32/100 trafik tohumu  2 ε=0.579->0.579 ödül= -2685.00 ziyaret=0.431 ort_toplam_bekleme=  14.28 sn (10.1 sn)
+[17:01:07] q_kuyruk_1: checkpoint: bölüm 32/100 kaydedildi
+[17:01:17] q_kuyruk_1: bölüm  33/100 trafik tohumu  3 ε=0.566->0.566 ödül= -2395.00 ziyaret=0.431 ort_toplam_bekleme=  12.92 sn (10.1 sn)
+[17:01:17] q_kuyruk_1: checkpoint: bölüm 33/100 kaydedildi
+[17:01:27] q_kuyruk_1: bölüm  34/100 trafik tohumu  4 ε=0.552->0.552 ödül= -2051.00 ziyaret=0.431 ort_toplam_bekleme=  11.06 sn (9.8 sn)
+[17:01:27] q_kuyruk_1: checkpoint: bölüm 34/100 kaydedildi
+[17:01:38] q_kuyruk_1: bölüm  35/100 trafik tohumu  5 ε=0.539->0.539 ödül= -2332.00 ziyaret=0.431 ort_toplam_bekleme=  12.57 sn (10.1 sn)
+[17:01:38] q_kuyruk_1: checkpoint: bölüm 35/100 kaydedildi
+[17:01:48] q_kuyruk_1: bölüm  36/100 trafik tohumu  6 ε=0.525->0.525 ödül= -2296.00 ziyaret=0.431 ort_toplam_bekleme=  12.30 sn (10.0 sn)
+[17:01:48] q_kuyruk_1: checkpoint: bölüm 36/100 kaydedildi
+[17:01:58] q_kuyruk_1: bölüm  37/100 trafik tohumu  7 ε=0.511->0.511 ödül= -2166.00 ziyaret=0.431 ort_toplam_bekleme=  11.77 sn (9.9 sn)
+[17:01:58] q_kuyruk_1: checkpoint: bölüm 37/100 kaydedildi
+[17:02:08] q_kuyruk_1: bölüm  38/100 trafik tohumu  8 ε=0.498->0.498 ödül= -2216.00 ziyaret=0.431 ort_toplam_bekleme=  11.96 sn (10.0 sn)
+[17:02:08] q_kuyruk_1: checkpoint: bölüm 38/100 kaydedildi
+[17:02:18] q_kuyruk_1: bölüm  39/100 trafik tohumu  9 ε=0.484->0.484 ödül= -2202.00 ziyaret=0.431 ort_toplam_bekleme=  11.88 sn (9.9 sn)
+[17:02:18] q_kuyruk_1: checkpoint: bölüm 39/100 kaydedildi
+[17:02:29] q_kuyruk_1: bölüm  40/100 trafik tohumu 10 ε=0.471->0.471 ödül= -2388.00 ziyaret=0.431 ort_toplam_bekleme=  12.88 sn (9.9 sn)
+[17:02:39] q_kuyruk_1: DEĞERLENDİRME bölüm  40: ödül= -2950.00 ort_toplam_bekleme=  15.66 sn
+[17:02:39] q_kuyruk_1: checkpoint: bölüm 40/100 kaydedildi
+[17:02:49] q_kuyruk_1: bölüm  41/100 trafik tohumu  1 ε=0.457->0.457 ödül= -2354.00 ziyaret=0.438 ort_toplam_bekleme=  12.62 sn (10.0 sn)
+[17:02:49] q_kuyruk_1: checkpoint: bölüm 41/100 kaydedildi
+[17:02:59] q_kuyruk_1: bölüm  42/100 trafik tohumu  2 ε=0.444->0.444 ödül= -2136.00 ziyaret=0.438 ort_toplam_bekleme=  11.58 sn (9.8 sn)
+[17:02:59] q_kuyruk_1: checkpoint: bölüm 42/100 kaydedildi
+[17:03:09] q_kuyruk_1: bölüm  43/100 trafik tohumu  3 ε=0.430->0.430 ödül= -1950.00 ziyaret=0.440 ort_toplam_bekleme=  10.65 sn (9.8 sn)
+[17:03:09] q_kuyruk_1: checkpoint: bölüm 43/100 kaydedildi
+[17:03:19] q_kuyruk_1: bölüm  44/100 trafik tohumu  4 ε=0.416->0.416 ödül= -1768.00 ziyaret=0.440 ort_toplam_bekleme=   9.60 sn (9.6 sn)
+[17:03:19] q_kuyruk_1: checkpoint: bölüm 44/100 kaydedildi
+[17:03:29] q_kuyruk_1: bölüm  45/100 trafik tohumu  5 ε=0.403->0.403 ödül= -1984.00 ziyaret=0.440 ort_toplam_bekleme=  10.83 sn (9.8 sn)
+[17:03:29] q_kuyruk_1: checkpoint: bölüm 45/100 kaydedildi
+[17:03:39] q_kuyruk_1: bölüm  46/100 trafik tohumu  6 ε=0.389->0.389 ödül= -2036.00 ziyaret=0.448 ort_toplam_bekleme=  11.08 sn (9.7 sn)
+[17:03:39] q_kuyruk_1: checkpoint: bölüm 46/100 kaydedildi
+[17:03:49] q_kuyruk_1: bölüm  47/100 trafik tohumu  7 ε=0.376->0.376 ödül= -2014.00 ziyaret=0.448 ort_toplam_bekleme=  10.97 sn (9.8 sn)
+[17:03:49] q_kuyruk_1: checkpoint: bölüm 47/100 kaydedildi
+[17:03:59] q_kuyruk_1: bölüm  48/100 trafik tohumu  8 ε=0.362->0.362 ödül= -1760.00 ziyaret=0.448 ort_toplam_bekleme=   9.69 sn (9.7 sn)
+[17:03:59] q_kuyruk_1: checkpoint: bölüm 48/100 kaydedildi
+[17:04:09] q_kuyruk_1: bölüm  49/100 trafik tohumu  9 ε=0.349->0.349 ödül= -1995.00 ziyaret=0.448 ort_toplam_bekleme=  10.83 sn (9.8 sn)
+[17:04:09] q_kuyruk_1: checkpoint: bölüm 49/100 kaydedildi
+[17:04:19] q_kuyruk_1: bölüm  50/100 trafik tohumu 10 ε=0.335->0.335 ödül= -1808.00 ziyaret=0.448 ort_toplam_bekleme=   9.95 sn (9.7 sn)
+[17:04:29] q_kuyruk_1: DEĞERLENDİRME bölüm  50: ödül= -1207.00 ort_toplam_bekleme=   7.00 sn
+[17:04:29] q_kuyruk_1: checkpoint: bölüm 50/100 kaydedildi
+[17:04:38] q_kuyruk_1: bölüm  51/100 trafik tohumu  1 ε=0.321->0.321 ödül= -1436.00 ziyaret=0.448 ort_toplam_bekleme=   8.10 sn (9.4 sn)
+[17:04:39] q_kuyruk_1: checkpoint: bölüm 51/100 kaydedildi
+[17:04:48] q_kuyruk_1: bölüm  52/100 trafik tohumu  2 ε=0.308->0.308 ödül= -1792.00 ziyaret=0.448 ort_toplam_bekleme=   9.90 sn (9.7 sn)
+[17:04:49] q_kuyruk_1: checkpoint: bölüm 52/100 kaydedildi
+[17:04:58] q_kuyruk_1: bölüm  53/100 trafik tohumu  3 ε=0.294->0.294 ödül= -1729.00 ziyaret=0.448 ort_toplam_bekleme=   9.56 sn (9.7 sn)
+[17:04:59] q_kuyruk_1: checkpoint: bölüm 53/100 kaydedildi
+[17:05:08] q_kuyruk_1: bölüm  54/100 trafik tohumu  4 ε=0.281->0.281 ödül= -1701.00 ziyaret=0.448 ort_toplam_bekleme=   9.34 sn (9.6 sn)
+[17:05:08] q_kuyruk_1: checkpoint: bölüm 54/100 kaydedildi
+[17:05:18] q_kuyruk_1: bölüm  55/100 trafik tohumu  5 ε=0.267->0.267 ödül= -1614.00 ziyaret=0.448 ort_toplam_bekleme=   8.91 sn (9.5 sn)
+[17:05:18] q_kuyruk_1: checkpoint: bölüm 55/100 kaydedildi
+[17:05:28] q_kuyruk_1: bölüm  56/100 trafik tohumu  6 ε=0.254->0.254 ödül= -1683.00 ziyaret=0.448 ort_toplam_bekleme=   9.25 sn (9.6 sn)
+[17:05:28] q_kuyruk_1: checkpoint: bölüm 56/100 kaydedildi
+[17:05:38] q_kuyruk_1: bölüm  57/100 trafik tohumu  7 ε=0.240->0.240 ödül= -1577.00 ziyaret=0.448 ort_toplam_bekleme=   8.74 sn (9.5 sn)
+[17:05:38] q_kuyruk_1: checkpoint: bölüm 57/100 kaydedildi
+[17:05:48] q_kuyruk_1: bölüm  58/100 trafik tohumu  8 ε=0.226->0.226 ödül= -1617.00 ziyaret=0.448 ort_toplam_bekleme=   8.99 sn (9.6 sn)
+[17:05:48] q_kuyruk_1: checkpoint: bölüm 58/100 kaydedildi
+[17:05:58] q_kuyruk_1: bölüm  59/100 trafik tohumu  9 ε=0.213->0.213 ödül= -1432.00 ziyaret=0.448 ort_toplam_bekleme=   8.02 sn (9.5 sn)
+[17:05:58] q_kuyruk_1: checkpoint: bölüm 59/100 kaydedildi
+[17:06:07] q_kuyruk_1: bölüm  60/100 trafik tohumu 10 ε=0.199->0.199 ödül= -1541.00 ziyaret=0.448 ort_toplam_bekleme=   8.61 sn (9.5 sn)
+[17:06:17] q_kuyruk_1: DEĞERLENDİRME bölüm  60: ödül= -1051.00 ort_toplam_bekleme=   6.08 sn
+[17:06:17] q_kuyruk_1: checkpoint: bölüm 60/100 kaydedildi
+[17:06:26] q_kuyruk_1: bölüm  61/100 trafik tohumu  1 ε=0.186->0.186 ödül= -1530.00 ziyaret=0.449 ort_toplam_bekleme=   8.50 sn (9.4 sn)
+[17:06:26] q_kuyruk_1: checkpoint: bölüm 61/100 kaydedildi
+[17:06:36] q_kuyruk_1: bölüm  62/100 trafik tohumu  2 ε=0.172->0.172 ödül= -1625.00 ziyaret=0.449 ort_toplam_bekleme=   9.06 sn (9.5 sn)
+[17:06:36] q_kuyruk_1: checkpoint: bölüm 62/100 kaydedildi
+[17:06:46] q_kuyruk_1: bölüm  63/100 trafik tohumu  3 ε=0.159->0.159 ödül= -1378.00 ziyaret=0.449 ort_toplam_bekleme=   7.74 sn (9.4 sn)
+[17:06:46] q_kuyruk_1: checkpoint: bölüm 63/100 kaydedildi
+[17:06:55] q_kuyruk_1: bölüm  64/100 trafik tohumu  4 ε=0.145->0.145 ödül= -1373.00 ziyaret=0.449 ort_toplam_bekleme=   7.70 sn (9.4 sn)
+[17:06:56] q_kuyruk_1: checkpoint: bölüm 64/100 kaydedildi
+[17:07:05] q_kuyruk_1: bölüm  65/100 trafik tohumu  5 ε=0.131->0.131 ödül= -1476.00 ziyaret=0.449 ort_toplam_bekleme=   8.27 sn (9.5 sn)
+[17:07:05] q_kuyruk_1: checkpoint: bölüm 65/100 kaydedildi
+[17:07:15] q_kuyruk_1: bölüm  66/100 trafik tohumu  6 ε=0.118->0.118 ödül= -1347.00 ziyaret=0.449 ort_toplam_bekleme=   7.58 sn (9.4 sn)
+[17:07:15] q_kuyruk_1: checkpoint: bölüm 66/100 kaydedildi
+[17:07:25] q_kuyruk_1: bölüm  67/100 trafik tohumu  7 ε=0.104->0.104 ödül= -1241.00 ziyaret=0.449 ort_toplam_bekleme=   7.07 sn (9.3 sn)
+[17:07:25] q_kuyruk_1: checkpoint: bölüm 67/100 kaydedildi
+[17:07:34] q_kuyruk_1: bölüm  68/100 trafik tohumu  8 ε=0.091->0.091 ödül= -1212.00 ziyaret=0.449 ort_toplam_bekleme=   6.92 sn (9.2 sn)
+[17:07:34] q_kuyruk_1: checkpoint: bölüm 68/100 kaydedildi
+[17:07:44] q_kuyruk_1: bölüm  69/100 trafik tohumu  9 ε=0.077->0.077 ödül= -1233.00 ziyaret=0.449 ort_toplam_bekleme=   6.99 sn (9.3 sn)
+[17:07:44] q_kuyruk_1: checkpoint: bölüm 69/100 kaydedildi
+[17:07:53] q_kuyruk_1: bölüm  70/100 trafik tohumu 10 ε=0.064->0.064 ödül= -1439.00 ziyaret=0.449 ort_toplam_bekleme=   8.02 sn (9.3 sn)
+[17:08:03] q_kuyruk_1: DEĞERLENDİRME bölüm  70: ödül= -1142.00 ort_toplam_bekleme=   6.62 sn
+[17:08:03] q_kuyruk_1: checkpoint: bölüm 70/100 kaydedildi
+[17:08:12] q_kuyruk_1: bölüm  71/100 trafik tohumu  1 ε=0.050->0.050 ödül= -1251.00 ziyaret=0.449 ort_toplam_bekleme=   7.12 sn (9.3 sn)
+[17:08:12] q_kuyruk_1: checkpoint: bölüm 71/100 kaydedildi
+[17:08:22] q_kuyruk_1: bölüm  72/100 trafik tohumu  2 ε=0.050->0.050 ödül= -1503.00 ziyaret=0.449 ort_toplam_bekleme=   8.31 sn (9.4 sn)
+[17:08:22] q_kuyruk_1: checkpoint: bölüm 72/100 kaydedildi
+[17:08:32] q_kuyruk_1: bölüm  73/100 trafik tohumu  3 ε=0.050->0.050 ödül= -1504.00 ziyaret=0.449 ort_toplam_bekleme=   8.42 sn (9.4 sn)
+[17:08:32] q_kuyruk_1: checkpoint: bölüm 73/100 kaydedildi
+[17:08:42] q_kuyruk_1: bölüm  74/100 trafik tohumu  4 ε=0.050->0.050 ödül= -1527.00 ziyaret=0.449 ort_toplam_bekleme=   8.47 sn (9.6 sn)
+[17:08:42] q_kuyruk_1: checkpoint: bölüm 74/100 kaydedildi
+[17:08:51] q_kuyruk_1: bölüm  75/100 trafik tohumu  5 ε=0.050->0.050 ödül= -1623.00 ziyaret=0.451 ort_toplam_bekleme=   8.91 sn (9.5 sn)
+[17:08:52] q_kuyruk_1: checkpoint: bölüm 75/100 kaydedildi
+[17:09:01] q_kuyruk_1: bölüm  76/100 trafik tohumu  6 ε=0.050->0.050 ödül= -1188.00 ziyaret=0.451 ort_toplam_bekleme=   6.77 sn (9.3 sn)
+[17:09:01] q_kuyruk_1: checkpoint: bölüm 76/100 kaydedildi
+[17:09:10] q_kuyruk_1: bölüm  77/100 trafik tohumu  7 ε=0.050->0.050 ödül= -1175.00 ziyaret=0.451 ort_toplam_bekleme=   6.78 sn (9.3 sn)
+[17:09:11] q_kuyruk_1: checkpoint: bölüm 77/100 kaydedildi
+[17:09:20] q_kuyruk_1: bölüm  78/100 trafik tohumu  8 ε=0.050->0.050 ödül= -1323.00 ziyaret=0.451 ort_toplam_bekleme=   7.46 sn (9.3 sn)
+[17:09:20] q_kuyruk_1: checkpoint: bölüm 78/100 kaydedildi
+[17:09:30] q_kuyruk_1: bölüm  79/100 trafik tohumu  9 ε=0.050->0.050 ödül= -1573.00 ziyaret=0.451 ort_toplam_bekleme=   8.84 sn (9.4 sn)
+[17:09:30] q_kuyruk_1: checkpoint: bölüm 79/100 kaydedildi
+[17:09:39] q_kuyruk_1: bölüm  80/100 trafik tohumu 10 ε=0.050->0.050 ödül= -1304.00 ziyaret=0.451 ort_toplam_bekleme=   7.33 sn (9.3 sn)
+[17:09:49] q_kuyruk_1: DEĞERLENDİRME bölüm  80: ödül= -1388.00 ort_toplam_bekleme=   7.79 sn
+[17:09:49] q_kuyruk_1: checkpoint: bölüm 80/100 kaydedildi
+[17:09:58] q_kuyruk_1: bölüm  81/100 trafik tohumu  1 ε=0.050->0.050 ödül= -1297.00 ziyaret=0.451 ort_toplam_bekleme=   7.29 sn (9.3 sn)
+[17:09:58] q_kuyruk_1: checkpoint: bölüm 81/100 kaydedildi
+[17:10:08] q_kuyruk_1: bölüm  82/100 trafik tohumu  2 ε=0.050->0.050 ödül= -1285.00 ziyaret=0.451 ort_toplam_bekleme=   7.34 sn (9.4 sn)
+[17:10:08] q_kuyruk_1: checkpoint: bölüm 82/100 kaydedildi
+[17:10:18] q_kuyruk_1: bölüm  83/100 trafik tohumu  3 ε=0.050->0.050 ödül= -1398.00 ziyaret=0.451 ort_toplam_bekleme=   7.82 sn (9.3 sn)
+[17:10:18] q_kuyruk_1: checkpoint: bölüm 83/100 kaydedildi
+[17:10:27] q_kuyruk_1: bölüm  84/100 trafik tohumu  4 ε=0.050->0.050 ödül= -1456.00 ziyaret=0.451 ort_toplam_bekleme=   8.10 sn (9.4 sn)
+[17:10:27] q_kuyruk_1: checkpoint: bölüm 84/100 kaydedildi
+[17:10:37] q_kuyruk_1: bölüm  85/100 trafik tohumu  5 ε=0.050->0.050 ödül= -1352.00 ziyaret=0.451 ort_toplam_bekleme=   7.63 sn (9.4 sn)
+[17:10:37] q_kuyruk_1: checkpoint: bölüm 85/100 kaydedildi
+[17:10:47] q_kuyruk_1: bölüm  86/100 trafik tohumu  6 ε=0.050->0.050 ödül= -1378.00 ziyaret=0.451 ort_toplam_bekleme=   7.76 sn (9.4 sn)
+[17:10:47] q_kuyruk_1: checkpoint: bölüm 86/100 kaydedildi
+[17:10:56] q_kuyruk_1: bölüm  87/100 trafik tohumu  7 ε=0.050->0.050 ödül= -1307.00 ziyaret=0.451 ort_toplam_bekleme=   7.41 sn (9.3 sn)
+[17:10:56] q_kuyruk_1: checkpoint: bölüm 87/100 kaydedildi
+[17:11:06] q_kuyruk_1: bölüm  88/100 trafik tohumu  8 ε=0.050->0.050 ödül= -1208.00 ziyaret=0.451 ort_toplam_bekleme=   6.88 sn (9.3 sn)
+[17:11:06] q_kuyruk_1: checkpoint: bölüm 88/100 kaydedildi
+[17:11:16] q_kuyruk_1: bölüm  89/100 trafik tohumu  9 ε=0.050->0.050 ödül= -1413.00 ziyaret=0.451 ort_toplam_bekleme=   7.89 sn (9.5 sn)
+[17:11:16] q_kuyruk_1: checkpoint: bölüm 89/100 kaydedildi
+[17:11:25] q_kuyruk_1: bölüm  90/100 trafik tohumu 10 ε=0.050->0.050 ödül= -1316.00 ziyaret=0.451 ort_toplam_bekleme=   7.37 sn (9.3 sn)
+[17:11:35] q_kuyruk_1: DEĞERLENDİRME bölüm  90: ödül= -1437.00 ort_toplam_bekleme=   8.01 sn
+[17:11:35] q_kuyruk_1: checkpoint: bölüm 90/100 kaydedildi
+[17:11:44] q_kuyruk_1: bölüm  91/100 trafik tohumu  1 ε=0.050->0.050 ödül= -1287.00 ziyaret=0.451 ort_toplam_bekleme=   7.26 sn (9.4 sn)
+[17:11:45] q_kuyruk_1: checkpoint: bölüm 91/100 kaydedildi
+[17:11:54] q_kuyruk_1: bölüm  92/100 trafik tohumu  2 ε=0.050->0.050 ödül= -1221.00 ziyaret=0.451 ort_toplam_bekleme=   7.01 sn (9.3 sn)
+[17:11:54] q_kuyruk_1: checkpoint: bölüm 92/100 kaydedildi
+[17:12:04] q_kuyruk_1: bölüm  93/100 trafik tohumu  3 ε=0.050->0.050 ödül= -1455.00 ziyaret=0.451 ort_toplam_bekleme=   8.17 sn (9.5 sn)
+[17:12:04] q_kuyruk_1: checkpoint: bölüm 93/100 kaydedildi
+[17:12:14] q_kuyruk_1: bölüm  94/100 trafik tohumu  4 ε=0.050->0.050 ödül= -1363.00 ziyaret=0.451 ort_toplam_bekleme=   7.62 sn (9.4 sn)
+[17:12:14] q_kuyruk_1: checkpoint: bölüm 94/100 kaydedildi
+[17:12:24] q_kuyruk_1: bölüm  95/100 trafik tohumu  5 ε=0.050->0.050 ödül= -1453.00 ziyaret=0.451 ort_toplam_bekleme=   8.14 sn (10.0 sn)
+[17:12:26] q_kuyruk_1: checkpoint: bölüm 95/100 kaydedildi
+[17:12:36] q_kuyruk_1: bölüm  96/100 trafik tohumu  6 ε=0.050->0.050 ödül= -1242.00 ziyaret=0.451 ort_toplam_bekleme=   7.01 sn (10.4 sn)
+[17:12:36] q_kuyruk_1: checkpoint: bölüm 96/100 kaydedildi
+[17:12:46] q_kuyruk_1: bölüm  97/100 trafik tohumu  7 ε=0.050->0.050 ödül= -1061.00 ziyaret=0.451 ort_toplam_bekleme=   6.16 sn (9.6 sn)
+[17:12:46] q_kuyruk_1: checkpoint: bölüm 97/100 kaydedildi
+[17:12:56] q_kuyruk_1: bölüm  98/100 trafik tohumu  8 ε=0.050->0.050 ödül= -1400.00 ziyaret=0.451 ort_toplam_bekleme=   7.84 sn (10.1 sn)
+[17:12:56] q_kuyruk_1: checkpoint: bölüm 98/100 kaydedildi
+[17:13:06] q_kuyruk_1: bölüm  99/100 trafik tohumu  9 ε=0.050->0.050 ödül= -1388.00 ziyaret=0.451 ort_toplam_bekleme=   7.75 sn (9.4 sn)
+[17:13:06] q_kuyruk_1: checkpoint: bölüm 99/100 kaydedildi
+[17:13:16] q_kuyruk_1: bölüm 100/100 trafik tohumu 10 ε=0.050->0.050 ödül= -1514.00 ziyaret=0.451 ort_toplam_bekleme=   8.45 sn (9.6 sn)
+[17:13:27] q_kuyruk_1: DEĞERLENDİRME bölüm 100: ödül= -3335.00 ort_toplam_bekleme=  17.48 sn
+[17:13:27] q_kuyruk_1: checkpoint: bölüm 100/100 kaydedildi
+[17:13:27] q_kuyruk_1: BİTTİ: bölüm 100/100, 18.8 dk

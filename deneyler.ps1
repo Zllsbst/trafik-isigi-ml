@@ -5,10 +5,12 @@
 # Bir aşama hata verirse loglanır ve sonraki aşamaya geçilir. Koşu hataları: results\logs\kosu_hatalari.log
 #
 # Aşamalar:
-#   1/4 GA (tam mod: popülasyon 20, nesil 30, uygunluk tohumları 1–3)
-#   2/4 Q-Learning ve DQN eğitimi: 2 algoritma × 3 ödül × 3 eğitim tohumu = 18 model, 100 bölüm
-#   3/4 Test: 10 yapılandırma (Q/DQN her tohum ayrı) × S0/S1/S2 + sensör kullananlar × S3_k2/k4/k8, test tohumları 101–110
-#   4/4 Tablolar ve grafikler
+#   1/4 GA (tam mod: popülasyon 20, nesil 30, uygunluk tohumları 1–3). Seçenek A GA'yı değiştirmedi
+#       (sınırları zaten 5–60 sn); checkpoint ilk koşudan kopyalandı, --resume tamamlandığını görüp geçer.
+#   2/4 Q-Learning ve DQN eğitimi: 2 algoritma × 3 ödül × 5 eğitim tohumu = 30 model, 100 bölüm, en uzun yeşil 60 sn
+#   3/4 Test: S0 normal/az/yoğun, S1, S2 (bütün yöntemler) + S3 k=1,2,3,4,6,8 ve kol karartması (sensörlü
+#       yöntemler; sabit/Webster/GA S0'dan kopyalanır), test tohumları 101–110
+#   4/4 Tablolar ve grafikler, ardından doğrulama testleri (10 test)
 # Bilgisayar uykuya geçmesin ve şarjda olsun.
 
 $ErrorActionPreference = "Continue"
@@ -22,7 +24,7 @@ New-Item -ItemType Directory -Force results\logs | Out-Null
 
 # Ekrana yalnızca iş başı / iş sonu / değerlendirme / nesil / hata satırları gelir.
 # Bölüm bölüm ayrıntı: results\logs\<model>_train.log, GA: results\logs\ga_train.log
-$goster = "İŞ BAŞLADI|İŞ BİTTİ|BİTTİ:|DEĞERLENDİRME|nesil +[0-9]+/|test bitti|koşu \(|RL eğitimi:|HATA|UYARI|Traceback|Error|checkpoint yüklendi|summary_all|ATLANDI|mod (tam|hızlı)|GA en iyisi"
+$goster = "İŞ BAŞLADI|İŞ BİTTİ|BİTTİ:|DEĞERLENDİRME|nesil +[0-9]+/|test bitti|koşu \(|RL eğitimi:|HATA|UYARI|Traceback|Error|checkpoint yüklendi|summary_all|ATLANDI|mod (tam|hızlı)|GA en iyisi|GEÇTİ\]|KALDI\]|test geçti"
 
 function Invoke-Asama($no, $ad, [string[]]$argumanlar) {
     $basla = Get-Date
@@ -40,10 +42,11 @@ function Invoke-Asama($no, $ad, [string[]]$argumanlar) {
 $t0 = Get-Date
 Write-Output "[$($t0.ToString('HH:mm:ss'))] Koşu başladı. git commit: $(git rev-parse --short HEAD)"
 Invoke-Asama "1/4" "GA eğitimi (20 birey x 30 nesil)" @("src\ga_train.py", "--resume")
-Invoke-Asama "2/4" "Q-Learning ve DQN eğitimi (18 model x 100 bölüm)" @("src\train_rl.py", "--algo", "all", "--reward", "all", "--tohum", "all", "--resume")
+Invoke-Asama "2/4" "Q-Learning ve DQN eğitimi (30 model x 100 bölüm)" @("src\train_rl.py", "--algo", "all", "--reward", "all", "--tohum", "all", "--resume")
 Invoke-Asama "3/4" "Test (bütün yapılandırmalar x senaryolar x test tohumları 101-110)" @("src\test_all.py", "--resume")
 Invoke-Asama "4/4a" "Tablolar" @("src\analysis\make_tables.py")
 Invoke-Asama "4/4b" "Grafikler" @("src\analysis\make_figures.py")
+Invoke-Asama "4/4c" "Doğrulama testleri (10)" @("src\validate.py")
 
 $satir = 0
 if (Test-Path results\summary_all.csv) { $satir = (Import-Csv results\summary_all.csv | Measure-Object).Count }

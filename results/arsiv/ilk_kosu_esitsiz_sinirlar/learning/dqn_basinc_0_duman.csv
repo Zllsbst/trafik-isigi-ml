@@ -1,0 +1,3 @@
+bolum,trafik_tohumu,epsilon_bas,epsilon_son,toplam_odul,ort_toplam_bekleme_sn,ort_duran_arac,gecen_arac,giremeyen_arac,sure_sn
+0,1,1.0,0.05,-26964.0,470.45259999999996,33.75138888888889,672,278,12.7
+1,2,0.05,0.05,-42466.0,443.9276,56.390277777777776,856,63,14.8

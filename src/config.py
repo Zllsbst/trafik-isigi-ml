@@ -60,8 +60,13 @@ GA_FAST = {"pop": 16, "gen": 20}   # hızlı mod (zaman darsa)
 GA_MUTATION_RATE = 0.2             # şartname bölüm 3
 
 # --- Kural tabanlı ---
-RULE_MIN_GREEN = 10   # sn
-RULE_MAX_GREEN = 60   # sn
+# Bütün yöntemlerde ortak yeşil sınırları (öğrenci kararı, Seçenek A, 2026-12-13):
+#   en kısa yeşil 5 sn (SUMO-RL min_green, GA/Webster alt sınırı), en uzun yeşil 60 sn.
+#   Kural tabanlı, Q-Learning, DQN ve rastgele politikada en uzun yeşil runner'da zorlanır (MaxGreenGuard).
+MIN_GREEN = 5         # sn
+MAX_GREEN = 60        # sn
+RULE_MIN_GREEN = MIN_GREEN
+RULE_MAX_GREEN = MAX_GREEN
 RULE_MARGIN = 0.0     # histerezis: yeni faz en az bu kadar fazla kuyruk (0–1 doluluk toplamı) bekletmeli
 
 # --- Webster ---
@@ -75,7 +80,7 @@ WEBSTER_MAX_GREEN = 60   # sn
 #   basinc       : −(giriş şeritlerindeki araç − çıkış şeritlerindeki araç)
 RL_REWARDS = ["bekleme_farki", "kuyruk", "basinc"]
 RL_EPISODES = 100            # eğitim bölümü (her bölüm 3600 sn); eğri yükseliyorsa 150
-RL_AGENT_SEEDS = [0, 1, 2]   # ödül başına bağımsız eğitim (ajan rastgeleliği + tohum sırası kayar)
+RL_AGENT_SEEDS = [1, 2, 3, 4, 5]   # ödül başına 5 bağımsız eğitim (ajanın kendi rastgeleliği)
 RL_EVAL_EVERY = 10           # her 10 bölümde bir greedy (ε=0, öğrenme kapalı) değerlendirme
 RL_EVAL_SEED = 1             # değerlendirme eğitim tohumu (öğrenme eğrisi bundan çizilir)
 QL_EPS_DECAY_FRAC = 0.7      # ε 1.0→0.05, bölümlerin ilk %70'inde
@@ -94,10 +99,9 @@ DQN_REWARD_SCALE_FILE = RESULTS_DIR / "kalibrasyon" / "dqn_odul_olcegi.json"
 SHOCK_START = 1200  # sn
 SHOCK_END = 1500    # sn
 # Her senaryo "normal" talep seviyesinde (DEMAND_SCALES) çalışır; S0_az / S0_yogun yalnızca seviye farkıdır.
-# S3 sensör arızası: şok aralığında yöntemin GÖRDÜĞÜ gözlemde k şeridin yoğunluk ve kuyruk değeri 0 olur
-# (gerçek trafik, ödül ve ölçüm değişmez). Şeritler en yüklüden başlayarak seçilir (vhvh talebine göre:
-# n_t_0, s_t_0 = 700 araç/sa düz+sağ; n_t_1, s_t_1 = 300 sola; sonra Doğu/Batı). k=0 = S0_normal.
-_LANES_BY_LOAD = ["n_t_0", "s_t_0", "n_t_1", "s_t_1", "e_t_0", "w_t_0", "e_t_1", "w_t_1"]
+# S3 sensör arızası: şok aralığında yöntemin GÖRDÜĞÜ gözlemde seçilen şeritlerin yoğunluk ve kuyruk değeri
+# 0 olur (gerçek trafik, ödül ve ölçüm değişmez). k=0 = S0_normal.
+S3_LANE_SALT = 7919  # bozuk şerit seçiminin tohumuna eklenen sabit (scenarios.fault_lanes)
 SCENARIOS = {
     "S0_normal": {"tur": "yok", "talep": "normal"},
     "S0_az": {"tur": "yok", "talep": "az"},
@@ -106,10 +110,20 @@ SCENARIOS = {
     "S1_yogunluk": {"tur": "talep", "talep": "normal", "carpan": 2.0, "kollar": None},
     # S2: tek kolda talep x3. Doğu kolu: normalde en az yüklü kollardan biri (Batı ile eşit).
     "S2_tek_kol": {"tur": "talep", "talep": "normal", "carpan": 3.0, "kollar": ["e_t"]},
-    "S3_k2": {"tur": "sensor", "talep": "normal", "seritler": _LANES_BY_LOAD[:2]},
-    "S3_k4": {"tur": "sensor", "talep": "normal", "seritler": _LANES_BY_LOAD[:4]},
-    "S3_k8": {"tur": "sensor", "talep": "normal", "seritler": _LANES_BY_LOAD[:8]},
+    # S3 sensör arızası: şok aralığında k şeridin yoğunluk ve kuyruk gözlemi 0'a sabitlenir (durağan sıfır).
+    # Hangi şeritlerin bozulduğu TEST tohumundan türetilir (scenarios.fault_lanes): aynı tohum hep aynı
+    # şeritleri verir, tohumlar arasında değişir; k şerit, tohumun rastgele sıralamasının ilk k'sıdır
+    # (iç içe: k=2'nin şeritleri k=3'te de bozuktur). k=8'de bütün şeritler bozuktur.
+    "S3_k1": {"tur": "sensor", "talep": "normal", "k": 1},
+    "S3_k2": {"tur": "sensor", "talep": "normal", "k": 2},
+    "S3_k3": {"tur": "sensor", "talep": "normal", "k": 3},
+    "S3_k4": {"tur": "sensor", "talep": "normal", "k": 4},
+    "S3_k6": {"tur": "sensor", "talep": "normal", "k": 6},
+    "S3_k8": {"tur": "sensor", "talep": "normal", "k": 8},
+    # Kol karartması: tohumdan seçilen bir kolun bütün şeritleri (2 şerit) bozuk.
+    "S3_kol": {"tur": "sensor", "talep": "normal", "kol": True},
 }
 # Bölüm 8 deney matrisi
-TEST_SCENARIOS_ALL = ["S0_normal", "S1_yogunluk", "S2_tek_kol"]   # 10 yapılandırmanın hepsi
-TEST_SCENARIOS_SENSOR = ["S3_k2", "S3_k4", "S3_k8"]               # yalnızca sensör kullananlar
+TEST_SCENARIOS_ALL = ["S0_normal", "S0_az", "S0_yogun", "S1_yogunluk", "S2_tek_kol"]  # bütün yapılandırmalar
+S3_K_LEVELS = [1, 2, 3, 4, 6, 8]
+TEST_SCENARIOS_SENSOR = [f"S3_k{k}" for k in S3_K_LEVELS] + ["S3_kol"]  # yalnızca sensör kullananlar

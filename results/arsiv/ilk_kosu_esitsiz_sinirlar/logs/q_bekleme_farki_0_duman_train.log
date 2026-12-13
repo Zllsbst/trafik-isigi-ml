@@ -1,0 +1,18 @@
+[15:26:14] q_bekleme_farki_0_duman: başladı: 2 bölüm, ödül bekleme_farki, eğitim tohumu 0, ayarlar {'alpha': 0.1, 'gamma': 0.95, 'kuyruk_sinirlari': [1e-09, 0.0660445], 'epsilon': 1.0, 'durum_sayisi': None, 'ziyaret_edilen_durum_orani': None, 'egitim_tohumu': 0}
+[15:26:27] q_bekleme_farki_0_duman: DEĞERLENDİRME bölüm   0: ödül=   -19.00 ort_toplam_bekleme=  46.62 sn
+[15:26:45] q_bekleme_farki_0_duman: bölüm   0 trafik tohumu  1 ε=1.000->1.000 ödül=   -62.00 ziyaret=0.211 ort_toplam_bekleme=  53.86 sn (16.3 sn)
+[15:26:56] q_bekleme_farki_0_duman: bölüm   1 trafik tohumu  2 ε=0.321->0.321 ödül=     0.00 ziyaret=0.265 ort_toplam_bekleme=  10.63 sn (9.8 sn)
+[15:27:06] q_bekleme_farki_0_duman: DEĞERLENDİRME bölüm   2: ödül=     0.00 ort_toplam_bekleme=   7.71 sn
+[15:27:06] q_bekleme_farki_0_duman: BİTTİ: 0.6 dk
+[15:30:03] q_bekleme_farki_0_duman: başladı: 2 bölüm, ödül bekleme_farki, eğitim tohumu 0, ayarlar {'alpha': 0.1, 'gamma': 0.95, 'kuyruk_sinirlari': [1e-09, 0.0660445], 'epsilon': 1.0, 'durum_sayisi': None, 'ziyaret_edilen_durum_orani': None, 'egitim_tohumu': 0}
+[15:30:15] q_bekleme_farki_0_duman: DEĞERLENDİRME bölüm   0: ödül=   -19.00 ort_toplam_bekleme=  46.62 sn
+[15:30:28] q_bekleme_farki_0_duman: bölüm   0 trafik tohumu  1 ε=1.000->1.000 ödül=   -62.00 ziyaret=0.211 ort_toplam_bekleme=  53.86 sn (12.7 sn)
+[15:30:37] q_bekleme_farki_0_duman: bölüm   1 trafik tohumu  2 ε=0.321->0.321 ödül=     0.00 ziyaret=0.265 ort_toplam_bekleme=  10.63 sn (8.4 sn)
+[15:30:48] q_bekleme_farki_0_duman: DEĞERLENDİRME bölüm   2: ödül=     0.00 ort_toplam_bekleme=   7.71 sn
+[15:30:48] q_bekleme_farki_0_duman: BİTTİ: 0.6 dk
+[15:33:27] q_bekleme_farki_0_duman: başladı: 2 bölüm, ödül bekleme_farki, eğitim tohumu 0, ayarlar {'alpha': 0.1, 'gamma': 0.95, 'kuyruk_sinirlari': [1e-09, 0.0660445], 'epsilon': 1.0, 'durum_sayisi': None, 'ziyaret_edilen_durum_orani': None, 'egitim_tohumu': 0}
+[15:33:38] q_bekleme_farki_0_duman: DEĞERLENDİRME bölüm   0: ödül=   -19.00 ort_toplam_bekleme=  46.62 sn
+[15:33:51] q_bekleme_farki_0_duman: bölüm   0 trafik tohumu  1 ε=1.000->1.000 ödül=   -62.00 ziyaret=0.211 ort_toplam_bekleme=  53.86 sn (11.8 sn)
+[15:33:59] q_bekleme_farki_0_duman: bölüm   1 trafik tohumu  2 ε=0.321->0.321 ödül=     0.00 ziyaret=0.265 ort_toplam_bekleme=  10.63 sn (7.0 sn)
+[15:34:06] q_bekleme_farki_0_duman: DEĞERLENDİRME bölüm   2: ödül=     0.00 ort_toplam_bekleme=   7.71 sn
+[15:34:06] q_bekleme_farki_0_duman: BİTTİ: 0.5 dk

@@ -1,0 +1,24 @@
+[15:21:23] q_basinc_0_duman: başladı: 2 bölüm, ödül basinc, eğitim tohumu 0, ayarlar {'alpha': 0.1, 'gamma': 0.95, 'kuyruk_sinirlari': [1e-09, 0.039627, 0.0660445], 'epsilon': 1.0, 'durum_sayisi': None, 'ziyaret_edilen_durum_orani': None, 'egitim_tohumu': 0}
+[15:21:29] q_basinc_0_duman: DEĞERLENDİRME bölüm   0: ödül=-11208.00 ort_toplam_bekleme=  46.62 sn
+[15:21:37] q_basinc_0_duman: bölüm   0 trafik tohumu  1 ε=1.000->1.000 ödül=-12719.00 ziyaret=0.081 ort_toplam_bekleme=  53.86 sn (6.5 sn)
+[15:21:42] q_basinc_0_duman: bölüm   1 trafik tohumu  2 ε=0.321->0.321 ödül= -3924.00 ziyaret=0.121 ort_toplam_bekleme=  16.53 sn (4.6 sn)
+[15:21:50] q_basinc_0_duman: DEĞERLENDİRME bölüm   2: ödül=-16345.00 ort_toplam_bekleme=  75.42 sn
+[15:21:50] q_basinc_0_duman: BİTTİ: 0.3 dk
+[15:26:14] q_basinc_0_duman: başladı: 2 bölüm, ödül basinc, eğitim tohumu 0, ayarlar {'alpha': 0.1, 'gamma': 0.95, 'kuyruk_sinirlari': [1e-09, 0.0660445], 'epsilon': 1.0, 'durum_sayisi': None, 'ziyaret_edilen_durum_orani': None, 'egitim_tohumu': 0}
+[15:26:26] q_basinc_0_duman: DEĞERLENDİRME bölüm   0: ödül=-11208.00 ort_toplam_bekleme=  46.62 sn
+[15:26:41] q_basinc_0_duman: bölüm   0 trafik tohumu  1 ε=1.000->1.000 ödül=-12719.00 ziyaret=0.211 ort_toplam_bekleme=  53.86 sn (14.4 sn)
+[15:26:52] q_basinc_0_duman: bölüm   1 trafik tohumu  2 ε=0.321->0.321 ödül= -3875.00 ziyaret=0.273 ort_toplam_bekleme=  16.00 sn (10.1 sn)
+[15:27:03] q_basinc_0_duman: DEĞERLENDİRME bölüm   2: ödül= -3430.00 ort_toplam_bekleme=  13.82 sn
+[15:27:03] q_basinc_0_duman: BİTTİ: 0.6 dk
+[15:30:03] q_basinc_0_duman: başladı: 2 bölüm, ödül basinc, eğitim tohumu 0, ayarlar {'alpha': 0.1, 'gamma': 0.95, 'kuyruk_sinirlari': [1e-09, 0.0660445], 'epsilon': 1.0, 'durum_sayisi': None, 'ziyaret_edilen_durum_orani': None, 'egitim_tohumu': 0}
+[15:30:13] q_basinc_0_duman: DEĞERLENDİRME bölüm   0: ödül=-11208.00 ort_toplam_bekleme=  46.62 sn
+[15:30:25] q_basinc_0_duman: bölüm   0 trafik tohumu  1 ε=1.000->1.000 ödül=-12719.00 ziyaret=0.211 ort_toplam_bekleme=  53.86 sn (11.2 sn)
+[15:30:34] q_basinc_0_duman: bölüm   1 trafik tohumu  2 ε=0.321->0.321 ödül= -3875.00 ziyaret=0.273 ort_toplam_bekleme=  16.00 sn (7.7 sn)
+[15:30:45] q_basinc_0_duman: DEĞERLENDİRME bölüm   2: ödül= -3430.00 ort_toplam_bekleme=  13.82 sn
+[15:30:45] q_basinc_0_duman: BİTTİ: 0.5 dk
+[15:33:27] q_basinc_0_duman: başladı: 2 bölüm, ödül basinc, eğitim tohumu 0, ayarlar {'alpha': 0.1, 'gamma': 0.95, 'kuyruk_sinirlari': [1e-09, 0.0660445], 'epsilon': 1.0, 'durum_sayisi': None, 'ziyaret_edilen_durum_orani': None, 'egitim_tohumu': 0}
+[15:33:37] q_basinc_0_duman: DEĞERLENDİRME bölüm   0: ödül=-11208.00 ort_toplam_bekleme=  46.62 sn
+[15:33:49] q_basinc_0_duman: bölüm   0 trafik tohumu  1 ε=1.000->1.000 ödül=-12719.00 ziyaret=0.211 ort_toplam_bekleme=  53.86 sn (10.5 sn)
+[15:33:57] q_basinc_0_duman: bölüm   1 trafik tohumu  2 ε=0.321->0.321 ödül= -3875.00 ziyaret=0.273 ort_toplam_bekleme=  16.00 sn (7.3 sn)
+[15:34:04] q_basinc_0_duman: DEĞERLENDİRME bölüm   2: ödül= -3430.00 ort_toplam_bekleme=  13.82 sn
+[15:34:04] q_basinc_0_duman: BİTTİ: 0.4 dk

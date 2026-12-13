@@ -1,0 +1,18 @@
+[15:26:16] dqn_bekleme_farki_0_duman: başladı: 2 bölüm, ödül bekleme_farki, eğitim tohumu 0, ayarlar {'gamma': 0.95, 'lr': 0.001, 'buffer_size': 50000, 'batch_size': 64, 'learning_starts': 1000, 'target_update': 500, 'hidden': 64, 'reward_scale': 17.454166666666666, 'eps_total_steps': 1440, 'eps_decay_frac': 0.5, 'epsilon': 1.0, 'adim': 0, 'egitim_tohumu': 0}
+[15:27:07] dqn_bekleme_farki_0_duman: DEĞERLENDİRME bölüm   0: ödül=-107514.00 ort_toplam_bekleme=1193.49 sn
+[15:27:25] dqn_bekleme_farki_0_duman: bölüm   0 trafik tohumu  1 ε=1.000->0.050 ödül=-29020.00 ort_toplam_bekleme= 470.45 sn (16.7 sn)
+[15:27:38] dqn_bekleme_farki_0_duman: bölüm   1 trafik tohumu  2 ε=0.050->0.050 ödül=-10095.00 ort_toplam_bekleme= 250.84 sn (13.2 sn)
+[15:27:59] dqn_bekleme_farki_0_duman: DEĞERLENDİRME bölüm   2: ödül=-73239.00 ort_toplam_bekleme= 377.17 sn
+[15:27:59] dqn_bekleme_farki_0_duman: BİTTİ: 0.9 dk
+[15:30:05] dqn_bekleme_farki_0_duman: başladı: 2 bölüm, ödül bekleme_farki, eğitim tohumu 0, ayarlar {'gamma': 0.95, 'lr': 0.001, 'buffer_size': 50000, 'batch_size': 64, 'learning_starts': 1000, 'target_update': 500, 'hidden': 64, 'reward_scale': 17.454166666666666, 'eps_total_steps': 1440, 'eps_decay_frac': 0.5, 'epsilon': 1.0, 'adim': 0, 'egitim_tohumu': 0}
+[15:30:47] dqn_bekleme_farki_0_duman: DEĞERLENDİRME bölüm   0: ödül=-107514.00 ort_toplam_bekleme=1193.49 sn
+[15:31:10] dqn_bekleme_farki_0_duman: bölüm   0 trafik tohumu  1 ε=1.000->0.050 ödül=-29020.00 ort_toplam_bekleme= 470.45 sn (22.3 sn)
+[15:31:24] dqn_bekleme_farki_0_duman: bölüm   1 trafik tohumu  2 ε=0.050->0.050 ödül=-10095.00 ort_toplam_bekleme= 250.84 sn (13.6 sn)
+[15:31:41] dqn_bekleme_farki_0_duman: DEĞERLENDİRME bölüm   2: ödül=-73239.00 ort_toplam_bekleme= 377.17 sn
+[15:31:41] dqn_bekleme_farki_0_duman: BİTTİ: 0.9 dk
+[15:33:28] dqn_bekleme_farki_0_duman: başladı: 2 bölüm, ödül bekleme_farki, eğitim tohumu 0, ayarlar {'gamma': 0.95, 'lr': 0.001, 'buffer_size': 50000, 'batch_size': 64, 'learning_starts': 1000, 'target_update': 500, 'hidden': 64, 'reward_scale': 17.454166666666666, 'eps_total_steps': 1440, 'eps_decay_frac': 0.5, 'epsilon': 1.0, 'adim': 0, 'egitim_tohumu': 0}
+[15:34:04] dqn_bekleme_farki_0_duman: DEĞERLENDİRME bölüm   0: ödül=-107514.00 ort_toplam_bekleme=1193.49 sn
+[15:34:17] dqn_bekleme_farki_0_duman: bölüm   0 trafik tohumu  1 ε=1.000->0.050 ödül=-29020.00 ort_toplam_bekleme= 470.45 sn (12.4 sn)
+[15:34:30] dqn_bekleme_farki_0_duman: bölüm   1 trafik tohumu  2 ε=0.050->0.050 ödül=-10095.00 ort_toplam_bekleme= 250.84 sn (12.8 sn)
+[15:34:46] dqn_bekleme_farki_0_duman: DEĞERLENDİRME bölüm   2: ödül=-73239.00 ort_toplam_bekleme= 377.17 sn
+[15:34:46] dqn_bekleme_farki_0_duman: BİTTİ: 0.7 dk

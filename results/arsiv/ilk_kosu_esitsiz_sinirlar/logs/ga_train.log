@@ -1,0 +1,37 @@
+[16:42:16] mod tam; başlangıçta sabit [33, 6, 33, 6] ve Webster [12, 6, 5, 5]; uygunluk tohumları [1, 2, 3], talep 'normal' (ölçek 0.4); ayarlar {'n_genes': 4, 'low': 5, 'high': 60, 'pop_size': 20, 'generations': 30, 'tournament': 3, 'crossover_rate': 0.9, 'mutation_rate': 0.2, 'mutation_step': 5, 'elitism': 2}
+[16:44:19] nesil   1/30  en iyi     9.67  ort   192.35  birey [12, 6, 5, 5]  (122.9 sn)
+[16:45:34] nesil   2/30  en iyi     9.54  ort    60.88  birey [20, 6, 5, 5]  (75.0 sn)
+[16:46:46] nesil   3/30  en iyi     9.54  ort    21.30  birey [20, 6, 5, 5]  (72.4 sn)
+[16:47:43] nesil   4/30  en iyi     8.33  ort    15.14  birey [12, 5, 5, 5]  (56.6 sn)
+[16:48:17] nesil   5/30  en iyi     8.33  ort     9.96  birey [12, 5, 5, 5]  (33.9 sn)
+[16:48:53] nesil   6/30  en iyi     8.12  ort     9.37  birey [10, 5, 5, 5]  (35.9 sn)
+[16:49:25] (koşu durduruldu: SUMO bağlantı yeniden deneme kodu eklendi, --resume ile devam edilecek)
+[16:49:28] checkpoint yüklendi, nesil 6'dan devam
+[16:49:28] mod tam; başlangıçta sabit [33, 6, 33, 6] ve Webster [12, 6, 5, 5]; uygunluk tohumları [1, 2, 3], talep 'normal' (ölçek 0.4); ayarlar {'n_genes': 4, 'low': 5, 'high': 60, 'pop_size': 20, 'generations': 30, 'tournament': 3, 'crossover_rate': 0.9, 'mutation_rate': 0.2, 'mutation_step': 5, 'elitism': 2}
+[16:49:57] nesil   7/30  en iyi     8.12  ort     8.82  birey [10, 5, 5, 5]  (28.8 sn)
+[16:50:12] nesil   8/30  en iyi     8.12  ort     8.60  birey [10, 5, 5, 5]  (14.7 sn)
+[16:50:30] nesil   9/30  en iyi     5.18  ort     8.57  birey [7, 5, 5, 5]  (18.8 sn)
+[16:50:56] nesil  10/30  en iyi     5.18  ort     8.67  birey [7, 5, 5, 5]  (25.9 sn)
+[16:51:20] nesil  11/30  en iyi     5.18  ort    10.79  birey [7, 5, 5, 5]  (23.6 sn)
+[16:51:49] nesil  12/30  en iyi     5.18  ort    14.03  birey [7, 5, 5, 5]  (29.0 sn)
+[16:52:12] nesil  13/30  en iyi     5.18  ort    13.97  birey [7, 5, 5, 5]  (23.4 sn)
+[16:52:18] nesil  14/30  en iyi     5.18  ort    10.18  birey [7, 5, 5, 5]  (5.5 sn)
+[16:52:31] nesil  15/30  en iyi     5.18  ort     9.01  birey [7, 5, 5, 5]  (13.5 sn)
+[16:52:40] nesil  16/30  en iyi     5.18  ort     9.83  birey [7, 5, 5, 5]  (8.8 sn)
+[16:52:48] nesil  17/30  en iyi     5.18  ort     9.90  birey [7, 5, 5, 5]  (8.0 sn)
+[16:52:53] nesil  18/30  en iyi     5.18  ort    15.44  birey [7, 5, 5, 5]  (5.4 sn)
+[16:53:01] nesil  19/30  en iyi     5.18  ort    12.74  birey [7, 5, 5, 5]  (7.6 sn)
+[16:53:09] nesil  20/30  en iyi     5.18  ort    16.39  birey [7, 5, 5, 5]  (7.8 sn)
+[16:53:15] nesil  21/30  en iyi     5.18  ort     7.00  birey [7, 5, 5, 5]  (5.8 sn)
+[16:53:15] nesil  22/30  en iyi     5.18  ort     7.14  birey [7, 5, 5, 5]  (0.0 sn)
+[16:53:29] nesil  23/30  en iyi     5.18  ort     7.40  birey [7, 5, 5, 5]  (14.7 sn)
+[16:53:35] nesil  24/30  en iyi     5.18  ort    15.98  birey [7, 5, 5, 5]  (5.5 sn)
+[16:53:56] nesil  25/30  en iyi     5.18  ort    25.85  birey [7, 5, 5, 5]  (21.1 sn)
+[16:54:02] nesil  26/30  en iyi     5.18  ort     9.65  birey [7, 5, 5, 5]  (5.7 sn)
+[16:54:02] nesil  27/30  en iyi     5.18  ort    12.62  birey [7, 5, 5, 5]  (0.0 sn)
+[16:54:02] nesil  28/30  en iyi     5.18  ort    12.30  birey [7, 5, 5, 5]  (0.0 sn)
+[16:54:16] nesil  29/30  en iyi     5.18  ort    17.07  birey [7, 5, 5, 5]  (14.0 sn)
+[16:54:21] nesil  30/30  en iyi     5.18  ort     9.51  birey [7, 5, 5, 5]  (5.5 sn)
+[16:54:21] BİTTİ: en iyi birey [7, 5, 5, 5], uygunluk 5.18 sn, süre 4.9 dk, simüle edilen farklı birey 156
+[16:54:21] GA en iyisi sabit programından iyi ya da eşit: 5.18 <= 58.47
+[16:54:21] GA en iyisi Webster programından iyi ya da eşit: 5.18 <= 9.67

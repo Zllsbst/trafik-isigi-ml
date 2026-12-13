@@ -6,6 +6,11 @@
                            eşleştirilmiş Wilcoxon p (Holm düzeltmeli, her baz için ayrı aile)
   tablo_soklar             S1, S2, S3_k*: zirve kuyruk, bozulma %, toparlanma süresi (sansürlü), şok alanı
   tablo_egitim_tohumu      Q-Learning/DQN: her bağımsız eğitim tohumunun S0 sonucu (eğitim değişkenliği)
+  tablo_sensor             S3: yöntem × bozuk şerit sayısı k (0 = S0 normal), mutlak ort. toplam bekleme
+  tablo_sensor_kirilma     sensörlü her yöntem için GA'dan / Webster'dan anlamlı kötü olduğu ilk k
+                           (eşleştirilmiş Wilcoxon, Holm), ayrıca anlamlı iyi olduğu son k
+  tablo_odul_sok           Q-Learning/DQN × 3 ödül × S0/S1/S2/S3(k=4): eğitim tohumları arası ort. ± std
+  tablo_talep              az / normal / yoğun talepte bütün yöntemler (modeller normal talepte eğitildi)
   tablo_adalet             S0'da kol başına ort. toplam bekleme ve en uzun kırmızı
   tablo_egitim_suresi      GA, Q-Learning ve DQN eğitim süreleri
 Şartname bölüm 9. Q-Learning/DQN satırları: her test tohumunda 3 eğitim tohumu modelinin ortalaması
@@ -160,7 +165,7 @@ def table_shocks(df):
     s0 = df[df.senaryo == "S0_normal"]
     rows = []
     full = load_summary(per_train_seed=True)
-    for sc in [s for s in config.SCENARIOS if s != "S0_normal"]:
+    for sc in ["S1_yogunluk", "S2_tek_kol"] + config.TEST_SCENARIOS_SENSOR:
         d = df[df.senaryo == sc]
         if d.empty:
             continue
@@ -249,10 +254,104 @@ def table_training_time():
              "Simülasyon: GA = farklı birey × uygunluk tohumu; RL = eğitim bölümü + açgözlü değerlendirme")
 
 
+# ----------------------------------------------------------------------------
+SENSOR_METHODS = ["kural_tabanli", "q_learning", "dqn"]
+
+
+def sensor_levels():
+    """[(etiket, senaryo)]: k = 0 (S0 normal), S3 k düzeyleri, kol karartması."""
+    return [("0", "S0_normal")] + [(str(k), f"S3_k{k}") for k in config.S3_K_LEVELS] + [("kol", "S3_kol")]
+
+
+def table_sensor(df):
+    rows = []
+    for m, r in method_order(df[df.senaryo == "S0_normal"]):
+        row = {L("yontem"): method_label(m, r)}
+        for lab, sc in sensor_levels():
+            g = df[(df.senaryo == sc) & (df.yontem == m) & (df.odul == r)].ort_toplam_bekleme_sn
+            row[f"k={lab}"] = fmt(g.mean(), ci95(g)) if len(g) else "—"
+        rows.append(row)
+    save(pd.DataFrame(rows), "tablo_sensor",
+         "S3 sensör arızası, ort. toplam bekleme (sn), ortalama ± %95 GA, test tohumları 101–110; k = bozuk şerit "
+         "sayısı (şeritler her test tohumunda o tohumdan rastgele seçilir), k=0 = S0 normal, kol = bir kolun bütün "
+         "şeritleri; sabit/Webster/GA sensör kullanmaz (S0 kopyası); Q-Learning/DQN = 5 eğitim tohumu ortalaması")
+
+
+def table_breakpoint(df):
+    """Her sensörlü yöntem için, her k'da GA ve Webster ile eşleştirilmiş Wilcoxon (test tohumu üzerinden).
+    Holm düzeltmesi: her baz yöntem için bütün (yöntem, k) karşılaştırmaları tek aile."""
+    keys = [(m, r) for m, r in method_order(df[df.senaryo == "S0_normal"]) if m in SENSOR_METHODS]
+    levels = [(lab, sc) for lab, sc in sensor_levels() if lab != "kol"]
+    out = {key: {L("yontem"): method_label(*key)} for key in keys}
+    for b in ["genetik_algoritma", "webster"]:
+        tests = []  # (key, k, fark ortalaması, p)
+        for key in keys:
+            for lab, sc in levels:
+                g = df[(df.senaryo == sc) & (df.yontem == key[0]) & (df.odul == key[1])].set_index("tohum")
+                base = df[(df.senaryo == sc) & (df.yontem == b)].set_index("tohum")
+                common = g.index.intersection(base.index)
+                if len(common) == 0:
+                    continue
+                d = g.loc[common, "ort_toplam_bekleme_sn"] - base.loc[common, "ort_toplam_bekleme_sn"]
+                tests.append((key, int(lab), d.mean(), wilcoxon_exact(d.values)))
+        adj = holm([t[3] for t in tests])
+        for key in keys:
+            mine = [(k, dm, pa) for (kk, k, dm, _), pa in zip(tests, adj) if kk == key]
+            worse = [k for k, dm, pa in mine if dm > 0 and pa < 0.05]
+            better = [k for k, dm, pa in mine if dm < 0 and pa < 0.05]
+            durum = " ".join(f"{k}:{'+' if (dm > 0 and pa < 0.05) else ('−' if (dm < 0 and pa < 0.05) else '=')}"
+                             for k, dm, pa in mine)
+            out[key][f"{L(b)}'dan kötü olduğu ilk k"] = str(min(worse)) if worse else "yok"
+            out[key][f"{L(b)}'dan iyi olduğu son k"] = str(max(better)) if better else "yok"
+            out[key][f"{L(b)}: k başına"] = durum
+    save(pd.DataFrame(list(out.values())), "tablo_sensor_kirilma",
+         "Sensörlü yöntemler × bozuk şerit sayısı k; eşleştirilmiş tam Wilcoxon (test tohumu, n=10, RL = 5 eğitim "
+         "tohumu ortalaması), Holm düzeltmesi her baz için bütün (yöntem, k) karşılaştırmalarına; anlamlılık p<0,05. "
+         "k başına: '−' bazdan anlamlı iyi, '+' anlamlı kötü, '=' fark yok. Not: 10 tohumda tam Wilcoxon'un en "
+         "küçük p'si 0,002; aile büyük olduğu için Holm sonrası anlamlılık zor (temkinli test)")
+
+
+def table_reward_shock():
+    """Ödül × şok: önce her eğitim tohumu için test tohumu ortalaması, sonra eğitim tohumları arası ort. ± std."""
+    d = load_summary(per_train_seed=True)
+    d = d[d.yontem.isin(["q_learning", "dqn"])]
+    scen = [("S0_normal", "S0"), ("S1_yogunluk", "S1"), ("S2_tek_kol", "S2"), ("S3_k4", "S3 (k=4)")]
+    rows = []
+    for (m, r), g in d.groupby(["yontem", "odul"]):
+        row = {L("yontem"): L(m), "Ödül": L(r)}
+        for sc, lab in scen:
+            per = g[g.senaryo == sc].groupby("egitim_tohumu").ort_toplam_bekleme_sn.mean()
+            row[lab] = f"{per.mean():.1f} ± {per.std(ddof=1):.1f} [{per.min():.1f}–{per.max():.1f}]" if len(per) else "—"
+        rows.append(row)
+    save(pd.DataFrame(rows), "tablo_odul_sok",
+         "Ödül × şok, ort. toplam bekleme (sn): eğitim tohumları (n=5) arası ortalama ± std [en küçük–en büyük]; "
+         "her eğitim tohumunun değeri 10 test tohumunun ortalaması")
+
+
+def table_demand(df):
+    levels = [("S0_az", "az"), ("S0_normal", "normal"), ("S0_yogun", "yogun")]
+    rows = []
+    for m, r in method_order(df[df.senaryo == "S0_normal"]):
+        row = {L("yontem"): method_label(m, r)}
+        for sc, lab in levels:
+            g = df[(df.senaryo == sc) & (df.yontem == m) & (df.odul == r)]
+            row[L(lab)] = fmt(g.ort_toplam_bekleme_sn.mean(), ci95(g.ort_toplam_bekleme_sn)) if len(g) else "—"
+            if lab == "yogun" and len(g):
+                row["Yoğun: giremeyen araç"] = fmt(g.giremeyen_arac.mean(), ci95(g.giremeyen_arac), 0)
+        rows.append(row)
+    save(pd.DataFrame(rows), "tablo_talep",
+         "Talep seviyesine göre ort. toplam bekleme (sn), ortalama ± %95 GA, test tohumları 101–110; bütün öğrenen "
+         "yöntemler, GA ve Webster normal talepte (0,40) eğitildi/hesaplandı, az ve yoğun talepte değiştirilmeden kullanıldı")
+
+
 if __name__ == "__main__":
     df = load_summary()
     table_s0(df)
     table_shocks(df)
     table_train_seeds()
+    table_sensor(df)
+    table_breakpoint(df)
+    table_reward_shock()
+    table_demand(df)
     table_fairness(df)
     table_training_time()

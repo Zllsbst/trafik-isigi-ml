@@ -1,0 +1,213 @@
+[17:15:16] dqn_basinc_1: İŞ BAŞLADI (iş 17/18): ödül basinc, eğitim tohumu 1, bölüm 1/100'den; ayarlar {'gamma': 0.95, 'lr': 0.001, 'buffer_size': 50000, 'batch_size': 64, 'learning_starts': 1000, 'target_update': 500, 'hidden': 64, 'reward_scale': 4.087962962962963, 'eps_total_steps': 72000, 'eps_decay_frac': 0.5, 'epsilon': 1.0, 'adim': 0, 'egitim_tohumu': 1}
+[17:16:03] dqn_basinc_1: DEĞERLENDİRME bölüm   0: ödül=-76229.00 ort_toplam_bekleme=1741.32 sn
+[17:16:15] dqn_basinc_1: bölüm   1/100 trafik tohumu  1 ε=1.000->0.981 ödül= -7530.00 ort_toplam_bekleme=  31.35 sn (11.9 sn)
+[17:16:15] dqn_basinc_1: checkpoint: bölüm 1/100 kaydedildi
+[17:16:28] dqn_basinc_1: bölüm   2/100 trafik tohumu  2 ε=0.981->0.962 ödül= -7186.00 ort_toplam_bekleme=  30.54 sn (12.9 sn)
+[17:16:28] dqn_basinc_1: checkpoint: bölüm 2/100 kaydedildi
+[17:16:41] dqn_basinc_1: bölüm   3/100 trafik tohumu  3 ε=0.962->0.943 ödül= -6762.00 ort_toplam_bekleme=  28.41 sn (13.3 sn)
+[17:16:42] dqn_basinc_1: checkpoint: bölüm 3/100 kaydedildi
+[17:16:55] dqn_basinc_1: bölüm   4/100 trafik tohumu  4 ε=0.943->0.924 ödül= -7094.00 ort_toplam_bekleme=  29.93 sn (13.2 sn)
+[17:16:55] dqn_basinc_1: checkpoint: bölüm 4/100 kaydedildi
+[17:17:10] dqn_basinc_1: bölüm   5/100 trafik tohumu  5 ε=0.924->0.905 ödül= -8500.00 ort_toplam_bekleme=  35.50 sn (14.3 sn)
+[17:17:10] dqn_basinc_1: checkpoint: bölüm 5/100 kaydedildi
+[17:17:23] dqn_basinc_1: bölüm   6/100 trafik tohumu  6 ε=0.905->0.886 ödül= -5842.00 ort_toplam_bekleme=  24.45 sn (13.0 sn)
+[17:17:23] dqn_basinc_1: checkpoint: bölüm 6/100 kaydedildi
+[17:17:36] dqn_basinc_1: bölüm   7/100 trafik tohumu  7 ε=0.886->0.867 ödül= -5192.00 ort_toplam_bekleme=  21.46 sn (12.6 sn)
+[17:17:36] dqn_basinc_1: checkpoint: bölüm 7/100 kaydedildi
+[17:17:48] dqn_basinc_1: bölüm   8/100 trafik tohumu  8 ε=0.867->0.848 ödül= -4757.00 ort_toplam_bekleme=  19.96 sn (12.3 sn)
+[17:17:49] dqn_basinc_1: checkpoint: bölüm 8/100 kaydedildi
+[17:18:01] dqn_basinc_1: bölüm   9/100 trafik tohumu  9 ε=0.848->0.829 ödül= -3777.00 ort_toplam_bekleme=  15.98 sn (11.9 sn)
+[17:18:01] dqn_basinc_1: checkpoint: bölüm 9/100 kaydedildi
+[17:18:13] dqn_basinc_1: bölüm  10/100 trafik tohumu 10 ε=0.829->0.810 ödül= -4833.00 ort_toplam_bekleme=  20.39 sn (12.4 sn)
+[17:18:46] dqn_basinc_1: DEĞERLENDİRME bölüm  10: ödül=-49963.00 ort_toplam_bekleme= 319.69 sn
+[17:18:46] dqn_basinc_1: checkpoint: bölüm 10/100 kaydedildi
+[17:18:58] dqn_basinc_1: bölüm  11/100 trafik tohumu  1 ε=0.810->0.791 ödül= -3881.00 ort_toplam_bekleme=  16.25 sn (11.9 sn)
+[17:18:58] dqn_basinc_1: checkpoint: bölüm 11/100 kaydedildi
+[17:19:10] dqn_basinc_1: bölüm  12/100 trafik tohumu  2 ε=0.791->0.772 ödül= -4613.00 ort_toplam_bekleme=  19.48 sn (12.2 sn)
+[17:19:11] dqn_basinc_1: checkpoint: bölüm 12/100 kaydedildi
+[17:19:22] dqn_basinc_1: bölüm  13/100 trafik tohumu  3 ε=0.772->0.753 ödül= -3864.00 ort_toplam_bekleme=  16.34 sn (11.2 sn)
+[17:19:22] dqn_basinc_1: checkpoint: bölüm 13/100 kaydedildi
+[17:19:33] dqn_basinc_1: bölüm  14/100 trafik tohumu  4 ε=0.753->0.734 ödül= -3486.00 ort_toplam_bekleme=  14.60 sn (10.9 sn)
+[17:19:34] dqn_basinc_1: checkpoint: bölüm 14/100 kaydedildi
+[17:19:44] dqn_basinc_1: bölüm  15/100 trafik tohumu  5 ε=0.734->0.715 ödül= -3151.00 ort_toplam_bekleme=  13.07 sn (10.8 sn)
+[17:19:45] dqn_basinc_1: checkpoint: bölüm 15/100 kaydedildi
+[17:19:56] dqn_basinc_1: bölüm  16/100 trafik tohumu  6 ε=0.715->0.696 ödül= -4040.00 ort_toplam_bekleme=  16.84 sn (11.1 sn)
+[17:19:56] dqn_basinc_1: checkpoint: bölüm 16/100 kaydedildi
+[17:20:07] dqn_basinc_1: bölüm  17/100 trafik tohumu  7 ε=0.696->0.677 ödül= -3887.00 ort_toplam_bekleme=  16.12 sn (11.1 sn)
+[17:20:08] dqn_basinc_1: checkpoint: bölüm 17/100 kaydedildi
+[17:20:18] dqn_basinc_1: bölüm  18/100 trafik tohumu  8 ε=0.677->0.658 ödül= -2992.00 ort_toplam_bekleme=  12.23 sn (10.6 sn)
+[17:20:19] dqn_basinc_1: checkpoint: bölüm 18/100 kaydedildi
+[17:20:29] dqn_basinc_1: bölüm  19/100 trafik tohumu  9 ε=0.658->0.639 ödül= -2976.00 ort_toplam_bekleme=  12.40 sn (10.7 sn)
+[17:20:30] dqn_basinc_1: checkpoint: bölüm 19/100 kaydedildi
+[17:20:40] dqn_basinc_1: bölüm  20/100 trafik tohumu 10 ε=0.639->0.620 ödül= -2899.00 ort_toplam_bekleme=  11.83 sn (10.7 sn)
+[17:20:49] dqn_basinc_1: DEĞERLENDİRME bölüm  20: ödül= -1056.00 ort_toplam_bekleme=   4.60 sn
+[17:20:49] dqn_basinc_1: checkpoint: bölüm 20/100 kaydedildi
+[17:21:00] dqn_basinc_1: bölüm  21/100 trafik tohumu  1 ε=0.620->0.601 ödül= -2686.00 ort_toplam_bekleme=  10.99 sn (10.5 sn)
+[17:21:00] dqn_basinc_1: checkpoint: bölüm 21/100 kaydedildi
+[17:21:11] dqn_basinc_1: bölüm  22/100 trafik tohumu  2 ε=0.601->0.582 ödül= -3153.00 ort_toplam_bekleme=  13.09 sn (10.8 sn)
+[17:21:12] dqn_basinc_1: checkpoint: bölüm 22/100 kaydedildi
+[17:21:22] dqn_basinc_1: bölüm  23/100 trafik tohumu  3 ε=0.582->0.563 ödül= -2783.00 ort_toplam_bekleme=  11.21 sn (10.5 sn)
+[17:21:22] dqn_basinc_1: checkpoint: bölüm 23/100 kaydedildi
+[17:21:33] dqn_basinc_1: bölüm  24/100 trafik tohumu  4 ε=0.563->0.544 ödül= -2541.00 ort_toplam_bekleme=  10.58 sn (10.5 sn)
+[17:21:33] dqn_basinc_1: checkpoint: bölüm 24/100 kaydedildi
+[17:21:44] dqn_basinc_1: bölüm  25/100 trafik tohumu  5 ε=0.544->0.525 ödül= -2898.00 ort_toplam_bekleme=  11.89 sn (10.6 sn)
+[17:21:45] dqn_basinc_1: checkpoint: bölüm 25/100 kaydedildi
+[17:21:55] dqn_basinc_1: bölüm  26/100 trafik tohumu  6 ε=0.525->0.506 ödül= -2678.00 ort_toplam_bekleme=  10.81 sn (10.5 sn)
+[17:21:56] dqn_basinc_1: checkpoint: bölüm 26/100 kaydedildi
+[17:22:06] dqn_basinc_1: bölüm  27/100 trafik tohumu  7 ε=0.506->0.487 ödül= -2496.00 ort_toplam_bekleme=  10.26 sn (10.4 sn)
+[17:22:06] dqn_basinc_1: checkpoint: bölüm 27/100 kaydedildi
+[17:22:17] dqn_basinc_1: bölüm  28/100 trafik tohumu  8 ε=0.487->0.468 ödül= -2280.00 ort_toplam_bekleme=   9.26 sn (10.4 sn)
+[17:22:17] dqn_basinc_1: checkpoint: bölüm 28/100 kaydedildi
+[17:22:28] dqn_basinc_1: bölüm  29/100 trafik tohumu  9 ε=0.468->0.449 ödül= -2332.00 ort_toplam_bekleme=   9.57 sn (10.5 sn)
+[17:22:28] dqn_basinc_1: checkpoint: bölüm 29/100 kaydedildi
+[17:22:39] dqn_basinc_1: bölüm  30/100 trafik tohumu 10 ε=0.449->0.430 ödül= -2455.00 ort_toplam_bekleme=   9.84 sn (10.4 sn)
+[17:22:47] dqn_basinc_1: DEĞERLENDİRME bölüm  30: ödül=  -925.00 ort_toplam_bekleme=   4.12 sn
+[17:22:48] dqn_basinc_1: checkpoint: bölüm 30/100 kaydedildi
+[17:22:58] dqn_basinc_1: bölüm  31/100 trafik tohumu  1 ε=0.430->0.411 ödül= -2625.00 ort_toplam_bekleme=  10.80 sn (10.5 sn)
+[17:22:59] dqn_basinc_1: checkpoint: bölüm 31/100 kaydedildi
+[17:23:09] dqn_basinc_1: bölüm  32/100 trafik tohumu  2 ε=0.411->0.392 ödül= -1946.00 ort_toplam_bekleme=   7.86 sn (10.2 sn)
+[17:23:10] dqn_basinc_1: checkpoint: bölüm 32/100 kaydedildi
+[17:23:20] dqn_basinc_1: bölüm  33/100 trafik tohumu  3 ε=0.392->0.373 ödül= -1863.00 ort_toplam_bekleme=   7.21 sn (10.2 sn)
+[17:23:20] dqn_basinc_1: checkpoint: bölüm 33/100 kaydedildi
+[17:23:31] dqn_basinc_1: bölüm  34/100 trafik tohumu  4 ε=0.373->0.354 ödül= -2106.00 ort_toplam_bekleme=   8.30 sn (10.4 sn)
+[17:23:31] dqn_basinc_1: checkpoint: bölüm 34/100 kaydedildi
+[17:23:42] dqn_basinc_1: bölüm  35/100 trafik tohumu  5 ε=0.354->0.335 ödül= -1768.00 ort_toplam_bekleme=   7.19 sn (10.2 sn)
+[17:23:42] dqn_basinc_1: checkpoint: bölüm 35/100 kaydedildi
+[17:23:53] dqn_basinc_1: bölüm  36/100 trafik tohumu  6 ε=0.335->0.316 ödül= -1796.00 ort_toplam_bekleme=   7.29 sn (10.3 sn)
+[17:23:53] dqn_basinc_1: checkpoint: bölüm 36/100 kaydedildi
+[17:24:03] dqn_basinc_1: bölüm  37/100 trafik tohumu  7 ε=0.316->0.297 ödül= -1991.00 ort_toplam_bekleme=   8.17 sn (10.3 sn)
+[17:24:04] dqn_basinc_1: checkpoint: bölüm 37/100 kaydedildi
+[17:24:14] dqn_basinc_1: bölüm  38/100 trafik tohumu  8 ε=0.297->0.278 ödül= -1741.00 ort_toplam_bekleme=   6.92 sn (10.2 sn)
+[17:24:15] dqn_basinc_1: checkpoint: bölüm 38/100 kaydedildi
+[17:24:25] dqn_basinc_1: bölüm  39/100 trafik tohumu  9 ε=0.278->0.259 ödül= -1713.00 ort_toplam_bekleme=   7.04 sn (10.1 sn)
+[17:24:25] dqn_basinc_1: checkpoint: bölüm 39/100 kaydedildi
+[17:24:35] dqn_basinc_1: bölüm  40/100 trafik tohumu 10 ε=0.259->0.240 ödül= -1431.00 ort_toplam_bekleme=   5.74 sn (10.0 sn)
+[17:24:44] dqn_basinc_1: DEĞERLENDİRME bölüm  40: ödül= -1140.00 ort_toplam_bekleme=   4.78 sn
+[17:24:45] dqn_basinc_1: checkpoint: bölüm 40/100 kaydedildi
+[17:24:55] dqn_basinc_1: bölüm  41/100 trafik tohumu  1 ε=0.240->0.221 ödül= -1830.00 ort_toplam_bekleme=   7.28 sn (10.2 sn)
+[17:24:55] dqn_basinc_1: checkpoint: bölüm 41/100 kaydedildi
+[17:25:06] dqn_basinc_1: bölüm  42/100 trafik tohumu  2 ε=0.221->0.202 ödül= -1335.00 ort_toplam_bekleme=   5.70 sn (10.0 sn)
+[17:25:06] dqn_basinc_1: checkpoint: bölüm 42/100 kaydedildi
+[17:25:16] dqn_basinc_1: bölüm  43/100 trafik tohumu  3 ε=0.202->0.183 ödül= -1325.00 ort_toplam_bekleme=   5.62 sn (10.0 sn)
+[17:25:17] dqn_basinc_1: checkpoint: bölüm 43/100 kaydedildi
+[17:25:27] dqn_basinc_1: bölüm  44/100 trafik tohumu  4 ε=0.183->0.164 ödül= -1348.00 ort_toplam_bekleme=   5.66 sn (10.0 sn)
+[17:25:27] dqn_basinc_1: checkpoint: bölüm 44/100 kaydedildi
+[17:25:37] dqn_basinc_1: bölüm  45/100 trafik tohumu  5 ε=0.164->0.145 ödül= -1501.00 ort_toplam_bekleme=   6.10 sn (10.0 sn)
+[17:25:38] dqn_basinc_1: checkpoint: bölüm 45/100 kaydedildi
+[17:25:48] dqn_basinc_1: bölüm  46/100 trafik tohumu  6 ε=0.145->0.126 ödül= -1302.00 ort_toplam_bekleme=   5.33 sn (10.0 sn)
+[17:25:49] dqn_basinc_1: checkpoint: bölüm 46/100 kaydedildi
+[17:25:59] dqn_basinc_1: bölüm  47/100 trafik tohumu  7 ε=0.126->0.107 ödül= -1264.00 ort_toplam_bekleme=   5.11 sn (9.9 sn)
+[17:25:59] dqn_basinc_1: checkpoint: bölüm 47/100 kaydedildi
+[17:26:09] dqn_basinc_1: bölüm  48/100 trafik tohumu  8 ε=0.107->0.088 ödül= -1275.00 ort_toplam_bekleme=   5.27 sn (10.1 sn)
+[17:26:10] dqn_basinc_1: checkpoint: bölüm 48/100 kaydedildi
+[17:26:20] dqn_basinc_1: bölüm  49/100 trafik tohumu  9 ε=0.088->0.069 ödül= -1141.00 ort_toplam_bekleme=   4.67 sn (9.8 sn)
+[17:26:21] dqn_basinc_1: checkpoint: bölüm 49/100 kaydedildi
+[17:26:31] dqn_basinc_1: bölüm  50/100 trafik tohumu 10 ε=0.069->0.050 ödül= -1084.00 ort_toplam_bekleme=   4.55 sn (9.8 sn)
+[17:26:39] dqn_basinc_1: DEĞERLENDİRME bölüm  50: ödül=  -895.00 ort_toplam_bekleme=   4.12 sn
+[17:26:40] dqn_basinc_1: checkpoint: bölüm 50/100 kaydedildi
+[17:26:50] dqn_basinc_1: bölüm  51/100 trafik tohumu  1 ε=0.050->0.050 ödül= -1280.00 ort_toplam_bekleme=   5.46 sn (10.0 sn)
+[17:26:50] dqn_basinc_1: checkpoint: bölüm 51/100 kaydedildi
+[17:27:01] dqn_basinc_1: bölüm  52/100 trafik tohumu  2 ε=0.050->0.050 ödül= -1363.00 ort_toplam_bekleme=   5.78 sn (10.1 sn)
+[17:27:01] dqn_basinc_1: checkpoint: bölüm 52/100 kaydedildi
+[17:27:11] dqn_basinc_1: bölüm  53/100 trafik tohumu  3 ε=0.050->0.050 ödül= -1087.00 ort_toplam_bekleme=   4.72 sn (10.0 sn)
+[17:27:12] dqn_basinc_1: checkpoint: bölüm 53/100 kaydedildi
+[17:27:22] dqn_basinc_1: bölüm  54/100 trafik tohumu  4 ε=0.050->0.050 ödül=  -897.00 ort_toplam_bekleme=   3.94 sn (9.8 sn)
+[17:27:22] dqn_basinc_1: checkpoint: bölüm 54/100 kaydedildi
+[17:27:32] dqn_basinc_1: bölüm  55/100 trafik tohumu  5 ε=0.050->0.050 ödül= -1227.00 ort_toplam_bekleme=   5.23 sn (9.9 sn)
+[17:27:33] dqn_basinc_1: checkpoint: bölüm 55/100 kaydedildi
+[17:27:43] dqn_basinc_1: bölüm  56/100 trafik tohumu  6 ε=0.050->0.050 ödül= -1227.00 ort_toplam_bekleme=   5.32 sn (10.0 sn)
+[17:27:44] dqn_basinc_1: checkpoint: bölüm 56/100 kaydedildi
+[17:27:54] dqn_basinc_1: bölüm  57/100 trafik tohumu  7 ε=0.050->0.050 ödül=  -881.00 ort_toplam_bekleme=   3.85 sn (9.8 sn)
+[17:27:54] dqn_basinc_1: checkpoint: bölüm 57/100 kaydedildi
+[17:28:04] dqn_basinc_1: bölüm  58/100 trafik tohumu  8 ε=0.050->0.050 ödül= -1139.00 ort_toplam_bekleme=   4.79 sn (10.0 sn)
+[17:28:05] dqn_basinc_1: checkpoint: bölüm 58/100 kaydedildi
+[17:28:15] dqn_basinc_1: bölüm  59/100 trafik tohumu  9 ε=0.050->0.050 ödül= -1091.00 ort_toplam_bekleme=   4.74 sn (10.0 sn)
+[17:28:16] dqn_basinc_1: checkpoint: bölüm 59/100 kaydedildi
+[17:28:26] dqn_basinc_1: bölüm  60/100 trafik tohumu 10 ε=0.050->0.050 ödül= -1059.00 ort_toplam_bekleme=   4.50 sn (9.9 sn)
+[17:28:35] dqn_basinc_1: DEĞERLENDİRME bölüm  60: ödül= -1026.00 ort_toplam_bekleme=   4.48 sn
+[17:28:35] dqn_basinc_1: checkpoint: bölüm 60/100 kaydedildi
+[17:28:45] dqn_basinc_1: bölüm  61/100 trafik tohumu  1 ε=0.050->0.050 ödül= -1107.00 ort_toplam_bekleme=   4.74 sn (9.9 sn)
+[17:28:46] dqn_basinc_1: checkpoint: bölüm 61/100 kaydedildi
+[17:28:56] dqn_basinc_1: bölüm  62/100 trafik tohumu  2 ε=0.050->0.050 ödül= -1025.00 ort_toplam_bekleme=   4.44 sn (9.9 sn)
+[17:28:57] dqn_basinc_1: checkpoint: bölüm 62/100 kaydedildi
+[17:29:07] dqn_basinc_1: bölüm  63/100 trafik tohumu  3 ε=0.050->0.050 ödül= -1154.00 ort_toplam_bekleme=   5.05 sn (10.0 sn)
+[17:29:07] dqn_basinc_1: checkpoint: bölüm 63/100 kaydedildi
+[17:29:18] dqn_basinc_1: bölüm  64/100 trafik tohumu  4 ε=0.050->0.050 ödül= -1128.00 ort_toplam_bekleme=   4.74 sn (10.1 sn)
+[17:29:18] dqn_basinc_1: checkpoint: bölüm 64/100 kaydedildi
+[17:29:28] dqn_basinc_1: bölüm  65/100 trafik tohumu  5 ε=0.050->0.050 ödül=  -909.00 ort_toplam_bekleme=   4.05 sn (9.9 sn)
+[17:29:29] dqn_basinc_1: checkpoint: bölüm 65/100 kaydedildi
+[17:29:39] dqn_basinc_1: bölüm  66/100 trafik tohumu  6 ε=0.050->0.050 ödül= -1108.00 ort_toplam_bekleme=   4.61 sn (10.0 sn)
+[17:29:40] dqn_basinc_1: checkpoint: bölüm 66/100 kaydedildi
+[17:29:50] dqn_basinc_1: bölüm  67/100 trafik tohumu  7 ε=0.050->0.050 ödül= -1075.00 ort_toplam_bekleme=   4.49 sn (10.0 sn)
+[17:29:51] dqn_basinc_1: checkpoint: bölüm 67/100 kaydedildi
+[17:30:01] dqn_basinc_1: bölüm  68/100 trafik tohumu  8 ε=0.050->0.050 ödül=  -959.00 ort_toplam_bekleme=   4.18 sn (10.0 sn)
+[17:30:02] dqn_basinc_1: checkpoint: bölüm 68/100 kaydedildi
+[17:30:12] dqn_basinc_1: bölüm  69/100 trafik tohumu  9 ε=0.050->0.050 ödül= -1197.00 ort_toplam_bekleme=   5.03 sn (10.0 sn)
+[17:30:13] dqn_basinc_1: checkpoint: bölüm 69/100 kaydedildi
+[17:30:23] dqn_basinc_1: bölüm  70/100 trafik tohumu 10 ε=0.050->0.050 ödül= -1039.00 ort_toplam_bekleme=   4.40 sn (9.9 sn)
+[17:30:31] dqn_basinc_1: DEĞERLENDİRME bölüm  70: ödül= -1013.00 ort_toplam_bekleme=   4.36 sn
+[17:30:32] dqn_basinc_1: checkpoint: bölüm 70/100 kaydedildi
+[17:30:42] dqn_basinc_1: bölüm  71/100 trafik tohumu  1 ε=0.050->0.050 ödül=  -984.00 ort_toplam_bekleme=   4.22 sn (10.0 sn)
+[17:30:43] dqn_basinc_1: checkpoint: bölüm 71/100 kaydedildi
+[17:30:53] dqn_basinc_1: bölüm  72/100 trafik tohumu  2 ε=0.050->0.050 ödül=  -948.00 ort_toplam_bekleme=   4.07 sn (10.1 sn)
+[17:30:54] dqn_basinc_1: checkpoint: bölüm 72/100 kaydedildi
+[17:31:04] dqn_basinc_1: bölüm  73/100 trafik tohumu  3 ε=0.050->0.050 ödül= -1007.00 ort_toplam_bekleme=   4.34 sn (10.0 sn)
+[17:31:05] dqn_basinc_1: checkpoint: bölüm 73/100 kaydedildi
+[17:31:15] dqn_basinc_1: bölüm  74/100 trafik tohumu  4 ε=0.050->0.050 ödül=  -949.00 ort_toplam_bekleme=   4.28 sn (10.0 sn)
+[17:31:15] dqn_basinc_1: checkpoint: bölüm 74/100 kaydedildi
+[17:31:25] dqn_basinc_1: bölüm  75/100 trafik tohumu  5 ε=0.050->0.050 ödül=  -899.00 ort_toplam_bekleme=   3.93 sn (9.9 sn)
+[17:31:26] dqn_basinc_1: checkpoint: bölüm 75/100 kaydedildi
+[17:31:37] dqn_basinc_1: bölüm  76/100 trafik tohumu  6 ε=0.050->0.050 ödül=  -946.00 ort_toplam_bekleme=   4.04 sn (10.5 sn)
+[17:31:38] dqn_basinc_1: checkpoint: bölüm 76/100 kaydedildi
+[17:31:48] dqn_basinc_1: bölüm  77/100 trafik tohumu  7 ε=0.050->0.050 ödül= -1034.00 ort_toplam_bekleme=   4.42 sn (10.2 sn)
+[17:31:49] dqn_basinc_1: checkpoint: bölüm 77/100 kaydedildi
+[17:31:59] dqn_basinc_1: bölüm  78/100 trafik tohumu  8 ε=0.050->0.050 ödül= -1060.00 ort_toplam_bekleme=   4.42 sn (10.0 sn)
+[17:31:59] dqn_basinc_1: checkpoint: bölüm 78/100 kaydedildi
+[17:32:10] dqn_basinc_1: bölüm  79/100 trafik tohumu  9 ε=0.050->0.050 ödül= -1049.00 ort_toplam_bekleme=   4.48 sn (10.0 sn)
+[17:32:10] dqn_basinc_1: checkpoint: bölüm 79/100 kaydedildi
+[17:32:21] dqn_basinc_1: bölüm  80/100 trafik tohumu 10 ε=0.050->0.050 ödül= -1334.00 ort_toplam_bekleme=   5.53 sn (10.1 sn)
+[17:32:29] dqn_basinc_1: DEĞERLENDİRME bölüm  80: ödül= -1029.00 ort_toplam_bekleme=   4.39 sn
+[17:32:30] dqn_basinc_1: checkpoint: bölüm 80/100 kaydedildi
+[17:32:40] dqn_basinc_1: bölüm  81/100 trafik tohumu  1 ε=0.050->0.050 ödül= -1208.00 ort_toplam_bekleme=   4.90 sn (10.1 sn)
+[17:32:41] dqn_basinc_1: checkpoint: bölüm 81/100 kaydedildi
+[17:32:51] dqn_basinc_1: bölüm  82/100 trafik tohumu  2 ε=0.050->0.050 ödül= -1105.00 ort_toplam_bekleme=   4.67 sn (10.0 sn)
+[17:32:52] dqn_basinc_1: checkpoint: bölüm 82/100 kaydedildi
+[17:33:02] dqn_basinc_1: bölüm  83/100 trafik tohumu  3 ε=0.050->0.050 ödül= -1001.00 ort_toplam_bekleme=   4.43 sn (9.9 sn)
+[17:33:03] dqn_basinc_1: checkpoint: bölüm 83/100 kaydedildi
+[17:33:13] dqn_basinc_1: bölüm  84/100 trafik tohumu  4 ε=0.050->0.050 ödül=  -859.00 ort_toplam_bekleme=   4.03 sn (9.9 sn)
+[17:33:13] dqn_basinc_1: checkpoint: bölüm 84/100 kaydedildi
+[17:33:23] dqn_basinc_1: bölüm  85/100 trafik tohumu  5 ε=0.050->0.050 ödül= -1112.00 ort_toplam_bekleme=   4.97 sn (9.9 sn)
+[17:33:24] dqn_basinc_1: checkpoint: bölüm 85/100 kaydedildi
+[17:33:34] dqn_basinc_1: bölüm  86/100 trafik tohumu  6 ε=0.050->0.050 ödül= -1193.00 ort_toplam_bekleme=   5.17 sn (9.9 sn)
+[17:33:35] dqn_basinc_1: checkpoint: bölüm 86/100 kaydedildi
+[17:33:45] dqn_basinc_1: bölüm  87/100 trafik tohumu  7 ε=0.050->0.050 ödül= -1164.00 ort_toplam_bekleme=   4.92 sn (10.0 sn)
+[17:33:46] dqn_basinc_1: checkpoint: bölüm 87/100 kaydedildi
+[17:33:56] dqn_basinc_1: bölüm  88/100 trafik tohumu  8 ε=0.050->0.050 ödül= -1096.00 ort_toplam_bekleme=   4.53 sn (10.0 sn)
+[17:33:57] dqn_basinc_1: checkpoint: bölüm 88/100 kaydedildi
+[17:34:07] dqn_basinc_1: bölüm  89/100 trafik tohumu  9 ε=0.050->0.050 ödül= -1113.00 ort_toplam_bekleme=   4.58 sn (9.9 sn)
+[17:34:07] dqn_basinc_1: checkpoint: bölüm 89/100 kaydedildi
+[17:34:17] dqn_basinc_1: bölüm  90/100 trafik tohumu 10 ε=0.050->0.050 ödül= -1142.00 ort_toplam_bekleme=   4.73 sn (9.1 sn)
+[17:34:25] dqn_basinc_1: DEĞERLENDİRME bölüm  90: ödül=  -814.00 ort_toplam_bekleme=   3.85 sn
+[17:34:25] dqn_basinc_1: checkpoint: bölüm 90/100 kaydedildi
+[17:34:35] dqn_basinc_1: bölüm  91/100 trafik tohumu  1 ε=0.050->0.050 ödül=  -996.00 ort_toplam_bekleme=   4.53 sn (9.2 sn)
+[17:34:35] dqn_basinc_1: checkpoint: bölüm 91/100 kaydedildi
+[17:34:45] dqn_basinc_1: bölüm  92/100 trafik tohumu  2 ε=0.050->0.050 ödül= -1039.00 ort_toplam_bekleme=   4.54 sn (9.2 sn)
+[17:34:45] dqn_basinc_1: checkpoint: bölüm 92/100 kaydedildi
+[17:34:55] dqn_basinc_1: bölüm  93/100 trafik tohumu  3 ε=0.050->0.050 ödül=  -993.00 ort_toplam_bekleme=   4.36 sn (9.2 sn)
+[17:34:55] dqn_basinc_1: checkpoint: bölüm 93/100 kaydedildi
+[17:35:05] dqn_basinc_1: bölüm  94/100 trafik tohumu  4 ε=0.050->0.050 ödül= -1192.00 ort_toplam_bekleme=   5.16 sn (9.3 sn)
+[17:35:06] dqn_basinc_1: checkpoint: bölüm 94/100 kaydedildi
+[17:35:14] dqn_basinc_1: bölüm  95/100 trafik tohumu  5 ε=0.050->0.050 ödül= -1039.00 ort_toplam_bekleme=   4.58 sn (8.3 sn)
+[17:35:15] dqn_basinc_1: checkpoint: bölüm 95/100 kaydedildi
+[17:35:23] dqn_basinc_1: bölüm  96/100 trafik tohumu  6 ε=0.050->0.050 ödül= -1129.00 ort_toplam_bekleme=   4.26 sn (7.7 sn)
+[17:35:23] dqn_basinc_1: checkpoint: bölüm 96/100 kaydedildi
+[17:35:31] dqn_basinc_1: bölüm  97/100 trafik tohumu  7 ε=0.050->0.050 ödül=  -964.00 ort_toplam_bekleme=   4.07 sn (7.2 sn)
+[17:35:31] dqn_basinc_1: checkpoint: bölüm 97/100 kaydedildi
+[17:35:37] dqn_basinc_1: bölüm  98/100 trafik tohumu  8 ε=0.050->0.050 ödül= -1017.00 ort_toplam_bekleme=   4.46 sn (5.9 sn)
+[17:35:38] dqn_basinc_1: checkpoint: bölüm 98/100 kaydedildi
+[17:35:44] dqn_basinc_1: bölüm  99/100 trafik tohumu  9 ε=0.050->0.050 ödül= -1128.00 ort_toplam_bekleme=   4.71 sn (5.9 sn)
+[17:35:44] dqn_basinc_1: checkpoint: bölüm 99/100 kaydedildi
+[17:35:50] dqn_basinc_1: bölüm 100/100 trafik tohumu 10 ε=0.050->0.050 ödül=  -975.00 ort_toplam_bekleme=   4.15 sn (5.8 sn)
+[17:35:56] dqn_basinc_1: DEĞERLENDİRME bölüm 100: ödül=  -808.00 ort_toplam_bekleme=   3.57 sn
+[17:35:57] dqn_basinc_1: checkpoint: bölüm 100/100 kaydedildi
+[17:35:57] dqn_basinc_1: BİTTİ: bölüm 100/100, 19.9 dk

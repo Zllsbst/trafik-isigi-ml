@@ -29,7 +29,7 @@ from pathlib import Path
 import config  # SUMO_HOME burada ayarlanır, sumo_rl'den önce gelmeli
 import pandas as pd
 from rewards import REWARD_FUNCS
-from scenarios import SensorFault, make_shock_route
+from scenarios import SensorFault, fault_lanes, make_shock_route
 from sumo_rl import SumoEnvironment
 
 TRIPINFO_DIR = config.RESULTS_DIR / "tripinfo"
@@ -132,9 +132,19 @@ class RedTimer:
         self.arms = sorted({a for a in self.link_arm if a})
         self.since_green = {a: 0 for a in self.arms}
         self.max_red = {a: 0 for a in self.arms}
+        # Yeşil süre ölçümü: içinde yeşil olan ışık durumu değişmeden kaç saniye sürdü
+        self.prev_state = None
+        self.green_run = 0     # şu anki yeşilin süresi (sn)
+        self.max_green = 0     # koşudaki en uzun yeşil (sn)
 
     def tick(self):
         state = self.conn.trafficlight.getRedYellowGreenState(self.ts_id)
+        if any(c in "Gg" for c in state):
+            self.green_run = self.green_run + 1 if state == self.prev_state else 1
+            self.max_green = max(self.max_green, self.green_run)
+        else:
+            self.green_run = 0
+        self.prev_state = state
         green = {self.link_arm[i] for i, c in enumerate(state) if c in "Gg" and self.link_arm[i]}
         for a in self.arms:
             if a in green:
@@ -266,7 +276,11 @@ def run_episode(controller, seed: int, scenario: str = "S0_normal", reward: str 
     env._sumo_step = step_and_tick
 
     controller.reset(env)
-    fault = SensorFault(env, spec["seritler"]) if spec["tur"] == "sensor" else None
+    bozuk = fault_lanes(scenario, seed, env.traffic_signals[ts_id].lanes) if spec["tur"] == "sensor" else []
+    fault = SensorFault(env, bozuk) if bozuk else None
+    tsig = env.traffic_signals[ts_id]
+    guard = not controller.fixed_ts and config.MAX_GREEN is not None
+    n_forced = 0
     learns = hasattr(controller, "learn")  # Q-Learning / DQN eğitim modunda öğrenir
     series = []
     toplam_odul = 0.0
@@ -275,6 +289,12 @@ def run_episode(controller, seed: int, scenario: str = "S0_normal", reward: str 
     while not done:
         seen = fault.apply(obs, t) if fault else obs  # yöntemin gördüğü gözlem
         action = controller.act(seen, env)
+        # En uzun yeşil (config.MAX_GREEN, bütün uyarlamalı yöntemlerde): mevcut faz korunursa yeşil bu adımın
+        # sonunda sınırı aşacaksa eylem, faz sırasındaki bir SONRAKİ yeşil faza ((faz + 1) mod faz sayısı)
+        # çevrilir. Öğrenen yöntem gerçekten uygulanan eylemden öğrenir.
+        if guard and int(action) == tsig.green_phase and red.green_run + env.delta_time > config.MAX_GREEN:
+            action = (tsig.green_phase + 1) % tsig.num_green_phases
+            n_forced += 1
         obs, r, terminated, truncated, info = env.step(action)  # type: ignore
         done = terminated or truncated
         t = info["step"]
@@ -306,6 +326,9 @@ def run_episode(controller, seed: int, scenario: str = "S0_normal", reward: str 
     for a in red.arms:
         row[f"kol_{a}_max_kirmizi_sn"] = red.max_red[a]
     row["max_kirmizi_sn"] = max(red.max_red.values())
+    row["max_yesil_sn"] = red.max_green
+    row["zorunlu_faz_degisimi"] = n_forced
+    row["bozuk_seritler"] = " ".join(bozuk) if bozuk else "-"
 
     meta = {
         "tarih": datetime.now().isoformat(timespec="seconds"),

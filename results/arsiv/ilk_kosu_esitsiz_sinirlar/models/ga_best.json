@@ -1,0 +1,45 @@
+{
+ "en_iyi_birey": [
+  7,
+  5,
+  5,
+  5
+ ],
+ "uygunluk": 5.184933333333333,
+ "olcut": "ort_toplam_bekleme_sn",
+ "baslangic_programi": [
+  33,
+  6,
+  33,
+  6
+ ],
+ "webster_programi": [
+  12,
+  6,
+  5,
+  5
+ ],
+ "uygunluk_tohumlari": [
+  1,
+  2,
+  3
+ ],
+ "mod": "tam",
+ "talep": "normal",
+ "ayarlar": {
+  "n_genes": 4,
+  "low": 5,
+  "high": 60,
+  "pop_size": 20,
+  "generations": 30,
+  "tournament": 3,
+  "crossover_rate": 0.9,
+  "mutation_rate": 0.2,
+  "mutation_step": 5,
+  "elitism": 2
+ },
+ "farkli_birey_sayisi": 156,
+ "tarih": "2026-12-13T16:54:21",
+ "git_commit": "8dd437a",
+ "sure_dk": 4.9
+}

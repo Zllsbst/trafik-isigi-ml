@@ -83,7 +83,7 @@ def fig_shock_timeseries(df):
             if r != best:
                 continue
         keys.append((m, r))
-    scen = [s for s in config.SCENARIOS if s != "S0_normal" and (df.senaryo == s).any()]
+    scen = [s for s in ["S1_yogunluk", "S2_tek_kol", "S3_k4"] if (df.senaryo == s).any()]
     if not scen:
         return
     fig, axes = plt.subplots(1, len(scen), figsize=(TWO_COL, 2.2), sharey=True, squeeze=False)
@@ -188,6 +188,40 @@ def write_readme():
     (OUT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def fig_sensor_breakdown(df):
+    """S3 kırılma: x = bozuk şerit sayısı k (0 = S0 normal), y = ort. toplam bekleme; GA ve Webster yatay çizgi."""
+    levels = [(0, "S0_normal")] + [(k, f"S3_k{k}") for k in config.S3_K_LEVELS]
+    fig, ax = plt.subplots(figsize=(ONE_COL, 2.6))
+    ks = [k for k, _ in levels]
+    for b, ls in [("genetik_algoritma", "-"), ("webster", "--")]:
+        g = df[(df.senaryo == "S0_normal") & (df.yontem == b)].ort_toplam_bekleme_sn
+        if len(g):
+            m, h = g.mean(), ci95(g)
+            ax.axhline(m, color=COLORS[b], ls=ls, lw=1, label=L(b) + " (sensörsüz)")
+            ax.axhspan(m - h, m + h, color=COLORS[b], alpha=0.15, lw=0)
+    for m, r in method_order(df[df.senaryo == "S0_normal"]):
+        if m not in ("kural_tabanli", "q_learning", "dqn"):
+            continue
+        means, half = [], []
+        for _, sc in levels:
+            g = df[(df.senaryo == sc) & (df.yontem == m) & (df.odul == r)].ort_toplam_bekleme_sn
+            means.append(g.mean()); half.append(ci95(g) if len(g) > 1 else 0)
+        means, half = np.array(means), np.array(half)
+        ax.plot(ks, means, color=COLORS[m], ls=REWARD_STYLE.get(r, "-"), marker="o", ms=2.5, lw=1,
+                label=method_label(m, r))
+        ax.fill_between(ks, means - half, means + half, color=COLORS[m], alpha=0.12, lw=0)
+    ax.set_yscale("log")
+    ax.set_xticks(ks)
+    ax.set_xlabel(L("k_bozuk"))
+    ax.set_ylabel(L("ort_toplam_bekleme_sn") + ", log")
+    ax.legend(frameon=False, fontsize=5.5, ncol=2, loc="upper left")
+    save(fig, "sensor_kirilma",
+         "S3 sensör arızası, test tohumları 101–110; k = şok aralığında (1200–1500 sn) gözlemi 0'a sabitlenen şerit "
+         "sayısı, şeritler her test tohumunda o tohumdan rastgele seçilir; k=0 = S0 normal. Çizgi = ortalama, gölge = "
+         "%95 GA (Q-Learning/DQN: 5 eğitim tohumunun ortalaması üzerinden). GA ve Webster sensör kullanmaz: yatay çizgi "
+         "(S0 değeri). y ekseni logaritmik.")
+
+
 if __name__ == "__main__":
     df = load_summary()
     fig_comparison(df, "ort_toplam_bekleme_sn")
@@ -196,4 +230,5 @@ if __name__ == "__main__":
     fig_learning_curves()
     fig_ga_convergence()
     fig_fairness(df)
+    fig_sensor_breakdown(df)
     write_readme()
