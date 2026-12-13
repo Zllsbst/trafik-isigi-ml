@@ -1,0 +1,51 @@
+Senaryo,Yöntem,Şokta zirve kuyruk (araç),Bozulma (%),Toparlanma süresi (sn),Şok alanı (araç·sn)
+S1 Yoğunluk ×2,Sabit zamanlı,50.3 ± 2.2,55.3 ± 9.7,toparlanmadı (10/10 sansürlü),8713 ± 558
+S1 Yoğunluk ×2,Webster,15.2 ± 0.7,7.3 ± 1.2,110 ± 2,2107 ± 92
+S1 Yoğunluk ×2,Genetik algoritma,27.5 ± 0.4,213.9 ± 6.5,927 ± 8,3976 ± 44
+S1 Yoğunluk ×2,Kural tabanlı,14.1 ± 0.9,0.7 ± 3.1,75 ± 17,1803 ± 102
+S1 Yoğunluk ×2,Q-Learning (basınç),68.4 ± 5.8,962.2 ± 676.1,202 ± 349 (28/30 sansürlü),12346 ± 2234
+S1 Yoğunluk ×2,Q-Learning (bekleme farkı),22.2 ± 2.0,21.0 ± 8.1,180 ± 37,2733 ± 183
+S1 Yoğunluk ×2,Q-Learning (kuyruk),45.0 ± 5.0,125.9 ± 57.1,429 ± 119,6027 ± 613
+S1 Yoğunluk ×2,DQN (basınç),17.4 ± 1.8,384.8 ± 494.0,193 ± 37 (2/30 sansürlü),2371 ± 209
+S1 Yoğunluk ×2,DQN (bekleme farkı),13.0 ± 0.3,18.6 ± 2.4,135 ± 30,1859 ± 98
+S1 Yoğunluk ×2,DQN (kuyruk),11.3 ± 0.4,31.1 ± 3.8,144 ± 27,1573 ± 84
+S2 Tek kol ×3,Sabit zamanlı,24.5 ± 1.8,-1.5 ± 0.8,20 ± 41,4846 ± 510
+S2 Tek kol ×3,Webster,12.3 ± 0.5,8.3 ± 0.7,182 ± 44,1461 ± 20
+S2 Tek kol ×3,Genetik algoritma,7.7 ± 0.8,5.6 ± 2.0,51 ± 4,894 ± 30
+S2 Tek kol ×3,Kural tabanlı,9.7 ± 0.5,1.2 ± 3.9,68 ± 17,1226 ± 103
+S2 Tek kol ×3,Q-Learning (basınç),46.2 ± 8.9,685.3 ± 509.4,187 ± 246 (23/30 sansürlü),7728 ± 2689
+S2 Tek kol ×3,Q-Learning (bekleme farkı),8.7 ± 0.8,2.2 ± 4.3,128 ± 53,925 ± 47
+S2 Tek kol ×3,Q-Learning (kuyruk),15.6 ± 2.2,15.3 ± 10.6,144 ± 37,1808 ± 435
+S2 Tek kol ×3,DQN (basınç),7.8 ± 0.4,19.1 ± 1.9,222 ± 17,781 ± 41
+S2 Tek kol ×3,DQN (bekleme farkı),7.8 ± 0.3,6.4 ± 1.4,83 ± 22,893 ± 33
+S2 Tek kol ×3,DQN (kuyruk),7.3 ± 0.6,14.9 ± 2.1,186 ± 35,741 ± 37
+S3 Sensör arızası (2 şerit),Sabit zamanlı,24.3 ± 2.6,0.0 ± 0.0,"— (sensör kullanmaz, S0 kopyası)",4435 ± 572
+S3 Sensör arızası (2 şerit),Webster,8.5 ± 0.4,0.0 ± 0.0,"— (sensör kullanmaz, S0 kopyası)",704 ± 19
+S3 Sensör arızası (2 şerit),Genetik algoritma,6.0 ± 0.0,0.0 ± 0.0,"— (sensör kullanmaz, S0 kopyası)",502 ± 27
+S3 Sensör arızası (2 şerit),Kural tabanlı,41.5 ± 0.6,74.7 ± 6.4,281 ± 85,7263 ± 387
+S3 Sensör arızası (2 şerit),Q-Learning (basınç),26.1 ± 7.0,37.9 ± 105.1,97 ± 37 (4/30 sansürlü),4736 ± 2365
+S3 Sensör arızası (2 şerit),Q-Learning (bekleme farkı),13.8 ± 0.6,11.7 ± 2.8,95 ± 46,1602 ± 123
+S3 Sensör arızası (2 şerit),Q-Learning (kuyruk),9.6 ± 1.7,-7.7 ± 11.5,60 ± 26,758 ± 166
+S3 Sensör arızası (2 şerit),DQN (basınç),40.8 ± 0.5,217.1 ± 2.7,220 ± 17,6715 ± 59
+S3 Sensör arızası (2 şerit),DQN (bekleme farkı),22.9 ± 0.9,45.2 ± 3.4,150 ± 47,2840 ± 138
+S3 Sensör arızası (2 şerit),DQN (kuyruk),30.0 ± 0.4,140.1 ± 3.4,156 ± 30,4625 ± 13
+S3 Sensör arızası (4 şerit),Sabit zamanlı,24.3 ± 2.6,0.0 ± 0.0,"— (sensör kullanmaz, S0 kopyası)",4435 ± 572
+S3 Sensör arızası (4 şerit),Webster,8.5 ± 0.4,0.0 ± 0.0,"— (sensör kullanmaz, S0 kopyası)",704 ± 19
+S3 Sensör arızası (4 şerit),Genetik algoritma,6.0 ± 0.0,0.0 ± 0.0,"— (sensör kullanmaz, S0 kopyası)",502 ± 27
+S3 Sensör arızası (4 şerit),Kural tabanlı,58.6 ± 0.7,113.8 ± 8.5,248 ± 23,10438 ± 477
+S3 Sensör arızası (4 şerit),Q-Learning (basınç),48.4 ± 8.3,618.4 ± 465.0,85 ± 109 (20/30 sansürlü),8792 ± 2813
+S3 Sensör arızası (4 şerit),Q-Learning (bekleme farkı),46.8 ± 0.3,116.3 ± 9.5,256 ± 34,6778 ± 287
+S3 Sensör arızası (4 şerit),Q-Learning (kuyruk),20.6 ± 5.4,27.0 ± 22.5,149 ± 54,2471 ± 636
+S3 Sensör arızası (4 şerit),DQN (basınç),41.9 ± 1.1,172.9 ± 10.9,226 ± 20,5714 ± 299
+S3 Sensör arızası (4 şerit),DQN (bekleme farkı),41.8 ± 1.8,117.6 ± 8.3,239 ± 18,6286 ± 322
+S3 Sensör arızası (4 şerit),DQN (kuyruk),33.0 ± 1.5,124.1 ± 7.2,149 ± 33,4338 ± 266
+S3 Sensör arızası (8 şerit),Sabit zamanlı,24.3 ± 2.6,0.0 ± 0.0,"— (sensör kullanmaz, S0 kopyası)",4435 ± 572
+S3 Sensör arızası (8 şerit),Webster,8.5 ± 0.4,0.0 ± 0.0,"— (sensör kullanmaz, S0 kopyası)",704 ± 19
+S3 Sensör arızası (8 şerit),Genetik algoritma,6.0 ± 0.0,0.0 ± 0.0,"— (sensör kullanmaz, S0 kopyası)",502 ± 27
+S3 Sensör arızası (8 şerit),Kural tabanlı,50.8 ± 8.0,97.6 ± 26.3,247 ± 36,9058 ± 1821
+S3 Sensör arızası (8 şerit),Q-Learning (basınç),43.0 ± 6.3,387.5 ± 324.8,389 ± 201 (15/30 sansürlü),6821 ± 905
+S3 Sensör arızası (8 şerit),Q-Learning (bekleme farkı),43.4 ± 2.0,122.9 ± 15.5,327 ± 50,6918 ± 430
+S3 Sensör arızası (8 şerit),Q-Learning (kuyruk),24.5 ± 0.5,33.4 ± 10.5,270 ± 39,3435 ± 126
+S3 Sensör arızası (8 şerit),DQN (basınç),38.5 ± 2.0,219.6 ± 15.3,256 ± 29,5930 ± 431
+S3 Sensör arızası (8 şerit),DQN (bekleme farkı),51.1 ± 0.2,180.6 ± 3.6,261 ± 28,8400 ± 96
+S3 Sensör arızası (8 şerit),DQN (kuyruk),42.3 ± 0.3,220.7 ± 5.5,204 ± 23,6643 ± 6

@@ -1,0 +1,22 @@
+{
+ "bolum": 100,
+ "toplam_bolum": 100,
+ "odul": "bekleme_farki",
+ "algo": "qlearning",
+ "egitim_tohumu": 0,
+ "tarih": "2026-12-13T17:15:10",
+ "git_commit": "8dd437a",
+ "parametreler": {
+  "alpha": 0.1,
+  "gamma": 0.95,
+  "kuyruk_sinirlari": [
+   1e-09,
+   0.0660445
+  ],
+  "epsilon": 0.05,
+  "durum_sayisi": 648,
+  "ziyaret_edilen_durum_orani": 0.375,
+  "egitim_tohumu": 0
+ },
+ "sure_dk": 20.5
+}
