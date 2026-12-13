@@ -176,7 +176,7 @@ class GeneticAlgorithm:
                 "en_iyi_birey": [int(g) for g in self.population[best]],
                 "sure_sn": round(time.perf_counter() - t0, 1),
             })
-            log(f"nesil {self.generation:3d}  en iyi {fit[best]:8.2f}  ort {fit.mean():8.2f}  "
+            log(f"nesil {self.generation + 1:3d}/{self.generations}  en iyi {fit[best]:8.2f}  ort {fit.mean():8.2f}  "
                 f"birey {self.population[best].tolist()}  ({self.history[-1]['sure_sn']} sn)")
             self.population = self.next_generation(self.population, fit)
             self.generation += 1

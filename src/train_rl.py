@@ -21,6 +21,7 @@ içinde sırayla döner. Ajanın kendi rastgeleliği (keşif, ağ başlangıcı)
 """
 import argparse
 import json
+import os
 import time
 from datetime import datetime
 from multiprocessing import Pool
@@ -32,7 +33,7 @@ from runner import git_commit, run_episode
 
 ALGOS = ["qlearning", "dqn"]
 KISA = {"qlearning": "q", "dqn": "dqn"}
-CHECKPOINT_EVERY = 5  # bölüm
+CHECKPOINT_EVERY = 1  # bölüm: her bölüm sonunda checkpoint (kesilirse en çok 1 bölüm kaybolur)
 STEPS_PER_EPISODE = config.NUM_SECONDS // 5  # SUMO-RL delta_time = 5 sn -> 720 karar adımı
 
 
@@ -63,7 +64,7 @@ def evaluate(agent, reward):
     return row
 
 
-def train(algo, reward, seed, episodes, resume=False, smoke=False):
+def train(algo, reward, seed, episodes, resume=False, smoke=False, job_no=""):
     assert config.RL_EVAL_SEED in config.TRAIN_SEEDS
     tag = run_tag(algo, reward, seed, smoke)
     logs = config.RESULTS_DIR / "logs"
@@ -96,7 +97,7 @@ def train(algo, reward, seed, episodes, resume=False, smoke=False):
         evals = pd.read_csv(eval_path).to_dict("records") if eval_path.exists() else []
         evals = [c for c in evals if c["bolum"] <= start_ep]
         log(f"checkpoint yüklendi, bölüm {start_ep}'den devam")
-    log(f"başladı: {episodes} bölüm, ödül {reward}, eğitim tohumu {seed}, ayarlar {agent.params()}")
+    log(f"İŞ BAŞLADI{job_no}: ödül {reward}, eğitim tohumu {seed}, bölüm {start_ep + 1}/{episodes}'den; ayarlar {agent.params()}")
 
     def do_eval(ep_done):
         r = evaluate(agent, reward)
@@ -124,21 +125,29 @@ def train(algo, reward, seed, episodes, resume=False, smoke=False):
                       "toplam_odul": row["toplam_odul"], "ort_toplam_bekleme_sn": row["ort_toplam_bekleme_sn"],
                       "ort_duran_arac": row["ort_duran_arac"], "gecen_arac": row["gecen_arac"],
                       "giremeyen_arac": row["giremeyen_arac"], "sure_sn": row["sure_sn"]})
-        log(f"bölüm {ep:3d} trafik tohumu {tseed:2d} ε={eps_start:.3f}->{agent.epsilon:.3f} "
+        log(f"bölüm {ep + 1:3d}/{episodes} trafik tohumu {tseed:2d} ε={eps_start:.3f}->{agent.epsilon:.3f} "
             f"ödül={row['toplam_odul']:9.2f} " + (f"ziyaret={extra['ziyaret_orani']:.3f} " if extra else "") +
             f"ort_toplam_bekleme={row['ort_toplam_bekleme_sn']:7.2f} sn ({row['sure_sn']} sn)")
         pd.DataFrame(curve).to_csv(curve_path, index=False)
         if (ep + 1) % config.RL_EVAL_EVERY == 0 or ep + 1 == episodes:
             do_eval(ep + 1)
         if (ep + 1) % CHECKPOINT_EVERY == 0 or ep + 1 == episodes:
-            agent.save(mpath)
-            state_path.write_text(json.dumps({
+            # önce geçici dosyalara yaz, sonra yerine koy: kesilirse yarım yazılmış checkpoint kalmaz
+            tmp_model = mpath.with_name("tmp_" + mpath.name)
+            agent.save(tmp_model)
+            if algo == "qlearning":  # Q-Learning modelinin yanında bir .json meta dosyası var
+                os.replace(tmp_model.with_suffix(".json"), mpath.with_suffix(".json"))
+            os.replace(tmp_model, mpath)
+            tmp_state = state_path.with_suffix(".tmp")
+            tmp_state.write_text(json.dumps({
                 "bolum": ep + 1, "toplam_bolum": episodes, "odul": reward, "algo": algo, "egitim_tohumu": seed,
                 "tarih": datetime.now().isoformat(timespec="seconds"), "git_commit": git_commit(),
                 "parametreler": agent.params(),
                 "sure_dk": round((time.perf_counter() - t_all) / 60, 1),
             }, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"BİTTİ: {(time.perf_counter() - t_all) / 60:.1f} dk")
+            os.replace(tmp_state, state_path)
+            log(f"checkpoint: bölüm {ep + 1}/{episodes} kaydedildi")
+    log(f"BİTTİ: bölüm {episodes}/{episodes}, {(time.perf_counter() - t_all) / 60:.1f} dk")
     return tag
 
 
@@ -162,7 +171,7 @@ if __name__ == "__main__":
     ap.add_argument("--algo", default="all", choices=ALGOS + ["all"])
     ap.add_argument("--reward", default="all", choices=config.RL_REWARDS + ["all"])
     ap.add_argument("--tohum", default="all", help="ajan tohumu (0,1,2) ya da all")
-    ap.add_argument("--episodes", type=int, default=config.RL_EPISODES)
+    ap.add_argument("--episodes", type=int, default=None, help=f"varsayılan {config.RL_EPISODES}, duman testinde 2")
     ap.add_argument("--processes", type=int, default=config.N_PROCESSES)
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--smoke", action="store_true")
@@ -171,11 +180,13 @@ if __name__ == "__main__":
     algos = ALGOS if args.algo == "all" else [args.algo]
     rewards = config.RL_REWARDS if args.reward == "all" else [args.reward]
     seeds = config.RL_AGENT_SEEDS if args.tohum == "all" else [int(x) for x in args.tohum.split(",")]
-    episodes = 2 if args.smoke else args.episodes
+    episodes = args.episodes or (2 if args.smoke else config.RL_EPISODES)
     jobs = [(a, r, s, episodes, args.resume, args.smoke) for a in algos for r in rewards for s in seeds]
+    jobs = [j + (f" (iş {i}/{len(jobs)})",) for i, j in enumerate(jobs, 1)]
+    print(f"[{datetime.now():%H:%M:%S}] RL eğitimi: {len(jobs)} iş, {episodes} bölüm, {args.processes} süreç", flush=True)
     if len(jobs) == 1:
         train(*jobs[0])
     else:
         with Pool(min(len(jobs), args.processes)) as pool:
-            for tag in pool.imap_unordered(_safe_job, jobs):
-                print(f"iş bitti: {tag}", flush=True)
+            for i, tag in enumerate(pool.imap_unordered(_safe_job, jobs, chunksize=1), 1):
+                print(f"[{datetime.now():%H:%M:%S}] İŞ BİTTİ: {tag} (tamamlanan {i}/{len(jobs)})", flush=True)

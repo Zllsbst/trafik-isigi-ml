@@ -21,7 +21,10 @@ import json
 import time
 
 import config
-from runner import collect_summary, run_done, run_many
+from datetime import datetime
+from multiprocessing import Pool
+
+from runner import _safe_job, collect_summary, run_done
 
 METHODS = ["sabit", "webster", "kural", "ga", "qlearning", "dqn"]
 SENSOR_METHODS = {"kural", "qlearning", "dqn", "rastgele"}
@@ -108,7 +111,13 @@ if __name__ == "__main__":
     print(f"{len(jobs)} koşu ({len(controllers)} yapılandırma), tahmini ~{len(jobs) / 0.28 / 60:.0f} dk", flush=True)
     t0 = time.perf_counter()
     if jobs:
-        rows = run_many(jobs, processes=args.processes, safe=True)
+        rows = []
+        with Pool(min(args.processes, len(jobs))) as pool:
+            for i, row in enumerate(pool.imap_unordered(_safe_job, jobs, chunksize=1), 1):
+                rows.append(row)
+                d = (f"{row['senaryo']} {row['yontem']} {row['odul']} e{row['egitim_tohumu']} tohum {row['tohum']} "
+                     f"bekleme {row['ort_toplam_bekleme_sn']:.1f} sn") if row else "HATA (kosu_hatalari.log)"
+                print(f"[{datetime.now():%H:%M:%S}] test bitti: {d} (tamamlanan {i}/{len(jobs)})", flush=True)
         n_err = sum(r is None for r in rows)
         if n_err:
             print(f"UYARI: {n_err} koşu hata verdi, results/logs/kosu_hatalari.log", flush=True)

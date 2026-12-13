@@ -37,13 +37,15 @@ def main():
     args = ap.parse_args()
 
     mode = config.GA_FAST if args.hizli else config.GA_FULL
+    pop_given, gen_given = args.pop, args.gen
     args.pop = args.pop or mode["pop"]
     args.gen = args.gen or mode["gen"]
     seeds = config.GA_FIT_SEEDS
     assert set(seeds).isdisjoint(config.TEST_SEEDS), "GA uygunluk tohumları test tohumlarıyla kesişmemeli"
     tag = "ga"
     if args.smoke:
-        args.pop, args.gen, seeds, tag = 4, 1, seeds[:1], "ga_duman"
+        # duman testi: küçük popülasyon, 1 tohum; --pop / --gen verilirse onlar kullanılır
+        args.pop, args.gen, seeds, tag = pop_given or 4, gen_given or 1, seeds[:1], "ga_duman"
 
     models = config.MODELS_DIR
     logs = config.RESULTS_DIR / "logs"
