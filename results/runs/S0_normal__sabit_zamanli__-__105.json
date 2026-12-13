@@ -1,0 +1,42 @@
+{
+ "olcutler": {
+  "senaryo": "S0_normal",
+  "yontem": "sabit_zamanli",
+  "odul": "-",
+  "tohum": 105,
+  "ort_duran_arac": 41.32222222222222,
+  "max_duran_arac": 67,
+  "gecen_arac": 2090,
+  "bitmeyen_arac": 62,
+  "giremeyen_arac": 348,
+  "ort_bekleme_sn": 66.33971291866028,
+  "max_bekleme_sn": 658.0,
+  "ort_zaman_kaybi_sn": 80.01022488038278,
+  "ort_giris_gecikmesi_sn": 228.18327999999997,
+  "ort_toplam_bekleme_sn": 287.65488,
+  "max_toplam_bekleme_sn": 2251.0,
+  "toplam_co2_mg": 401898996.58000004,
+  "toplam_yakit_mg": 130291937.38,
+  "kol_e_t_ort_toplam_bekleme_sn": 19.912,
+  "kol_n_t_ort_toplam_bekleme_sn": 355.2681,
+  "kol_s_t_ort_toplam_bekleme_sn": 354.01709999999997,
+  "kol_w_t_ort_toplam_bekleme_sn": 19.496,
+  "kol_bekleme_farki_sn": 335.7721,
+  "kol_e_t_max_kirmizi_sn": 45,
+  "kol_n_t_max_kirmizi_sn": 45,
+  "kol_s_t_max_kirmizi_sn": 45,
+  "kol_w_t_max_kirmizi_sn": 45,
+  "max_kirmizi_sn": 45
+ },
+ "meta": {
+  "tarih": "2026-12-02T16:59:45",
+  "git_commit": "cb6e285+degisiklik",
+  "sure_sn": 32.9,
+  "ag": "scenarios\\2way-single-intersection\\single-intersection.net.xml",
+  "rota": "scenarios\\2way-single-intersection\\single-intersection-vhvh.rou.xml",
+  "num_seconds": 3600,
+  "parametreler": {
+   "program": "net.xml tlLogic (değiştirilmedi)"
+  }
+ }
+}

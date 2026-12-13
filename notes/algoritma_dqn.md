@@ -1,0 +1,70 @@
+# DQN (Deep Q-Network)
+
+**Kod:**
+- `src/agents/dqn.py`:
+  - `QNetwork`: sinir ağı.
+  - `DQNAgent`: `act()` eylem seçer, `learn()` tekrar belleğine ekler ve ağı günceller, `save()` / `load()` kaydeder ve yükler.
+- PyTorch ile sıfırdan yazıldı, hazır RL kütüphanesi kullanılmadı.
+- Eğitim ve test Q-Learning ile aynı scriptlerde: `src/train_rl.py`, `src/test_all.py`.
+
+## Nasıl çalışıyor?
+Q-Learning ile aynı fikir: "Bu durumda hangi faz ileride en az beklemeyi getirir?"
+
+Fark şu: Q değerleri bir tabloda tutulmuyor, **küçük bir sinir ağı** tahmin ediyor.
+- Ağa gözlemin tamamı (21 sayı) veriliyor.
+- Ağ 4 eylemin her biri için bir Q değeri çıkarıyor.
+- Böylece gözlemi kaba gruplara ayırmak gerekmiyor (Q-Learning'de 4 seviyeye ayırmıştık). Ağ, benzer durumlardan genelleme yapabiliyor.
+
+**Öğrenme:** Hedef yine aynı: `ödül + γ × sonraki durumdaki en iyi Q`. Ağ, kendi tahminini bu hedefe yaklaştıracak şekilde güncelleniyor. Fark, Huber kaybı ve Adam ile ölçülüyor.
+
+**Kararlı öğrenme için iki hile:**
+1. **Tekrar belleği (replay buffer):** Son 50 000 adım bir bellekte saklanıyor. Her adımda bellekten rastgele 64 adım seçilip onlarla öğreniliyor.
+   - Neden? Art arda gelen adımlar birbirine çok benziyor. Sırayla öğrenilirse ağ son birkaç dakikayı ezberler.
+2. **Hedef ağ:** Hedef değer, ağın ayrı bir kopyasıyla hesaplanıyor. Bu kopya 500 adımda bir güncelleniyor.
+   - Neden? Ağ hem tahmin edip hem de hedefi kendisi belirlerse, sürekli kaçan bir hedefi kovalar.
+
+**Keşif:** Q-Learning ile aynı. ε, ilk %80 bölümde 1,0'dan 0,05'e iniyor. Testte ε = 0.
+
+## Durum / eylem / ödül
+- **Durum:** SUMO-RL gözleminin tamamı, 21 sayı (0–1 arası):
+  - 4: faz (hangisi yeşil)
+  - 1: minimum yeşil doldu mu
+  - 8: şerit yoğunluğu
+  - 8: şerit kuyruğu
+- **Eylem:** hangi yeşil faz yansın (4 seçenek). Q-Learning ve kural tabanlı ile aynı.
+- **Ödül:** Q-Learning ile aynı üç tanım, her biri için ayrı model: `diff-waiting-time`, `queue`, `pressure`. Ayrıntı `algoritma_qlearning.md` dosyasında.
+
+## Ayarlar (hiperparametreler)
+| Ad | Değer | Anlamı |
+|---|---|---|
+| ağ | 21 → 64 → 64 → 4, ReLU | İki gizli katman |
+| γ | 0,95 | Q-Learning ile aynı |
+| öğrenme oranı | 0,001 (Adam) | |
+| tekrar belleği | 50 000 adım | Yaklaşık 70 bölüm (bölüm başına 720 adım) |
+| batch | 64 | Her güncellemede kullanılan adım sayısı |
+| öğrenme başlangıcı | 1000 adım | Bellek biraz dolmadan öğrenme başlamaz |
+| hedef ağ güncellemesi | 500 adımda bir | |
+| gradyan kırpma | 10 | Ani büyük güncellemeleri önler |
+| ε | 1,0 → 0,05 | İlk %80 bölümde |
+| bölüm sayısı | 100 | Q-Learning ile aynı |
+| checkpoint | 5 bölümde bir | Bellek dahil, `results/models/dqn_<ödül>.pt` |
+
+Bu değerler DQN uygulamalarında yaygın başlangıç değerleri, ayar yapılmadı.
+
+## Neden seçildi?
+- Pekiştirmeli öğrenmeyle trafik ışığı kontrolünde en çok kullanılan yöntem (Wei vd. derlemesi, RESCO karşılaştırması).
+- Q-Learning ile kıyaslandığında "gözlemi gruplamadan, ağla öğrenmek fark yaratıyor mu?" sorusu cevaplanıyor.
+
+## Kontroller (2026-12-02)
+- PyTorch 2.15 (CPU) çalışıyor. Paralel koşularda süreçler birbirinin çekirdeğini kapmasın diye her süreç 1 iş parçacığı (thread) kullanıyor.
+- **Duman testi (2 bölüm × 3 ödül):** Hatasız çalıştı, bölüm başına ~30–37 sn sürdü. Checkpoint'ten devam (`--resume`) ve test modunda yükleme çalıştı.
+- 2 bölümde öğrenme beklenmez. Sayılar yalnızca kodun çalıştığını gösteriyor.
+
+## Onay için karar noktaları
+Q-Learning ile aynı: eylem tanımı, üçüncü ödülün basınç olması, 100 bölüm.
+
+DQN için ek olarak: Ödüllerin büyüklükleri çok farklı.
+- `diff-waiting-time`: bölüm başına toplam ~ −20
+- `queue` ve `pressure`: ~ −25 000
+
+Huber kaybı bu farkı kısmen tolere eder. Eğitim eğrisi kararsız çıkarsa ödül ölçekleme eklenebilir.

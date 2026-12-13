@@ -19,10 +19,10 @@ Zülal Öz'ün (22290481) YMH453 Makine Öğrenmesi dersi projesi. Konu hocaya s
 
 ## Yöntemler
 1. Sabit zamanlı kontrol (baz yöntem) — **tamamlandı**
-2. Kural tabanlı kontrol (en çok araç bekleyen yöne yeşil, minimum yeşil süreli)
-3. Q-Learning (tablo tabanlı)
-4. DQN
-5. Genetik Algoritma (yeşil süreleri optimize eder)
+2. Kural tabanlı kontrol (en uzun kuyruğa yeşil, min 10 / max 60 sn yeşil) — **tamamlandı**, onaylandı 2026-12-02; not: `notes/algoritma_kural_tabanli.md`
+3. Q-Learning (tablo tabanlı) — kod yazıldı, duman testi geçti, **onay bekliyor**; not: `notes/algoritma_qlearning.md`
+4. DQN — kod yazıldı, duman testi geçti, **onay bekliyor**; not: `notes/algoritma_dqn.md`
+5. Genetik Algoritma (yeşil süreleri optimize eder) — kod yazıldı, duman testi geçti, **onay bekliyor**; not: `notes/algoritma_ga.md`
 
 ## Çalışma kuralları
 - **Algoritmaları Claude Code yazar, öğrenci inceler.** Q-Learning, DQN ve GA'yı **sıfırdan yaz** (NumPy / PyTorch). Hazır RL kütüphanesi (Stable-Baselines3, RLlib vb.) ana yöntem olarak kullanılmaz; hoca "hazır kütüphaneyi çalıştırmışsın" eleştirisinden kaçınmak istiyor. SUMO-RL sadece simülasyon ortamı (durum, ödül, adım) olarak kullanılır. Kod okunaklı olsun, yorumlar sade Türkçe olsun.
@@ -69,12 +69,18 @@ Karar: Eğitim ve deneyler yerel bilgisayarda. Avantajı: oturum kopmaz, SUMO-GU
 ## Proje yapısı
 ```
 src/
-  config.py            ortak ayarlar (yollar, süre, tohumlar, senaryolar, SUMO_HOME)  [ilk sürüm, şok uygulaması yok]
-  fixed_time_test.py   tek tohumlu deneme (çalışıyor)
-  fixed_time.py        5 tohumlu sabit zamanlı sonuç tablosu (çalışıyor)
-  inspect_env.py       ortamın gözlem/eylem yapısını inceler (henüz çıktısı alınmadı)
-  agents/              rule_based.py, qlearning.py, dqn.py, ga.py                 [boş iskelet]
-  analysis/            make_figures.py, make_tables.py                           [boş iskelet]
+  config.py            ortak ayarlar: yollar, süre, tohumlar, senaryolar, GA/RL ayarları, N_PROCESSES=10
+  runner.py            ortak koşucu: run_episode (ölçütler, zaman serisi, run_meta, şok/sensör, learn kancası),
+                       run_many (paralel), collect_summary -> results/summary_all.csv
+  scenarios.py         S1/S2 talep şoku için rota üretimi (scenarios/generated/), S3 sensör arızası (gözlem bozma)
+  fixed_time.py        sabit zamanlı, 10 test tohumu (S0)       rule_based.py  kural tabanlı, 10 test tohumu (S0)
+  ga_train.py          GA eğitimi (--resume, --smoke)            ga_test.py     GA en iyi programını test eder
+  train_rl.py          Q-Learning/DQN eğitimi (--algo, --reward, --resume, --smoke; 6 model paralel)
+  test_all.py          bütün yöntemler x senaryolar x test tohumları -> summary_all.csv
+  inspect_env.py, time_one_sim.py, fixed_time_test.py   yardımcı / eski denemeler
+  agents/              fixed_time.py, rule_based.py, ga.py, qlearning.py, dqn.py, common.py (gözlem yapısı, ε)
+  analysis/            make_tables.py, make_figures.py, labels.py (TR/EN etiketler, LANG), stats.py (GA, Wilcoxon)
+deneyler.ps1           akşam koşusu: GA -> RL eğitimi -> test -> tablolar -> grafikler (log: results/logs/deneyler.log)
 scenarios/2way-single-intersection/   SUMO-RL'nin hazır kavşağı (sumo_rl paketinden kopyalandı)
 scenarios/ankara/                     Ankara kavşağı (OSM'den üretilecek)         [yazılacak]
 results/        CSV'ler, tripinfo XML'leri (XML'ler git'e girmez), models/
@@ -121,7 +127,7 @@ Hepsi her yöntem ve her senaryo için raporlanır.
 - Adalet: en uzun bekleyen araç, kol başına ortalama bekleme (kollar arası fark), bir kolun en uzun süre yeşil almama süresi.
 - Dayanıklılık: **zirve kuyruk** (şok sırasındaki en yüksek duran araç sayısı), **bozulma yüzdesi** ((şoklu − normal) / normal), **toparlanma süresi** (şok bittikten sonra duran araç sayısının normal seviyenin %10 yakınına dönmesi için geçen saniye), şok aralığındaki toplam bekleme (eğri altı alan).
 - `info` değerleri o anın fotoğrafıdır; rapor için bütün simülasyonun ortalaması ya da `tripinfo` XML'i kullanılır (`--tripinfo-output`, `--device.emissions.probability 1`). Zaman serisi için her adımda duran araç sayısı kaydedilir.
-- `tripinfo`'daki `departDelay` kontrol edilmeli: ağa giremeyen araçların beklemesi (`BUF` ~346 idi) ölçütlerin dışında kalıyor olabilir.
+- `departDelay` (girişte bekleme) artık ölçülüyor: koşucu `--tripinfo-output.write-unfinished` ve `--tripinfo-output.write-undeparted` kullanıyor, böylece bitmeyen ve hiç giremeyen araçlar da sayılıyor. Ana bekleme ölçütü `ort_toplam_bekleme_sn` = waitingTime + departDelay, bütün araçlar üzerinden. Eski tanım `ort_bekleme_sn` (yalnızca bitirenler) karşılaştırma için duruyor.
 
 ## Deney tasarımı ve istatistik
 - Eğitim tohumları 1–10, **test tohumları 101–110** (eğitimde asla kullanılmaz). Her yöntem × senaryo × (varsa ödül) için 10 test tohumu.
@@ -138,9 +144,31 @@ Hepsi her yöntem ve her senaryo için raporlanır.
 
 ## Senaryo ve ayarlar (aşama 1, hazır kavşak)
 - Ağ: `scenarios/2way-single-intersection/single-intersection.net.xml`
-- Rota: `single-intersection-vhvh.rou.xml` (diğerleri: `gen`, `horizontal`, `vertical`). Rota dosyalarının içeriği henüz okunmadı; az/normal/yoğun tasarımı için önce `flow` satırlarını oku.
+- Rota: `single-intersection-vhvh.rou.xml` (diğerleri: `gen`, `horizontal`, `vertical`).
+- **Rota dosyalarındaki talep** (araç/saat, ilk 3600 sn'de geçerli olan blok; hepsi SUMO-RL'nin hazır sentetik talebi, gerçek veri değil):
+
+  | Dosya | Kuzey | Güney | Doğu | Batı | Toplam | Not |
+  |---|---|---|---|---|---|---|
+  | vhvh | 1000 | 1000 | 250 | 250 | 2500 | 25000 sn'de bir yön değiştirir; 3600 sn'lik koşuda yalnızca ilk blok (dikey ağır) görülür |
+  | vertical | 850 | 850 | 400 | 400 | 2500 | sabit |
+  | horizontal | 400 | 400 | 850 | 850 | 2500 | sabit |
+  | gen | 400 | 400 | 1200 | 1200 | 3200 | 100000 sn'de artar |
+
+  Kol başına dağılım (vhvh, Kuzey): düz 350, sağ 350, sol 300. Sola dönüşler ayrı şeritte (`_1`).
+- **departDelay kontrolü (sabit zamanlı, vhvh, tohum 101–105):** Kuzey ve Güney kolları **aşırı doygun**. Her kola saatte 1000 araç geliyor, yaklaşık 795'i yolculuğunu bitiriyor. Bitirenlerin ortalama `departDelay` değeri Kuzey/Güney'de ~85–93 sn (en çok ~1750 sn), Doğu/Batı'da 0,4 sn. Tohum başına ~150 araç 60 sn'den fazla ağa girmeyi bekledi. Ağa hiç giremeyen ya da 3600 sn'de hâlâ ağda olan ~400 araç `tripinfo`'da **hiç yok**.
+  - Sonuç: baz tablodaki `ort_bekleme_sn` (66.9) yalnızca ağa giren ve bitiren araçları sayıyor. Bekleme + departDelay ortalaması ~130–136 sn. Ortak koşucuda (madde 5) `departDelay` ayrı ölçüt olarak eklenecek ve bitmeyen araçlar `--tripinfo-output.write-unfinished` ile sayılacak (seçenek adını `sumo --help` ile doğrula).
+  - Adalet: Kuzey/Güney araçları ~82 sn, Doğu/Batı araçları ~19 sn bekliyor (sabit program 33/33 sn eşit yeşil veriyor, talep ise 4 kat farklı).
 - Süre: `num_seconds=3600`
-- Kavşak ışık programı (`tlLogic id="t"`): 4 yeşil faz, süreler **33, 6, 33, 6 sn**, her yeşilden sonra 2 sn sarı, çevrim 86 sn. `state` metinleri 12 karakter (12 hareket). Faz anlamları (hangisi hangi yön/sola dönüş) SUMO-GUI ile teyit edilmedi.
+- Kavşak ışık programı (`tlLogic id="t"`): 4 yeşil faz, süreler **33, 6, 33, 6 sn**, her yeşilden sonra 2 sn sarı, çevrim 86 sn. `state` metinleri 12 karakter (12 hareket).
+- **Faz anlamları** (net.xml `connection` satırlarından, `linkIndex` ile çıkarıldı; SUMO-GUI ile gözle teyit edilmedi):
+  - Faz 0 `GGrrrrGGrrrr` (33 sn): Kuzey + Güney düz ve sağa
+  - Faz 1 `rrGrrrrrGrrr` (6 sn): Kuzey + Güney sola
+  - Faz 2 `rrrGGrrrrGGr` (33 sn): Doğu + Batı düz ve sağa
+  - Faz 3 `rrrrrGrrrrrG` (6 sn): Doğu + Batı sola
+- **Şeritler (8 giriş):** `n_t_0, n_t_1, e_t_0, e_t_1, s_t_0, s_t_1, w_t_0, w_t_1`. Her kolda `_0` = sağ + düz, `_1` = yalnızca sola dönüş.
+- **Ortam (`inspect_env.py` çıktısı, sumo-rl 1.4.5):** gözlem 21 boyut, değerler 0–1 = 4 (faz one-hot) + 1 (min yeşil doldu mu) + 8 (şerit yoğunluğu) + 8 (şerit kuyruğu). Eylem `Discrete(4)`: **"hangi yeşil faz yansın"** (koru/geç değil). Varsayılanlar: `delta_time=5`, `min_green=5`, `yellow_time=2`, `max_green=50`.
+- **SUMO-RL hazır ödülleri:** `diff-waiting-time` (varsayılan; bekleme süresindeki azalma /100), `queue` (−toplam kuyruk), `pressure`, `average-speed`. Özel fonksiyon da verilebilir (`reward_fn=fonksiyon`).
+- `env.reset()` sırasında görülen "Retrying in 1 seconds" TraCI bağlantı denemesidir, zararsız.
 - SUMO-RL tek ajanlı modda `env.step(action)` 5 değer döndürür: `obs, reward, terminated, truncated, info`. `fixed_ts=True` iken eylemler yok sayılır ve kavşağın kendi programı çalışır.
 - `info` anahtarları: `step`, `system_total_stopped`, `system_total_waiting_time`, `system_mean_waiting_time`, `system_mean_speed`, `t_stopped`, `t_accumulated_waiting_time`, `t_average_speed`, `agents_total_stopped`, `agents_total_accumulated_waiting_time`.
 
@@ -150,25 +178,36 @@ Hepsi her yöntem ve her senaryo için raporlanır.
 - **DQN:** aynı durum/eylem/ödül yapısı, tablo yerine sinir ağı, replay buffer ve hedef ağ; aynı üç ödül tanımı.
 - **Kural tabanlı:** en çok araç bekleyen yöne yeşil, minimum yeşil süresi ile sık değişimi önle.
 
-## Baz sonuç (sabit zamanlı, rota: vhvh, 5 tohum 101–105, ortalama ± std)
-- ort_bekleme_sn: 66.88 ± 0.91
-- ort_zaman_kaybi_sn: 80.72 ± 1.03
-- ort_duran_arac: 41.61 ± 0.38
-- gecen_arac: 2092 ± 2
-- toplam_co2_mg: 3.87e8, toplam_yakit_mg: 1.25e8
-- Dosya: `results/fixed_time_summary.csv`
-- Not: Son plan 10 test tohumu (101–110) kullanıyor; baz sonuç 10 tohumla yeniden üretilecek.
+## Baz sonuç (sabit zamanlı, rota: vhvh, 10 test tohumu 101–110, ortak koşucu, ortalama ± std)
+- gecen_arac: 2091.2 ± 2.3, bitmeyen_arac: 60.5 ± 1.1, **giremeyen_arac: 348.3 ± 2.1**
+- ort_bekleme_sn (yalnızca bitirenler, eski tanım): 67.07 ± 0.94
+- **ort_toplam_bekleme_sn (bekleme + girişte bekleme, bütün araçlar; ana ölçüt): 291.04 ± 2.91**
+- ort_giris_gecikmesi_sn: 230.98 ± 2.66
+- ort_duran_arac: 41.75 ± 0.54
+- kol_bekleme_farki_sn: 342.93 ± 4.95 (kol başına ort_toplam_bekleme: Kuzey 358.9, Güney 359.0, Doğu 19.3, Batı 19.4 sn), max_kirmizi_sn: 45 (her kol)
+- Tek koşu ~33 sn (10 paralel süreçle), 10 tohumun tamamı 36 sn.
+- Dosyalar: `results/summary_all.csv`, `results/runs/`, `results/timeseries/`. Eski 5 tohumlu `results/fixed_time_summary.csv` ve `results/tripinfo_fixed_*.xml` artık kullanılmıyor (101–105 sonuçları yenisiyle birebir aynı).
+
+## Kural tabanlı sonuç (vhvh, 10 test tohumu, ortalama ± %95 GA; ayrıntı `notes/algoritma_kural_tabanli.md`)
+- ort_toplam_bekleme_sn: 20.42 ± 0.40 (sabit: 291.0, −93%), gecen_arac 2468 (+18%), giremeyen 0, ort_duran_arac 13.6 (−67%), CO2 −33%, kol_bekleme_farki 27.5 sn (−92%).
+- Kötüleşen: max_kirmizi_sn 77 (sabit: 45). Eşleştirilmiş Wilcoxon p = 0.002 (bütün ölçütlerde 10/10 tohum aynı yönde).
+- Fark büyük ölçüde sabit programın vhvh talebine uymamasından geliyor; GA ile optimize edilmiş sabit program daha adil bir ikinci baz olacak.
 
 ## Açık işler ve sıradaki adımlar
-1. `src/inspect_env.py` çıktısını al (gözlem boyutu, eylem uzayı, şeritler, yeşil fazlar). `ts.lanes` ve `ts.green_phases` adları sürüme göre değişebilir.
-2. Rota dosyasının trafik talebini oku; `departDelay` kontrolü yap.
+1. ~~`src/inspect_env.py` çıktısını al~~ **tamamlandı** (2026-12-02), sonuç "Senaryo ve ayarlar" bölümünde. Açık karar: Q-Learning/DQN eylemi "fazı koru / sonrakine geç" mi olsun, SUMO-RL'nin "4 fazdan birini seç" eylemi mi?
+2. ~~Rota dosyasının trafik talebini oku; `departDelay` kontrolü yap~~ **tamamlandı** (2026-12-02), sonuç "Senaryo ve ayarlar" bölümünde. Açık karar: ana rota vhvh mi kalsın (Kuzey/Güney aşırı doygun) yoksa daha dengeli bir talep mi seçilsin; az/normal/yoğun seviyeleri hangi dosyadan türetilsin.
 3. `src/config.py`: kavşak, rota, süre, tohumlar, senaryolar, SUMO_HOME tek yerde.
-4. Tek simülasyonun süresini ölç, `torch` kurulumunu test et.
-5. Ölçüm altyapısı: tüm ölçütleri ve zaman serisini `summary_all.csv`'ye yazan ortak koşucu.
-6. Kural tabanlı kontrolcü, GA, Q-Learning, DQN (her biri için onay kapısı).
-7. Şok senaryolarının rota/gözlem müdahaleleri (S1–S3).
+4. ~~Tek simülasyonun süresini ölç, `torch` kurulumunu test et~~ **tamamlandı** (2026-12-02):
+   - `src/time_one_sim.py` ile tek 3600 sn'lik koşu (vhvh, tohum 1, tek ölçüm): sabit mod **15,9 sn**, RL modu (720 karar adımı, rastgele eylem) **10,9 sn**. Makine: 20 mantıksal çekirdek, ~40 GB RAM → paralelde 19 süreç.
+   - PyTorch **2.15.0+cpu** kuruldu (`--index-url https://download.pytorch.org/whl/cpu`), DLL sorunu yok. 21→64→4'lük küçük ağda 1000 eğitim adımı 0,29 sn. `requirements.txt` güncellendi.
+   - Kaba süre tahmini (seri / 19 paralel; gerçek süre ölçülecek): Q-Learning 3 ödül × 100 bölüm ≈ 55 dk / ~5 dk; GA 20 birey × 30 nesil × 3 tohum = 1800 koşu ≈ 8 sa / ~25 dk; test 9 yapılandırma × 4 senaryo × 10 tohum = 360 koşu ≈ 80 dk / ~5 dk.
+5. ~~Ölçüm altyapısı~~ **tamamlandı** (2026-12-02): `src/runner.py`. Yöntem arayüzü: `name`, `fixed_ts`, `reset(env)`, `act(obs, env)`, `params()`. `run_episode()` tek koşu, `run_many()` paralel, `collect_summary()` → `summary_all.csv`. Kollar ve kırmızı süre ışığın `getControlledLinks` bilgisinden, giremeyen araçların kolu rota dosyasından bulunur (kavşaktan bağımsız). Kırmızı süre 1 sn çözünürlükte, zaman serisi 5 sn. Şok ölçütleri (zirve kuyruk, toparlanma) 7. adımda zaman serisinden hesaplanacak.
+6. Kural tabanlı **tamamlandı**. GA, Q-Learning, DQN **kod + duman testi tamamlandı (2026-12-02), onay bekliyor**. Uzun koşular öğrenci tarafından akşam `deneyler.ps1` ile yapılacak (~3–3,5 sa).
+   Onayda konuşulacak: eylem = "4 fazdan birini seç" (koru/geç değil); üçüncü ödül = pressure (kuyruk ile toplam bekleyen araç SUMO-RL'de aynı şey); 100 bölüm; GA uygunluğu = ort_toplam_bekleme_sn, tohum 1–3.
+7. Şok senaryoları **kod tamamlandı** (`src/scenarios.py`, `config.SCENARIOS`): S1 tüm kollar x2, S2 Doğu kolu (`e_t`) x3, S3 Kuzey sağ/düz şerit (`n_t_0`) sensörü 0; hepsi 1200–1500 sn. Şok ölçütleri: `zirve_kuyruk_sok`, `sok_alan_arac_sn` (runner), bozulma % ve toparlanma süresi (make_tables: 60 sn kayan ortalama, şoklu ≤ 1.1 × S0 + 1 araç).
+   Not: summary_all.csv'deki eski S0 sabit/kural koşularında şok sütunları yok; deneyler.ps1 (test_all) hepsini yeniden üretir.
 8. Ankara kavşağı (öğrenci kavşağı seçer, OSM indirir; netconvert ve talep için Claude Code yardım eder).
-9. Analiz kodları, makale (IEEE şablonu) ve sunum.
+9. Analiz kodları **yazıldı** (`src/analysis/`, gerçek veriyle denendi). Kalan: makale (IEEE şablonu) ve sunum.
 
 ## Gelişim raporu
 Teslim tarihi öğrenciye sorulacak (iki hafta sonra demişti). Minimum: ortam çalışıyor, sabit zamanlı 5 tohumlu tablo, repo güncel, en az 5 kaynak notu, Ankara kavşağı aktarıldı ya da planı net. Olursa iyi olur: kural tabanlı kontrol, GA'nın `evaluate` fonksiyonu, şok senaryolarının tasarımı.

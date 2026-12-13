@@ -6,3 +6,8 @@ __pycache__/
 *.pt
 *.pkl
 results/**/*.xml
+*.npz
+scenarios/generated/
+results/models/*_duman*
+results/learning/*_duman*
+results/logs/

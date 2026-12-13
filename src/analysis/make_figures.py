@@ -1,1 +1,190 @@
-"""results/summary_all.csv dosyasından makale grafiklerini (paper/figures/*.pdf) üretir. [yazılacak]"""
+"""Makale grafikleri: results/ altındaki dosyalardan baştan üretilir, elle çizim yok.
+
+Çalıştırma (proje kökünden): .\\.venv\\Scripts\\python.exe src\\analysis\\make_figures.py
+Çıktı: paper/figures/*.pdf ve paper/figures/README.md (her grafiğin kaynağı)
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # src/
+
+import config  # noqa: E402
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+from analysis.labels import L, method_label  # noqa: E402
+from analysis.make_tables import load_summary, method_order, read_ts  # noqa: E402
+from analysis.stats import ci95  # noqa: E402
+
+ONE_COL, TWO_COL = 3.5, 7.16  # IEEE sütun genişliği (inç)
+OUT = config.FIGURES_DIR
+# Renk körü dostu Okabe–Ito paleti; her yöntemin rengi bütün grafiklerde aynı
+COLORS = {"sabit_zamanli": "#000000", "genetik_algoritma": "#E69F00", "kural_tabanli": "#56B4E9",
+          "q_learning": "#009E73", "dqn": "#D55E00"}
+REWARD_STYLE = {"-": "-", "diff-waiting-time": "-", "queue": "--", "pressure": ":"}
+REWARD_HATCH = {"-": "", "diff-waiting-time": "", "queue": "//", "pressure": ".."}
+
+plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "legend.fontsize": 7, "xtick.labelsize": 7,
+                     "ytick.labelsize": 7, "pdf.fonttype": 42, "axes.spines.top": False,
+                     "axes.spines.right": False})
+NOTES = []
+
+
+def save(fig, name, note):
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
+    plt.close(fig)
+    NOTES.append((f"{name}.pdf", note))
+    print("yazıldı:", name)
+
+
+def seeds_txt(seeds):
+    s = sorted(seeds)
+    return f"{s[0]}–{s[-1]} (n={len(s)})" if s else "-"
+
+
+# ----------------------------------------------------------------------------
+def fig_comparison(df, metric="ort_toplam_bekleme_sn"):
+    """S0: yöntem karşılaştırma çubukları, %95 güven aralıklı."""
+    s0 = df[df.senaryo == "S0_normal"]
+    keys = method_order(s0)
+    means = [s0[(s0.yontem == m) & (s0.odul == r)][metric].mean() for m, r in keys]
+    cis = [ci95(s0[(s0.yontem == m) & (s0.odul == r)][metric]) for m, r in keys]
+    fig, ax = plt.subplots(figsize=(ONE_COL, 2.4))
+    y = np.arange(len(keys))
+    ax.barh(y, means, xerr=cis, color=[COLORS.get(m, "grey") for m, _ in keys],
+            hatch=None, edgecolor="white", capsize=2)
+    for i, (m, r) in enumerate(keys):
+        ax.patches[i].set_hatch(REWARD_HATCH.get(r, ""))
+    ax.set_yticks(y, [method_label(m, r) for m, r in keys])
+    ax.invert_yaxis()
+    ax.set_xlabel(L(metric))
+    if max(means) / max(1e-9, min(means)) > 20:
+        ax.set_xscale("log")
+    save(fig, f"karsilastirma_{metric}",
+         f"S0 normal, test tohumları {seeds_txt(s0.tohum.unique())}; çubuk = ortalama, hata çubuğu = %95 GA.")
+
+
+def fig_shock_timeseries(df):
+    """Her şok senaryosu için duran araç sayısı: ortalama ± %95 GA gölge, şok aralığı işaretli.
+
+    Kalabalık olmasın diye her RL algoritmasının yalnızca S0'da en iyi ödül tanımı çizilir.
+    """
+    s0 = df[df.senaryo == "S0_normal"]
+    keys = []
+    for m, r in method_order(s0):
+        if m in ("q_learning", "dqn"):
+            best = s0[s0.yontem == m].groupby("odul").ort_toplam_bekleme_sn.mean().idxmin()
+            if r != best:
+                continue
+        keys.append((m, r))
+    scen = [s for s in config.SCENARIOS if s != "S0_normal" and (df.senaryo == s).any()]
+    if not scen:
+        return
+    fig, axes = plt.subplots(1, len(scen), figsize=(TWO_COL, 2.2), sharey=True, squeeze=False)
+    for ax, sc in zip(axes[0], scen):
+        for m, r in keys:
+            series = [read_ts(sc, m, r, s) for s in config.TEST_SEEDS]
+            series = [x for x in series if x is not None]
+            if not series:
+                continue
+            # 60 sn kayan ortalama: sabit programın çevrim dalgalanması grafiği boğmasın
+            mat = np.array([x.duran_arac.rolling(12, min_periods=1).mean().values for x in series])
+            t = series[0].t.values
+            mean = mat.mean(0)
+            half = np.array([ci95(mat[:, j]) for j in range(mat.shape[1])]) if len(series) > 1 else 0
+            ax.plot(t, mean, color=COLORS.get(m), lw=0.8, label=method_label(m, r))
+            ax.fill_between(t, np.maximum(0, mean - half), mean + half, color=COLORS.get(m), alpha=0.2, lw=0)
+        ax.axvspan(config.SHOCK_START, config.SHOCK_END, color="grey", alpha=0.15, lw=0, label=L("sok_araligi"))
+        ax.set_title(L(sc), fontsize=8)
+        ax.set_xlabel(L("zaman_sn"))
+    axes[0][0].set_ylabel(L("duran_arac"))
+    axes[0][-1].legend(loc="upper right", frameon=False)
+    save(fig, "sok_zaman_serisi",
+         f"Şok senaryoları, test tohumları {seeds_txt(config.TEST_SEEDS)}; 60 sn kayan ortalama; "
+         "çizgi = tohum ortalaması, gölge = %95 GA; "
+         f"gri bant = şok aralığı {config.SHOCK_START}–{config.SHOCK_END} sn; RL için S0'daki en iyi ödül.")
+
+
+def fig_learning_curves(window=10):
+    files = [p for p in sorted((config.RESULTS_DIR / "learning").glob("*.csv")) if "_duman" not in p.stem]
+    if not files:
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(TWO_COL, 2.2), sharey=True)
+    for p in files:
+        algo, reward = p.stem.split("_", 1)
+        m = "q_learning" if algo == "qlearning" else "dqn"
+        ax = axes[0] if m == "q_learning" else axes[1]
+        c = pd.read_csv(p)
+        y = c.ort_toplam_bekleme_sn.rolling(window, min_periods=1).mean()
+        ax.plot(c.bolum, y, ls=REWARD_STYLE.get(reward, "-"), color=COLORS[m], lw=1, label=L(reward))
+        ax.set_title(L(m), fontsize=8)
+        ax.set_xlabel(L("bolum"))
+    axes[0].set_ylabel(L("ort_toplam_bekleme_sn"))
+    for ax in axes:
+        ax.legend(frameon=False)
+    save(fig, "ogrenme_egrileri",
+         f"Eğitim (tohumlar {seeds_txt(config.TRAIN_SEEDS)} sırayla), {window} bölümlük kayan ortalama; "
+         "ε ilk %80 bölümde 1.0→0.05.")
+
+
+def fig_ga_convergence():
+    p = config.RESULTS_DIR / "ga_history.csv"
+    if not p.exists():
+        return
+    h = pd.read_csv(p)
+    fig, ax = plt.subplots(figsize=(ONE_COL, 2.2))
+    ax.plot(h.nesil, h.en_iyi, color=COLORS["genetik_algoritma"], lw=1.2, label=L("en_iyi"))
+    ax.plot(h.nesil, h.ortalama, color=COLORS["genetik_algoritma"], lw=0.8, ls="--", label=L("ortalama"))
+    ax.set_xlabel(L("nesil"))
+    ax.set_ylabel(L("uygunluk"))
+    ax.set_yscale("log")
+    ax.legend(frameon=False)
+    best = json.loads((config.MODELS_DIR / "ga_best.json").read_text(encoding="utf-8"))
+    save(fig, "ga_yakinsama",
+         f"GA, uygunluk tohumları {best['uygunluk_tohumlari']}; en iyi birey {best['en_iyi_birey']} sn.")
+
+
+def fig_fairness(df):
+    s0 = df[df.senaryo == "S0_normal"]
+    cols = sorted(c for c in s0.columns if c.startswith("kol_") and c.endswith("_ort_toplam_bekleme_sn"))
+    arms = [c[len("kol_"):-len("_ort_toplam_bekleme_sn")] for c in cols]
+    keys = method_order(s0)
+    fig, ax = plt.subplots(figsize=(TWO_COL, 2.2))
+    width = 0.8 / max(1, len(keys))
+    x = np.arange(len(arms))
+    for i, (m, r) in enumerate(keys):
+        g = s0[(s0.yontem == m) & (s0.odul == r)]
+        ax.bar(x + i * width, [g[c].mean() for c in cols], width, yerr=[ci95(g[c]) for c in cols],
+               color=COLORS.get(m), hatch=REWARD_HATCH.get(r, ""), edgecolor="white", capsize=1.5,
+               label=method_label(m, r))
+    ax.set_xticks(x + width * (len(keys) - 1) / 2, [L(a) for a in arms])
+    ax.set_ylabel(L("ort_toplam_bekleme_sn"))
+    ax.set_yscale("log")
+    ax.legend(frameon=False, ncol=3)
+    save(fig, "adalet_kol_bekleme",
+         f"S0 normal, test tohumları {seeds_txt(s0.tohum.unique())}; kol başına ort. toplam bekleme, %95 GA.")
+
+
+def write_readme():
+    lines = ["# Grafik notları", "",
+             "Bu dosya `src/analysis/make_figures.py` tarafından üretilir, elle düzenleme.", "",
+             "| Dosya | Not |", "|---|---|"]
+    lines += [f"| `{f}` | {n} |" for f, n in NOTES]
+    (OUT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    df = load_summary()
+    fig_comparison(df, "ort_toplam_bekleme_sn")
+    fig_comparison(df, "toplam_co2_mg")
+    fig_shock_timeseries(df)
+    fig_learning_curves()
+    fig_ga_convergence()
+    fig_fairness(df)
+    write_readme()
