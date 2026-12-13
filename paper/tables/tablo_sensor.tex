@@ -1,0 +1,18 @@
+% S3 sensör arızası, ort. toplam bekleme (sn), ortalama ± %95 GA, test tohumları 101–110; k = bozuk şerit sayısı (şeritler her test tohumunda o tohumdan rastgele seçilir), k=0 = S0 normal, kol = bir kolun bütün şeritleri; sabit/Webster/GA sensör kullanmaz (S0 kopyası); Q-Learning/DQN = 5 eğitim tohumu ortalaması
+% Üreten: src/analysis/make_tables.py
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Yöntem & k=0 & k=1 & k=2 & k=3 & k=4 & k=6 & k=8 & k=kol \\
+\midrule
+Sabit zamanlı & 64.1 ± 5.2 & 64.1 ± 5.2 & 64.1 ± 5.2 & 64.1 ± 5.2 & 64.1 ± 5.2 & 64.1 ± 5.2 & 64.1 ± 5.2 & 64.1 ± 5.2 \\
+Webster & 9.7 ± 0.1 & 9.7 ± 0.1 & 9.7 ± 0.1 & 9.7 ± 0.1 & 9.7 ± 0.1 & 9.7 ± 0.1 & 9.7 ± 0.1 & 9.7 ± 0.1 \\
+Genetik algoritma & 5.2 ± 0.1 & 5.2 ± 0.1 & 5.2 ± 0.1 & 5.2 ± 0.1 & 5.2 ± 0.1 & 5.2 ± 0.1 & 5.2 ± 0.1 & 5.2 ± 0.1 \\
+Kural tabanlı & 7.2 ± 0.1 & 7.2 ± 0.1 & 9.1 ± 2.7 & 9.2 ± 2.7 & 10.6 ± 2.9 & 12.5 ± 3.4 & 12.0 ± 0.2 & 7.2 ± 0.1 \\
+Q-Learning (basınç) & 26.9 ± 1.1 & 26.7 ± 1.7 & 28.0 ± 1.7 & 27.1 ± 2.2 & 28.7 ± 1.4 & 34.8 ± 9.3 & 69.8 ± 2.5 & 27.6 ± 1.1 \\
+Q-Learning (bekleme farkı) & 9.4 ± 0.2 & 9.3 ± 0.2 & 10.1 ± 1.0 & 10.4 ± 1.1 & 10.9 ± 0.7 & 12.8 ± 1.2 & 17.8 ± 0.4 & 9.3 ± 0.1 \\
+Q-Learning (kuyruk) & 16.0 ± 7.4 & 15.8 ± 7.4 & 16.6 ± 7.2 & 13.9 ± 7.1 & 12.0 ± 3.3 & 22.2 ± 9.8 & 44.2 ± 10.7 & 18.0 ± 14.2 \\
+DQN (basınç) & 3.4 ± 0.1 & 3.6 ± 0.1 & 5.3 ± 2.3 & 5.4 ± 2.2 & 6.5 ± 2.2 & 7.7 ± 2.0 & 9.1 ± 0.2 & 3.7 ± 0.1 \\
+DQN (bekleme farkı) & 5.4 ± 0.1 & 5.5 ± 0.1 & 6.0 ± 0.6 & 6.1 ± 0.5 & 6.5 ± 0.3 & 7.4 ± 1.0 & 10.1 ± 0.1 & 5.5 ± 0.1 \\
+DQN (kuyruk) & 3.6 ± 0.1 & 3.6 ± 0.1 & 4.7 ± 1.3 & 4.7 ± 1.3 & 5.6 ± 1.4 & 6.7 ± 1.3 & 8.7 ± 0.1 & 3.7 ± 0.1 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,8 @@
+Yöntem,Genetik algoritma'dan kötü olduğu ilk k,Genetik algoritma'dan iyi olduğu son k,Genetik algoritma: k başına,Webster'dan kötü olduğu ilk k,Webster'dan iyi olduğu son k,Webster: k başına
+Kural tabanlı,0,yok,0:+ 1:+ 2:+ 3:+ 4:+ 6:+ 8:+,8,1,0:− 1:− 2:= 3:= 4:= 6:= 8:+
+Q-Learning (basınç),0,yok,0:+ 1:+ 2:+ 3:+ 4:+ 6:+ 8:+,0,yok,0:+ 1:+ 2:+ 3:+ 4:+ 6:+ 8:+
+Q-Learning (bekleme farkı),0,yok,0:+ 1:+ 2:+ 3:+ 4:+ 6:+ 8:+,4,1,0:= 1:− 2:= 3:= 4:+ 6:+ 8:+
+Q-Learning (kuyruk),0,yok,0:+ 1:+ 2:+ 3:+ 4:+ 6:+ 8:+,0,yok,0:+ 1:+ 2:+ 3:= 4:= 6:+ 8:+
+DQN (basınç),6,1,0:− 1:− 2:= 3:= 4:= 6:+ 8:+,yok,8,0:− 1:− 2:− 3:− 4:= 6:= 8:−
+DQN (bekleme farkı),3,yok,0:= 1:= 2:= 3:+ 4:+ 6:+ 8:+,8,6,0:− 1:− 2:− 3:− 4:− 6:− 8:+
+DQN (kuyruk),8,1,0:− 1:− 2:= 3:= 4:= 6:= 8:+,yok,8,0:− 1:− 2:− 3:− 4:− 6:− 8:−

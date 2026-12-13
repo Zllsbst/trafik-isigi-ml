@@ -1,0 +1,25 @@
+{
+ "bolum": 100,
+ "toplam_bolum": 100,
+ "odul": "kuyruk",
+ "algo": "dqn",
+ "egitim_tohumu": 1,
+ "tarih": "2026-12-13T20:22:53",
+ "git_commit": "163e641",
+ "parametreler": {
+  "gamma": 0.95,
+  "lr": 0.001,
+  "buffer_size": 50000,
+  "batch_size": 64,
+  "learning_starts": 1000,
+  "target_update": 500,
+  "hidden": 64,
+  "reward_scale": 2.723611111111111,
+  "eps_total_steps": 72000,
+  "eps_decay_frac": 0.5,
+  "epsilon": 0.05,
+  "adim": 72000,
+  "egitim_tohumu": 1
+ },
+ "sure_dk": 22.1
+}

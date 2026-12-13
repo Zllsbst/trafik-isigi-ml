@@ -1,4 +1,4 @@
-2026-12-13 19:19
+2026-12-13 21:50
 [GEÇTİ] 1. belirlenimcilik: aynı tohum iki kez -> sabit: 66.840 / 66.840 sn, kural: 7.174 / 7.174 sn, rast: 46.620 / 46.620 sn
 [GEÇTİ] 2. rastgele < kural tabanlı: tohum 1–3 toplam bekleme, rastgele [46.6, 52.0, 45.0] vs kural [7.2, 7.4, 7.2] sn
 [GEÇTİ] 3. ödül işaret testi: bekleme_farki ham indirimli getiri (tohum 1) kural 0.02, rastgele 5.90 (durum terimi W dahil, politikaları ayırmaz); bekleme_farki: eyleme bağlı getiri kural [-12.54, -12.98] > rastgele [-621.1, -761.08] (bölüm toplamı kural [-12.0, 0.0], rastgele [-19.0, -38.0]); kuyruk: indirimli getiri kural [-34.27, -34.69] > rastgele [-249.83, -280.21] (bölüm toplamı kural [-1269.0, -1287.0], rastgele [-9138.0, -10235.0]); basinc: indirimli getiri kural [-57.72, -57.56] > rastgele [-305.98, -345.36] (bölüm toplamı kural [-2146.0, -2143.0], rastgele [-11208.0, -12627.0]); kuyruk ödülü en büyük adım değeri -0.0 (≤ 0 olmalı)
@@ -8,5 +8,5 @@
 [GEÇTİ] 7. ölçüt tutarlılığı: XML'den 66.840 sn vs koşucu 66.840 sn; araç sayısı 1000 = 964+36+0
 [GEÇTİ] 8. şoklar uygulanıyor: S1 şok aralığı geliş 172/84 = 2.05x; S2 Doğu kolu 26/8 = 3.25x; S3 aralıkta sıfırlama True, aralık dışı dokunulmamış True; sabit S3 = S0 (fizik aynı) True; kural S3 ≠ S0 (yöntem etkileniyor) True; bozuk şeritler tohumdan: aynı tohum aynı True, tohumlar arası farklı True (8 farklı k=2 seçimi / 10 tohum), iç içe True, boyut = k True (12.28 vs 7.17 sn)
 [GEÇTİ] 9. duman testleri: GA: çıkış kodu 0, bitti True, hata 0, RL: çıkış kodu 0, bitti True, hata 0
-[GEÇTİ] 10. en uzun yeşil <= 60 sn: doğrulama koşularında en uzun yeşil 58 sn; inatçı kontrolcü 60 sn (59 zorunlu faz değişimi)
+[GEÇTİ] 10. en uzun yeşil <= 60 sn: doğrulama koşularında en uzun yeşil 58 sn; inatçı kontrolcü 60 sn (59 zorunlu faz değişimi); summary_all.csv: 4080 satırın en uzunu 60 sn, sınırı aşan 0 satır; yöntem başına en uzun dqn 60, genetik_algoritma 7, kural_tabanli 58, q_learning 58, sabit_zamanli 33, webster 12
 10/10 test geçti (2 dk)

@@ -279,7 +279,9 @@ def table_sensor(df):
 
 def table_breakpoint(df):
     """Her sensörlü yöntem için, her k'da GA ve Webster ile eşleştirilmiş Wilcoxon (test tohumu üzerinden).
-    Holm düzeltmesi: her baz yöntem için bütün (yöntem, k) karşılaştırmaları tek aile."""
+    Holm düzeltmesi: her (yöntem, baz) çifti için 7 k düzeyi bir aile. Bütün (yöntem, k) çiftlerini tek aile
+    yapmak (49 test) işe yaramaz: 10 tohumda tam Wilcoxon'un en küçük p'si 0,002, ×49 = 0,098 > 0,05, yani
+    hiçbir fark anlamlı çıkamaz. Soru da yöntem başınadır ("bu yöntem hangi k'da GA'yı geçer")."""
     keys = [(m, r) for m, r in method_order(df[df.senaryo == "S0_normal"]) if m in SENSOR_METHODS]
     levels = [(lab, sc) for lab, sc in sensor_levels() if lab != "kol"]
     out = {key: {L("yontem"): method_label(*key)} for key in keys}
@@ -294,9 +296,9 @@ def table_breakpoint(df):
                     continue
                 d = g.loc[common, "ort_toplam_bekleme_sn"] - base.loc[common, "ort_toplam_bekleme_sn"]
                 tests.append((key, int(lab), d.mean(), wilcoxon_exact(d.values)))
-        adj = holm([t[3] for t in tests])
         for key in keys:
-            mine = [(k, dm, pa) for (kk, k, dm, _), pa in zip(tests, adj) if kk == key]
+            own = [t for t in tests if t[0] == key]
+            mine = [(k, dm, pa) for (_, k, dm, _), pa in zip(own, holm([t[3] for t in own]))]
             worse = [k for k, dm, pa in mine if dm > 0 and pa < 0.05]
             better = [k for k, dm, pa in mine if dm < 0 and pa < 0.05]
             durum = " ".join(f"{k}:{'+' if (dm > 0 and pa < 0.05) else ('−' if (dm < 0 and pa < 0.05) else '=')}"
@@ -306,9 +308,9 @@ def table_breakpoint(df):
             out[key][f"{L(b)}: k başına"] = durum
     save(pd.DataFrame(list(out.values())), "tablo_sensor_kirilma",
          "Sensörlü yöntemler × bozuk şerit sayısı k; eşleştirilmiş tam Wilcoxon (test tohumu, n=10, RL = 5 eğitim "
-         "tohumu ortalaması), Holm düzeltmesi her baz için bütün (yöntem, k) karşılaştırmalarına; anlamlılık p<0,05. "
-         "k başına: '−' bazdan anlamlı iyi, '+' anlamlı kötü, '=' fark yok. Not: 10 tohumda tam Wilcoxon'un en "
-         "küçük p'si 0,002; aile büyük olduğu için Holm sonrası anlamlılık zor (temkinli test)")
+         "tohumu ortalaması), Holm düzeltmesi her yöntem ve baz için 7 k düzeyine (k=0..8); anlamlılık p<0,05. "
+         "k başına: '−' bazdan anlamlı iyi, '+' anlamlı kötü, '=' fark yok. 10 tohumda tam Wilcoxon'un en küçük "
+         "p'si 0,002 (Holm sonrası en küçük 0,014): ancak 10 tohumun hepsi aynı yönde ise anlamlı çıkar")
 
 
 def table_reward_shock():

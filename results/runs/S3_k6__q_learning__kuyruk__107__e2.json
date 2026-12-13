@@ -1,0 +1,60 @@
+{
+ "olcutler": {
+  "senaryo": "S3_k6",
+  "yontem": "q_learning",
+  "odul": "kuyruk",
+  "tohum": 107,
+  "egitim_tohumu": 2,
+  "talep_olcegi": 0.4,
+  "ort_duran_arac": 58.59027777777778,
+  "max_duran_arac": 111,
+  "zirve_kuyruk_sok": 88,
+  "sok_alan_arac_sn": 20705.0,
+  "toplam_odul": -42185.0,
+  "gecen_arac": 902,
+  "bitmeyen_arac": 88,
+  "giremeyen_arac": 10,
+  "ort_bekleme_sn": 200.98558758314857,
+  "max_bekleme_sn": 1072.0,
+  "ort_zaman_kaybi_sn": 221.66521064301554,
+  "ort_giris_gecikmesi_sn": 14.451600000000001,
+  "ort_toplam_bekleme_sn": 225.41960000000003,
+  "max_toplam_bekleme_sn": 1072.0,
+  "toplam_co2_mg": 413593396.27000004,
+  "toplam_yakit_mg": 134083871.08000001,
+  "kol_e_t_ort_toplam_bekleme_sn": 461.17,
+  "kol_n_t_ort_toplam_bekleme_sn": 163.11950000000002,
+  "kol_s_t_ort_toplam_bekleme_sn": 168.42700000000002,
+  "kol_w_t_ort_toplam_bekleme_sn": 466.84,
+  "kol_bekleme_farki_sn": 303.72049999999996,
+  "kol_e_t_max_kirmizi_sn": 72,
+  "kol_n_t_max_kirmizi_sn": 77,
+  "kol_s_t_max_kirmizi_sn": 77,
+  "kol_w_t_max_kirmizi_sn": 72,
+  "max_kirmizi_sn": 77,
+  "max_yesil_sn": 58,
+  "zorunlu_faz_degisimi": 36,
+  "bozuk_seritler": "w_t_1 n_t_1 e_t_0 s_t_1 w_t_0 s_t_0",
+  "sure_sn": 30.5
+ },
+ "meta": {
+  "tarih": "2026-12-13T20:52:06",
+  "git_commit": "163e641",
+  "sure_sn": 30.5,
+  "ag": "scenarios\\2way-single-intersection\\single-intersection.net.xml",
+  "rota": "scenarios\\2way-single-intersection\\single-intersection-vhvh.rou.xml",
+  "num_seconds": 3600,
+  "parametreler": {
+   "alpha": 0.1,
+   "gamma": 0.95,
+   "kuyruk_sinirlari": [
+    1e-09,
+    0.0660445
+   ],
+   "epsilon": 0.0,
+   "durum_sayisi": 648,
+   "ziyaret_edilen_durum_orani": 0.4444,
+   "egitim_tohumu": 2
+  }
+ }
+}
