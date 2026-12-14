@@ -1,6 +1,6 @@
 """Ortak ayarlar: yollar, süre, tohumlar, senaryolar.
 
-Kavşak ya da rota değişecekse (örneğin Ankara'ya geçiş) yalnızca bu dosya değişir.
+Kavşak ya da rota değişecekse yalnızca bu dosya değişir.
 Diğer scriptler ayarları buradan okur.
 """
 import os

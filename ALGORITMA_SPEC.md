@@ -12,7 +12,7 @@ Bu dosya **hedef tasarımı** anlatır. Repoda zaten kod var (`config.py`, `runn
 
 - Teslime **yaklaşık 2 gün** var (bugün 13.12.2026). Öncelik: **çalışan, adil karşılaştırılmış, dürüstçe raporlanmış sonuçlar**. Süs ve ek özellikler sonra.
 - Eğitim bu bilgisayarda (Windows), `libsumo` yok, TraCI soketi kullanılıyor. Tek simülasyon yaklaşık 11–16 sn. Komutlar `.\.venv\Scripts\python.exe` ile çalışır (bkz. CLAUDE.md).
-- **Ankara KAPSAM DIŞI (öğrenci kararı, 13.12.2026).** Bütün sonuçlar mevcut hazır kavşakta (`2way-single-intersection`) üretilir. Ankara, OSM ve `netconvert` ile ilgili hiçbir iş yapma. Makale yazımı da şimdilik kapsam dışı. **Tek hedef: eğitimlerin ve test koşularının 2 gün içinde bitmesi, sonuçların `results/summary_all.csv` içinde olması.**
+- Bütün sonuçlar hazır kavşakta (`2way-single-intersection`) üretilir. **Hedef: eğitimlerin ve test koşularının 2 gün içinde bitmesi, sonuçların `results/summary_all.csv` içinde olması.**
 - Algoritmalar sıfırdan yazılır (NumPy / PyTorch). Hazır RL kütüphanesi (SB3, RLlib) kullanılmaz. SUMO-RL yalnızca simülasyon ortamıdır.
 - Her algoritma için `notes/algoritma_<ad>.md` zaten var ya da yazılacak. Sade Türkçe, öğrenci final sınavında anlatabilmeli.
 
@@ -220,7 +220,6 @@ Her koşuda kaydedilir:
 | GA uygunluğu toplam bekleme | Evet | Hayatta kalan yanlılığını önler, ana ölçütle tutarlı. |
 | Rota: `vhvh` | Normal seviyeyi ölçek kalibrasyonuyla belirle, `vhvh`'ı "yoğun" yap | Bölüm 7. |
 | Webster baz | Ekle | Zayıf baz eleştirisini önler. |
-| Ankara | Kapsam dışı (kesin) | Süre yok. Makalede "gelecek çalışma". |
 
 ## 13. Makale çerçevesi ve yenilik iddiaları
 
@@ -231,7 +230,7 @@ Her koşuda kaydedilir:
 - **Çerçeve C, öğrenmenin gerekliliği:** Basit kural bazı koşullarda öğrenen yöntemlerle rekabet edebiliyor. Hangi koşulda öğrenen yöntem kuralı gerçekten geçiyor? (RESCO gibi çalışmalar da Greedy ve Max Pressure'ı baz alıyor.)
 - Tamamlayıcı: toparlanma süresi, emisyon ve adalet ölçütlerinin şok senaryolarında birlikte raporlanması.
 
-**Kapsam notu (dürüstlük):** Hazır kavşak ve **varsayılan talep** kullanılıyor. Kavşak "temsili dört kollu ışıklı kavşak" olarak anlatılacak. Makalede "Ankara" iddiası yok. Makale yazımı sonra yapılacak, bu şartnamenin konusu değil. Claude Code makale yazmaz, yalnızca sonuç tabloları ve şekilleri üretir.
+**Kapsam notu (dürüstlük):** Hazır kavşak ve **varsayılan talep** kullanılıyor. Kavşak "temsili dört kollu ışıklı kavşak" olarak anlatılacak. Makale yazımı sonra yapılacak, bu şartnamenin konusu değil. Claude Code makale yazmaz, yalnızca sonuç tabloları ve şekilleri üretir.
 
 ## 14. İki günlük plan
 
