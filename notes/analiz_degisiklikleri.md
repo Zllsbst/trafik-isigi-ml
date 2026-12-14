@@ -59,5 +59,5 @@ Yeni eğitim yok, modeller ve mevcut tablolar/şekiller değişmedi; yalnızca y
 - `make_figures.fig_learning_curves` `results/learning/*_deger.csv` dosyalarının hepsini okuyordu; yoğun talep ek deneyinden
   sonra (23:40) yeniden üretilen `ogrenme_egrileri.pdf`'nin DQN panelinde yoğunda eğitilen 3 modelin eğrileri de
   ayrı "ödül" çizgileri olarak yer alıyor (yoğun talepte değerlendirilmiş, karşılaştırılamaz). Kod düzeltildi
-  (`_yogun_` dosyaları dışarıda); şekil dosyası öğrenci onayı olmadan yeniden üretilmedi.
+  (`_yogun_` dosyaları dışarıda); şekil dosyası öğrenci onayı olmadan yeniden üretilmedi. Öğrenci onayıyla 2026-12-14'te yalnızca bu şekil yeniden üretildi (her panelde 3 ödül çizgisi, ödül başına 5 eğitim tohumu).
 - Şekil notu "3 bağımsız eğitim" diyordu; gerçek sayı ödül başına 5 (eğitim tohumu 1–5, `results/learning/` dosya sayısı).
