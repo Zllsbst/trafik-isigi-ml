@@ -52,6 +52,11 @@ def main():
     models.mkdir(parents=True, exist_ok=True)
     logs.mkdir(parents=True, exist_ok=True)
     ckpt = models / f"{tag}_checkpoint.json"
+    best_file = models / f"{tag}_best.json"
+    if args.resume and best_file.exists() and not ckpt.exists():
+        # Ara checkpoint temizlikte silindi; bitmiş GA'yı yeniden koşup sonucun üzerine yazma.
+        print(f"{best_file.name} var, GA zaten bitmiş; atlanıyor (yeniden koşmak için dosyayı taşı)", flush=True)
+        return
     logf = open(logs / f"{tag}_train.log", "a", encoding="utf-8")
 
     def log(msg):
@@ -112,7 +117,7 @@ def main():
         "tarih": datetime.now().isoformat(timespec="seconds"), "git_commit": git_commit(),
         "sure_dk": round(total / 60, 1),
     }
-    (models / f"{tag}_best.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    best_file.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     pd.DataFrame(ga.history).to_csv(config.RESULTS_DIR / f"{tag}_yakinsama.csv", index=False)
 
 
