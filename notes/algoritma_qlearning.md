@@ -68,11 +68,11 @@ Anlamı: Tahminini, "aldığım ödül + bundan sonra alabileceğim en iyi şey"
 - Pekiştirmeli öğrenmenin en temel ve en anlaşılır yöntemi. Tablo açıkça görülebiliyor, "neyi öğrendi" sorusuna cevap verilebiliyor.
 - DQN ile karşılaştırınca "sinir ağı gerçekten gerekli mi?" sorusu cevaplanıyor.
 
-## Onay için karar noktaları
-1. **Eylem tanımı:** `CLAUDE.md` "fazı koru / sonrakine geç" diyordu. SUMO-RL'nin kendi eylemi "4 fazdan birini seç" ve kod bu haliyle yazıldı.
+## Tasarım kararları (onaylandı)
+1. **Eylem tanımı:** İlk taslak "fazı koru / sonrakine geç" diyordu. SUMO-RL'nin kendi eylemi "4 fazdan birini seç" ve kod bu haliyle yazıldı.
    - Avantajı: sıra zorunluluğu yok, kalabalık faza doğrudan dönülebiliyor. DQN ve kural tabanlı da aynı eylemi kullanıyor, karşılaştırma adil.
    - Dezavantajı: 2 yerine 4 eylem, tablo daha büyük.
-2. **Üçüncü ödül:** `CLAUDE.md`'de "kuyruk uzunluğu" ve "toplam bekleyen araç" ayrı yazılmıştı, ama SUMO-RL'de ikisi aynı şeyi ölçüyor (duran araç sayısı). Bu yüzden üçüncü ödül olarak literatürde yaygın olan **basınç (pressure)** seçildi.
+2. **Üçüncü ödül:** İlk taslakta "kuyruk uzunluğu" ve "toplam bekleyen araç" ayrı yazılmıştı, ama SUMO-RL'de ikisi aynı şeyi ölçüyor (duran araç sayısı). Bu yüzden üçüncü ödül olarak literatürde yaygın olan **basınç (pressure)** seçildi.
 3. **100 bölüm** yeterli mi? Öğrenme eğrisi düzleşmezse artırılabilir (`--episodes`). Bu karar yalnızca eğitim eğrisine bakılarak verilmeli, test sonucuna bakılarak değil.
 
 ## Duman testi (2026-12-02, 2 bölüm, 6 model paralel)
@@ -83,7 +83,7 @@ Anlamı: Tahminini, "aldığım ödül + bundan sonra alabileceğim en iyi şey"
 ## Süre tahmini
 3 ödül × 100 bölüm, DQN ile birlikte 6 model paralel. Bölüm başına ~30 sn olduğu için **yaklaşık 50–60 dk**.
 
-## Bulgu: basınç ödülüyle Q-Learning kararsız (2026-12-13, yalnızca eğitim verisiyle incelendi)
+## Bulgu: basınç ödülüyle Q-Learning kararsız (İLK KOŞU, eşit olmayan sınırlar, eğitim tohumu 0–2; arşiv `results/arsiv/ilk_kosu_esitsiz_sinirlar/`; yalnızca eğitim verisiyle incelendi)
 Açgözlü değerlendirmeler (ε = 0, eğitim tohumu 1, 10 bölümde bir; `results/learning/q_basinc_<tohum>_deger.csv`):
 
 | Eğitim tohumu | Bölüm 50'ye kadar | Kilitlenen değerlendirmeler (ort. toplam bekleme) | Son değerlendirme (bölüm 100) | Ziyaret oranı (ilk → son) |
@@ -96,7 +96,7 @@ Açgözlü değerlendirmeler (ε = 0, eğitim tohumu 1, 10 bölümde bir; `resul
 - Ödülün işareti doğru (kötü değerlendirmede ödül çok daha negatif; işaret testi 3 de geçmişti). Ölçeği normal: adım başı ~−3,4, kilitlenmede ~−75.
 - **Kod hatası bulunmadı.** Neden: (1) SUMO-RL `max_green` değerini saklıyor ama uygulamıyor (`traffic_signal.py`, `set_next_phase`), yani ajan bir fazı sonsuza dek yeşil tutabilir. (2) 3 seviyeli durumda kuyruklar dolunca farklı durumlar aynı görünür. Açgözlü politika böyle bir durumda "fazı koru" eylemine kilitlenirse diğer kollar aç kalır. Eğitimde %5 rastgele eylem bu döngüyü kırdığı için eğitim ölçüleri iyi görünür.
 - Basınç ödülü (giriş − çıkış araç) ağa giremeyen araçları görmez; şerit dolunca ceza artmaz. Bu yüzden kilitlenme kuyruk ve bekleme farkı ödüllerine göre daha az cezalanır. Kuyruk ödülünde de bir kez (tohum 2, bölüm 80) kilitlenme görüldü; bekleme farkında hiç görülmedi.
-- Üç tohum da etkileniyor, yalnızca biri değil. Yeniden eğitim yapılmadı (kod hatası yok). Olası düzeltmeler (öğrenci kararı bekliyor): RL için de en uzun yeşil sınırı uygulamak, ya da modeli son bölüm yerine eğitim tohumundaki en iyi açgözlü değerlendirmeden seçmek.
+- Üç tohum da etkileniyor, yalnızca biri değil. Yeniden eğitim yapılmadı (kod hatası yok). Karar: RL için de en uzun yeşil sınırı uygulandı (aşağıdaki "Seçenek A"); model seçimi değişmedi (son bölüm).
 
 ## Seçenek A: ortak yeşil sınırları (2026-12-13, öğrenci kararı)
 - Bütün yöntemlerde en kısa yeşil 5 sn, en uzun yeşil 60 sn (`config.MIN_GREEN`, `config.MAX_GREEN`).

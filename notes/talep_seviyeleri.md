@@ -28,7 +28,7 @@ Tohum 1'de akım bazında bakıldı:
 
 "Bitirenlerin beklemesi" talep azaldıkça artıyor gibi görünüyor (66.9 → 82.7 sn). Bu bir **hayatta kalan yanlılığı**: düşük talepte sola dönen araçlar ağa girebiliyor ve uzun beklemeleri ortalamaya giriyor, yüksek talepte ise hiç giremedikleri için sayılmıyorlar. Ana ölçüt olarak toplam beklemenin (girişte bekleme dahil) seçilmesinin nedeni tam olarak bu.
 
-## Seçilen seviyeler (öneri; öğrenci onayı bekliyor)
+## Seçilen seviyeler (bütün koşularda kullanılan değerler)
 | Seviye | Ölçek | Gerekçe |
 |---|---|---|
 | Az | 0.30 | Kavşak rahat: toplam bekleme ~22 sn, en çok ~12 duran araç |

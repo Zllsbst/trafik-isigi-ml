@@ -52,7 +52,7 @@ Işık yine **sabit zamanlı** çalışıyor, yani trafiğe bakmıyor. Farkı, y
 | uygunluk tohumları | 1, 2, 3 | Yalnızca eğitim tohumları (`config.GA_FITNESS_SEEDS`) |
 | GA rastgelelik tohumu | 0 | Koşu tekrar üretilebilsin diye (`config.GA_RNG_SEED`) |
 
-Bütün sayılar `CLAUDE.md`'deki başlangıç değerleri. Test tohumları (101–110) GA sırasında hiç kullanılmıyor.
+Bütün sayılar şartnamedeki değerler (`ALGORITMA_SPEC.md` bölüm 3; mutasyon 0,2). Test tohumları (101–110) GA sırasında hiç kullanılmıyor.
 
 ## Kontroller (duman testi, 2026-12-02)
 - **Süreler gerçekten uygulanıyor:** `[10, 5, 20, 5]` verildiğinde ışık 10 / 2 / 5 / 2 / 20 / 2 / 5 / 2 sn döngüsünde çalıştı. İlk yeşil yalnızca bir kez 11 sn sürdü; bu, başlangıçtaki 1 sn'lik adımdan geliyor.
@@ -64,4 +64,4 @@ Bütün sayılar `CLAUDE.md`'deki başlangıç değerleri. Test tohumları (101�
 - **Paralel çalışma:** 10 süreç saniyede ~0,28 koşu bitiriyor. 19 süreçte her koşu yaklaşık 2 kat yavaşladığı için toplam hız düşüyor (~0,21 koşu/sn). Bu yüzden `config.N_PROCESSES = 10` yapıldı.
 - **Bir nesil:** 20 birey × 3 tohum = 60 simülasyon. Önbellekteki bireyler düşünce ~54 simülasyon kalıyor, bu da ~3–3,5 dakika.
 - **Tam koşu (30 nesil):** yaklaşık **1,5–2 saat**.
-- **Kesinti:** Her nesilden sonra `results/models/ga_checkpoint.json` kaydediliyor. Koşu kesilirse `--resume` ile kaldığı yerden devam ediyor.
+- **Kesinti:** Her nesilden sonra `results/models/ga_checkpoint.json` kaydediliyor. Koşu kesilirse `--resume` ile kaldığı yerden devam ediyor. Koşu bittikten sonra checkpoint temizlikte silindi; `--resume`, `ga_best.json` varsa GA'yı yeniden koşmaz.

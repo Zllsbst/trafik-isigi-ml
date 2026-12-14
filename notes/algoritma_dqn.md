@@ -13,7 +13,7 @@ Q-Learning ile aynı fikir: "Bu durumda hangi faz ileride en az beklemeyi getiri
 Fark şu: Q değerleri bir tabloda tutulmuyor, **küçük bir sinir ağı** tahmin ediyor.
 - Ağa gözlemin tamamı (21 sayı) veriliyor.
 - Ağ 4 eylemin her biri için bir Q değeri çıkarıyor.
-- Böylece gözlemi kaba gruplara ayırmak gerekmiyor (Q-Learning'de 4 seviyeye ayırmıştık). Ağ, benzer durumlardan genelleme yapabiliyor.
+- Böylece gözlemi kaba gruplara ayırmak gerekmiyor (Q-Learning'de kuyruğu 3 seviyeye ayırmıştık: eşikler 0 ve 0,066). Ağ, benzer durumlardan genelleme yapabiliyor.
 
 **Öğrenme:** Hedef yine aynı: `ödül + γ × sonraki durumdaki en iyi Q`. Ağ, kendi tahminini bu hedefe yaklaştıracak şekilde güncelleniyor. Fark, Huber kaybı ve Adam ile ölçülüyor.
 
@@ -63,7 +63,7 @@ Bu değerler DQN uygulamalarında yaygın başlangıç değerleri, ayar yapılma
 - **Duman testi (2 bölüm × 3 ödül):** Hatasız çalıştı, bölüm başına ~30–37 sn sürdü. Checkpoint'ten devam (`--resume`) ve test modunda yükleme çalıştı.
 - 2 bölümde öğrenme beklenmez. Sayılar yalnızca kodun çalıştığını gösteriyor.
 
-## Onay için karar noktaları
+## Tasarım kararları (onaylandı)
 Q-Learning ile aynı: eylem tanımı, üçüncü ödülün basınç olması, 100 bölüm.
 
 DQN için ek olarak: Ödüllerin büyüklükleri çok farklı.
