@@ -1,0 +1,9 @@
+yontem,karsilastirilan,yontem_ort_sn,karsilastirilan_ort_sn,ort_fark_sn,fark_yuzde,daha_iyi_tohum,p_wilcoxon,p_holm,sonuc
+GA (yoğunda eğitildi),Kural tabanlı,17.4928,23.2466,-5.7538,-24.7513,10/10,0.002,0.0156,daha iyi
+DQN basınç (yoğunda eğitildi),Kural tabanlı,15.5984,23.2466,-7.6482,-32.9004,10/10,0.002,0.0156,daha iyi
+DQN kuyruk (yoğunda eğitildi),Kural tabanlı,17.7938,23.2466,-5.4528,-23.4564,10/10,0.002,0.0156,daha iyi
+DQN bekleme farkı (yoğunda eğitildi),Kural tabanlı,26.1078,23.2466,2.8612,12.3079,1/10,0.0645,0.0645,fark anlamlı değil
+DQN basınç (yoğunda eğitildi),GA (yoğunda eğitildi),15.5984,17.4928,-1.8944,-10.8296,10/10,0.002,0.0156,daha iyi
+DQN kuyruk (yoğunda eğitildi),GA (yoğunda eğitildi),17.7938,17.4928,0.301,1.7209,1/10,0.0273,0.0547,fark anlamlı değil
+DQN bekleme farkı (yoğunda eğitildi),GA (yoğunda eğitildi),26.1078,17.4928,8.615,49.2489,0/10,0.002,0.0156,daha kötü
+Webster (yoğun için hesaplandı),Kural tabanlı,85.905,23.2466,62.6583,269.5371,0/10,0.002,0.0156,daha kötü

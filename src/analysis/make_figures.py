@@ -113,8 +113,10 @@ def fig_shock_timeseries(df):
 
 def fig_learning_curves():
     """Öğrenme eğrisi: 10 bölümde bir yapılan açgözlü değerlendirmeler (ε = 0, eğitim tohumu RL_EVAL_SEED).
-    Çizgi = 3 eğitim tohumunun ortalaması, gölge = en küçük–en büyük."""
-    files = [p for p in sorted((config.RESULTS_DIR / "learning").glob("*_deger.csv")) if "_duman" not in p.stem]
+    Çizgi = 5 eğitim tohumunun medyanı, gölge = en küçük–en büyük."""
+    # yoğun talep ek deneyinin eğrileri (dqn_yogun_*) ayrı talepte değerlendirildi, bu şekle girmez
+    files = [p for p in sorted((config.RESULTS_DIR / "learning").glob("*_deger.csv"))
+             if "_duman" not in p.stem and "_yogun_" not in p.stem]
     if not files:
         return
     rows = []
@@ -139,7 +141,7 @@ def fig_learning_curves():
     axes[0].set_ylabel(L("ort_toplam_bekleme_sn") + ", log")
     save(fig, "ogrenme_egrileri",
          f"Açgözlü değerlendirme (ε = 0) her {config.RL_EVAL_EVERY} bölümde, eğitim tohumu {config.RL_EVAL_SEED}; "
-         "çizgi = 3 bağımsız eğitimin medyanı, gölge = en küçük–en büyük; y ekseni logaritmik; "
+         "çizgi = 5 bağımsız eğitimin (eğitim tohumu 1–5) medyanı, gölge = en küçük–en büyük; y ekseni logaritmik; "
          f"Q-Learning ε ilk %{int(100 * config.QL_EPS_DECAY_FRAC)} bölümde, DQN ilk %{int(100 * config.DQN_EPS_DECAY_FRAC)} adımda 1.0→0.05.")
 
 def fig_ga_convergence():

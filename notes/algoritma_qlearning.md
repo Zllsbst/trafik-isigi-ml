@@ -57,7 +57,7 @@ Anlamı: Tahminini, "aldığım ödül + bundan sonra alabileceğim en iyi şey"
 | α (`alpha`) | 0,1 | Her güncellemede ne kadar değişsin |
 | γ (`gamma`) | 0,95 | Gelecekteki ödülün bugünkü değeri. Adım 5 sn olduğu için yaklaşık 1–2 dk ilerisi hesaba katılıyor. |
 | ε | 1,0 → 0,05 | İlk %70 bölümde doğrusal azalır |
-| kuyruk sınırları | 0,02 / 0,15 / 0,40 | Boş / az / orta / çok |
+| kuyruk sınırları | 0 ve 0,066 (3 seviye) | Boş (tam 0) / az / çok; `results/kalibrasyon/ql_kutu_esikleri.json` |
 | bölüm sayısı | 100 | Her bölüm 3600 sn. Eğitim tohumları 1–10 sırayla döner, yani her tohum 10 kez görülür. |
 | checkpoint | 5 bölümde bir | `results/models/q_<ödül>_<tohum>.npz` |
 | eğitim tohumu | 1, 2, 3, 4, 5 | Her ödül için 5 bağımsız eğitim (ajanın rastgeleliği farklı; 2026-12-13'e kadar 0, 1, 2) |

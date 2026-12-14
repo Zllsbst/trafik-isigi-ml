@@ -1,0 +1,13 @@
+odul,egitim_tohumu,ort_toplam_bekleme_sn,ort_giremeyen_arac,max_yesil_sn
+basınç,1,16.3686,0.0,43.00
+basınç,2,16.66944,0.0,40.00
+basınç,3,13.757159999999999,0.0,28.00
+basınç,ortalama [en küçük–en büyük],15.60 [13.76–16.67],0.0 [0.0–0.0],43.00
+kuyruk,1,17.951919999999998,0.0,20.00
+kuyruk,2,16.48904,0.0,23.00
+kuyruk,3,18.94052,0.0,23.00
+kuyruk,ortalama [en küçük–en büyük],17.79 [16.49–18.94],0.0 [0.0–0.0],23.00
+bekleme farkı,1,28.76892,5.7,18.00
+bekleme farkı,2,23.3034,1.1,23.00
+bekleme farkı,3,26.251120000000004,2.4,20.00
+bekleme farkı,ortalama [en küçük–en büyük],26.11 [23.30–28.77],3.1 [1.1–5.7],23.00

@@ -1,0 +1,11 @@
+yontem,odul,model_sayisi,ort_yesil_sn_K-G düz,ort_yesil_sn_K-G sol,ort_yesil_sn_D-B düz,ort_yesil_sn_D-B sol,faz_degisimi_saatte,yesil_payi_%_K-G düz,yesil_payi_%_K-G sol,yesil_payi_%_D-B düz,yesil_payi_%_D-B sol,max_kirmizi_sn_n_t,max_kirmizi_sn_s_t,max_kirmizi_sn_e_t,max_kirmizi_sn_w_t
+dqn,basinc,5,14.0,8.8,8.0,8.0,279.5,55.7,28.4,10.7,5.3,22.0,22.0,91.4,91.4
+dqn,bekleme_farki,5,10.6,8.0,9.1,8.0,320.1,49.0,32.8,12.8,5.4,20.2,20.2,82.0,82.0
+dqn,kuyruk,5,11.6,9.7,8.0,8.0,298.2,46.0,37.6,11.1,5.3,22.0,22.0,87.1,87.1
+genetik_algoritma,-,1,7.0,5.0,5.0,5.0,480.0,31.8,22.7,22.7,22.7,16.0,16.0,18.0,18.0
+kural_tabanli,-,1,12.0,9.9,8.0,8.0,291.4,46.7,37.4,10.6,5.3,22.0,22.0,91.0,91.0
+q_learning,basinc,5,10.9,8.9,9.7,10.7,307.0,44.6,26.1,16.0,13.3,50.5,50.5,106.6,106.6
+q_learning,bekleme_farki,5,9.0,8.0,8.2,10.0,336.4,39.6,26.6,20.0,13.8,41.2,41.2,52.4,52.4
+q_learning,kuyruk,5,9.0,8.4,9.5,10.2,324.8,40.7,24.2,20.8,14.2,42.2,42.2,64.2,64.2
+sabit_zamanli,-,1,33.0,6.0,33.0,6.0,167.0,42.4,7.7,42.4,7.5,45.0,45.0,45.0,45.0
+webster,-,1,12.0,6.0,5.0,5.0,400.0,42.9,21.4,17.9,17.9,16.0,16.0,24.0,24.0

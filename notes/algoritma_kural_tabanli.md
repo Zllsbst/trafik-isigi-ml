@@ -5,7 +5,7 @@
 ## Nasıl çalışıyor?
 Işık her 5 saniyede bir karar veriyor. Her kararda şu üç kural sırayla uygulanıyor:
 
-1. **Minimum yeşil:** Şu anki yeşil henüz 10 saniyeyi doldurmadıysa ışık değişmez. Amaç, ışığın çok sık değişip sarıda zaman kaybetmesini önlemek. Her değişimde 2 saniye sarı yanıyor.
+1. **Minimum yeşil:** Şu anki yeşil henüz 5 saniyeyi doldurmadıysa (2026-12-13'e kadar 10 sn) ışık değişmez. Amaç, ışığın çok sık değişip sarıda zaman kaybetmesini önlemek. Her değişimde 2 saniye sarı yanıyor.
 2. **Maksimum yeşil:** Şu anki yeşil 60 saniyeyi geçtiyse ve başka bir yönde bekleyen araç varsa, ışık o yönlerden kuyruğu en uzun olana geçer. Amaç, kalabalık bir yön yüzünden diğer yönlerin hiç yeşil alamamasını önlemek (adalet).
 3. **En uzun kuyruk:** Diğer bütün durumlarda ışık, kuyruğu en uzun olan faza geçer. Kuyruklar eşitse ya da hiç kuyruk yoksa mevcut faz devam eder.
 
@@ -18,7 +18,7 @@ Işık her 5 saniyede bir karar veriyor. Her kararda şu üç kural sırayla uyg
 | Faz 2 | Doğu ve Batı'nın sağ/düz şeritleri (`e_t_0`, `w_t_0`) |
 | Faz 3 | Doğu ve Batı'nın sola dönüş şeritleri (`e_t_1`, `w_t_1`) |
 
-Bu eşleşme koda elle yazılmadı, ışığın kendi tanımından okunuyor. Bu yüzden Ankara kavşağında da değişiklik gerekmeden çalışır.
+Bu eşleşme koda elle yazılmadı, ışığın kendi tanımından okunuyor.
 
 ## Neden seçildi?
 - En basit "trafiğe bakan" yöntem. Sabit zamanlı kontrol trafiğe hiç bakmıyor. Öğrenen yöntemler ise trafiğe bakıyor ama karmaşık.
@@ -45,7 +45,8 @@ en uzun 60 sn; ayrıntı `notes/algoritma_qlearning.md` "Seçenek A" bölümü. 
 
 Bu değerler ayar yapılmadan seçildi. Ayar yapılacaksa yalnızca eğitim tohumlarıyla (1–10) yapılmalı.
 
-## Duman testi (eğitim tohumu 1, vhvh, 3600 sn, tek koşu)
+## Duman testi (ESKİ KOŞU, ARŞİV: eski talep tanımı vhvh ölçek 1,0 ve min yeşil 10 sn; makalede kullanılmaz)
+(eğitim tohumu 1, vhvh, 3600 sn, tek koşu)
 | Ölçüt | Sabit zamanlı | Kural tabanlı |
 |---|---|---|
 | Geçen araç | 2093 | 2470 |
@@ -63,7 +64,8 @@ Tek kötüleşen ölçüt en uzun kırmızı süre (45 sn'den 77 sn'ye çıkıyo
 
 Bu sonuç **tek bir eğitim tohumuna** dayanıyor. Asıl karşılaştırma aşağıda, 10 test tohumuyla.
 
-## Test sonucu (onaylandı 2026-12-02; S0 normal, vhvh, test tohumları 101–110)
+## Test sonucu (ESKİ KOŞU, ARŞİV: onaylandı 2026-12-02; eski talep tanımı vhvh ölçek 1,0, min yeşil 10 sn; makalede kullanılmaz, güncel sonuç paper/tables/)
+(S0 normal, vhvh, test tohumları 101–110)
 Ortalama ± %95 güven aralığı (t dağılımı, n=10). Karşılaştırma aynı tohumlar üzerinden eşleştirilmiş, Wilcoxon işaretli sıra testi (tam hesap) ile yapıldı.
 
 | Ölçüt | Sabit zamanlı | Kural tabanlı | Değişim | p |

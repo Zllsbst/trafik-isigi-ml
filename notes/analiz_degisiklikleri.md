@@ -35,3 +35,29 @@ Makalede "Yöntem" ya da "Sınırlılıklar" bölümünde açıkça belirtilmeli
 ## 3. Q-Learning için medyan (2026-12-13, öğrenci isteği)
 - Q-Learning'de eğitim tohumları arası dağılım çarpık (örneğin basınç S0: 8,2 … 83,4 sn); ortalama tek bir kötü tohuma
   çok duyarlı. `tablo_ql_medyan` medyan ve [en küçük–en büyük] verir. Ortalamalı tablolar değişmedi.
+
+## 4. Ek analizler (2026-12-14, öğrenci isteği; HEPSİ SONUÇLAR GÖRÜLDÜKTEN SONRA YAPILDI)
+Yeni eğitim yok, modeller ve mevcut tablolar/şekiller değişmedi; yalnızca yeni dosyalar eklendi. Test tohumları (101–110) hiçbir ayar için kullanılmadı.
+- **Yoğun eğitim istatistiği** (`src/analysis/ek_yogun.py` → `tablo_yogun_testleri.csv`, `tablo_yogun_tohum.csv`): yalnızca
+  summary_all.csv. S0_yogun; DQN (yoğunda eğitildi) her test tohumunda 3 eğitim tohumunun ortalaması. Eşleştirilmiş tam
+  Wilcoxon, 8 çift tek Holm ailesi (çiftler öğrencinin isteğiyle seçildi). Birim test tohumu (n = 10); model düzeyinde
+  n = 3 olduğundan model düzeyi test yapılmadı, yalnızca [en küçük–en büyük] verildi.
+- **İzleme koşuları** (`src/tani_izleme.py`, çıktı `results/tani/`): S1'de DQN basınç (5 model), S3 k=8'de DQN (15 model)
+  ve kural, S0 normal'de bütün yöntemler, 10 test tohumu; 550 koşu. Eğitilmiş modeller yalnızca test modunda koşturuldu
+  (save=False, summary_all.csv'ye yazılmadı). Her koşunun ölçütü summary_all'daki ile birebir aynı çıktı (550/550, fark 0),
+  yani izleme davranışı değiştirmedi. Bu koşuların amacı sonuç tablosu değil, davranış tanısı.
+- **DQN basınç S1 tanısı** (`tablo_dqn_basinc_tani.csv`, `notes/dqn_basinc_tani.md`), **sensör k=8 davranışı**
+  (`tablo_sensor_k8_davranis.csv`, `notes/sensor_k8_davranis.md`), **politika özeti** (`tablo_politika.csv`):
+  `src/analysis/ek_davranis.py`. Neden ile ilgili cümleler veriye dayalı gözlem ya da "olası açıklama (kanıtlanmadı)".
+- Hangi modellerin "çöken" sayılacağı (2 ve 4) önceki tablodan (`tablo_dqn_basinc_s1`) alındı; yani grup, sonuç
+  görüldükten sonra tanımlandı.
+- Tanım notu: "seçilen eylem" yöntemin istediği fazdır; sumo-rl en kısa yeşil dolmadan gelen değişim isteğini uygulamaz,
+  bu yüzden faz payları ve yeşil süreleri saniyelik ışık durumundan ölçüldü. RL'de ölçülen en kısa yeşil 8 sn
+  (5 sn karar adımı, 2 sn sarı ve en kısa yeşil kuralının birleşimi).
+
+## 5. Öğrenme eğrisi şeklinde hata (2026-12-14'te fark edildi)
+- `make_figures.fig_learning_curves` `results/learning/*_deger.csv` dosyalarının hepsini okuyordu; yoğun talep ek deneyinden
+  sonra (23:40) yeniden üretilen `ogrenme_egrileri.pdf`'nin DQN panelinde yoğunda eğitilen 3 modelin eğrileri de
+  ayrı "ödül" çizgileri olarak yer alıyor (yoğun talepte değerlendirilmiş, karşılaştırılamaz). Kod düzeltildi
+  (`_yogun_` dosyaları dışarıda); şekil dosyası öğrenci onayı olmadan yeniden üretilmedi.
+- Şekil notu "3 bağımsız eğitim" diyordu; gerçek sayı ödül başına 5 (eğitim tohumu 1–5, `results/learning/` dosya sayısı).

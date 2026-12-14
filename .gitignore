@@ -11,3 +11,4 @@ scenarios/generated/
 results/models/*_duman*
 results/learning/*_duman*
 results/logs/
+results/tani/izler/

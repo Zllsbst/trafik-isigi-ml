@@ -46,7 +46,7 @@ Işık yine **sabit zamanlı** çalışıyor, yani trafiğe bakmıyor. Farkı, y
 | `low` / `high` | 5 / 60 sn | Yeşil süre alt / üst sınırı |
 | `tournament` | 3 | Turnuvaya katılan birey sayısı |
 | `crossover_rate` | 0,9 | Çaprazlama olasılığı |
-| `mutation_rate` | 0,1 | Her genin mutasyona uğrama olasılığı |
+| `mutation_rate` | 0,2 (`config.GA_MUTATION_RATE`) | Her genin mutasyona uğrama olasılığı |
 | `mutation_step` | 5 sn | Mutasyonda en fazla değişim |
 | `elitism` | 2 | Doğrudan sonraki nesle geçen en iyi birey sayısı |
 | uygunluk tohumları | 1, 2, 3 | Yalnızca eğitim tohumları (`config.GA_FITNESS_SEEDS`) |
