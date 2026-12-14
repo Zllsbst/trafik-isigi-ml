@@ -48,6 +48,7 @@ class Izleyici:
         return a
 
     def reset(self, env):
+        """Ortamın adım fonksiyonlarını kayıt için sarar (davranış değişmez)."""
         self.inner.reset(env)
         ts = env.ts_ids[0]
         tsig = env.traffic_signals[ts]
@@ -91,6 +92,7 @@ class Izleyici:
 
 
 def jobs():
+    """İzleme koşularının listesi: S1 DQN basınç, S3 k=8 DQN + kural, S0 bütün yöntemler."""
     ctrl = build_controllers(METHODS)
     out = []
     for key, c, r in ctrl:

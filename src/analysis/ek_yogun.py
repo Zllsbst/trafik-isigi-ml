@@ -11,20 +11,21 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stats import holm, wilcoxon_exact  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import config  # noqa: E402
+from analysis.stats import holm, wilcoxon_exact  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
-TAB = ROOT / "paper" / "tables"
+TAB = config.TABLES_DIR
 M = "ort_toplam_bekleme_sn"
-SEEDS = list(range(101, 111))
+SEEDS = config.TEST_SEEDS
 ODUL_AD = {"basinc": "basınç", "kuyruk": "kuyruk", "bekleme_farki": "bekleme farkı"}
 
-df = pd.read_csv(ROOT / "results" / "summary_all.csv")
+df = pd.read_csv(config.RESULTS_DIR / "summary_all.csv")
 y = df[(df.senaryo == "S0_yogun") & df.tohum.isin(SEEDS)]
 
 
 def seri(yontem, odul="-"):
+    """Bir yöntemin S0_yogun test tohumu başına ort. toplam beklemesi (DQN: 3 eğitim tohumunun ortalaması)."""
     d = y[(y.yontem == yontem) & (y.odul == odul)]
     s = d.groupby("tohum")[M].mean()  # DQN: 3 eğitim tohumunun ortalaması; diğerleri tek satır
     assert list(s.index) == SEEDS, (yontem, odul, list(s.index))

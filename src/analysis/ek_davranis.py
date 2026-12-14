@@ -17,11 +17,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
-IZ = ROOT / "results" / "tani" / "izler"
-TAB = ROOT / "paper" / "tables"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import config  # noqa: E402
+
+IZ = config.RESULTS_DIR / "tani" / "izler"
+TAB = config.TABLES_DIR
 FAZ = ["K-G düz", "K-G sol", "D-B düz", "D-B sol"]  # faz 0..3 (CLAUDE.md, net.xml'den)
-SOK = (1200, 1500)
+SOK = (config.SHOCK_START, config.SHOCK_END)
 
 
 def runs():
@@ -48,7 +50,7 @@ def segments(sec: pd.DataFrame):
     return pd.DataFrame(seg, columns=["faz", "t0", "sure"])
 
 
-def run_stats(row, t_lo=0, t_hi=3600):
+def run_stats(row, t_lo=0, t_hi=config.NUM_SECONDS):
     """Bir koşunun (t_lo, t_hi] aralığındaki davranışı."""
     a = pd.read_csv(row.adim)
     s = pd.read_csv(row.saniye)
@@ -86,10 +88,11 @@ def pct(x):
 
 
 def main():
+    """İzleme koşularından üç ek tabloyu (tanı, sensör k=8, politika) üretir."""
     R = runs()
-    sat = pd.read_csv(ROOT / "results" / "tani" / "satirlar.csv")
+    sat = pd.read_csv(config.RESULTS_DIR / "tani" / "satirlar.csv")
     sat["egitim_tohumu"] = sat.egitim_tohumu.astype(str)
-    summ = pd.read_csv(ROOT / "results" / "summary_all.csv")
+    summ = pd.read_csv(config.RESULTS_DIR / "summary_all.csv")
     summ["egitim_tohumu"] = summ.egitim_tohumu.astype(str)
     summ["odul"] = summ.odul.fillna("-")
     sat["odul"] = sat.odul.fillna("-")
@@ -112,7 +115,7 @@ def main():
             rr = R[(R.senaryo == sc) & (R.yontem == "dqn") & (R.odul == "basinc") & (R.egitim_tohumu == e)]
             tum = model_mean(rr)
             sok = model_mean(rr, t_lo=SOK[0], t_hi=SOK[1])
-            son = model_mean(rr, t_lo=SOK[1], t_hi=3600)
+            son = model_mean(rr, t_lo=SOK[1], t_hi=config.NUM_SECONDS)
             ss = satir(sc, "dqn", "basinc", e)
             agir = int(np.argmax([son[f"yesil_pay_{q}"] for q in range(4)]))
             rows.append({
@@ -168,7 +171,7 @@ def main():
         for e, ge in g.groupby("egitim_tohumu"):
             st = model_mean(ge)
             ss = satir("S0_normal", m, r, e)
-            st["degisim_saat"] = st["faz_degisimi"]  # koşu 3600 sn = 1 saat
+            st["degisim_saat"] = st["faz_degisimi"] * 3600 / config.NUM_SECONDS  # saatte faz değişimi
             for kol in ["n_t", "s_t", "e_t", "w_t"]:
                 st[f"max_kirmizi_{kol}"] = ss[f"kol_{kol}_max_kirmizi_sn"].mean()
             per.append(st.drop("faz_secim_eslemesi"))

@@ -16,9 +16,8 @@ import config
 import numpy as np
 from agents.common import ObsLayout
 from agents.rule_based import RuleBasedController
-from runner import run_many
 
-SEEDS = config.TRAIN_SEEDS[:3]
+SEEDS = config.CALIB_SEEDS
 
 
 class RecordingRule(RuleBasedController):
@@ -35,6 +34,7 @@ class RecordingRule(RuleBasedController):
 
 
 def _job(args):
+    """Kalibrasyon koşusu: kural tabanlı, eğitim tohumu, gözlem ve ödül kaydı."""
     from runner import run_episode
     reward, seed = args
     c = RecordingRule()

@@ -42,6 +42,7 @@ class QNetwork(nn.Module):
 
 
 class DQNAgent:
+    """DQN ajanı: gözlem -> sinir ağı -> 4 eylemin değeri. Girdi 21 boyutlu gözlem, çıktı yeşil faz numarası."""
     name = "dqn"
     fixed_ts = False
 
@@ -77,6 +78,7 @@ class DQNAgent:
                {"epsilon": round(self.epsilon, 4), "adim": self.steps, "egitim_tohumu": self.train_seed}
 
     def _build(self, obs_dim, n_actions):
+        """Ana ağı ve hedef ağı (gizli katman: self.hidden) ve Adam optimize ediciyi kurar; ağ çıktısı = eylem başına bir değer."""
         self.q = QNetwork(obs_dim, n_actions, self.hidden)
         self.q_target = QNetwork(obs_dim, n_actions, self.hidden)
         self.q_target.load_state_dict(self.q.state_dict())
@@ -142,6 +144,7 @@ class DQNAgent:
         }, path)
 
     def load(self, path: Path):
+        """Kaydedilmiş modeli (ağ, hedef ağ, optimize edici, bellek, ε, adım, rastgele sayı durumu) .pt dosyasından yükler."""
         ck = torch.load(path, weights_only=False)
         self._build(*ck["dims"])
         self.n_actions = ck["dims"][1]

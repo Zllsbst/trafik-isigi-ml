@@ -28,6 +28,7 @@ def report(no, name, ok, detail):
 
 
 def ctrl(key, seed=0):
+    """Doğrulama için kontrolcü kurar (ad -> kontrolcü)."""
     from agents.fixed_time import FixedTimeController
     from agents.random_policy import RandomController
     from agents.rule_based import RuleBasedController
@@ -105,6 +106,7 @@ def run_inatci():
 
 
 def _rec_job(args):
+    """Ödül kayıt koşusu (doğrulama test 3)."""
     from runner import run_episode
     key, kw = args
     c = Recorder(key)

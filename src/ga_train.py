@@ -27,6 +27,7 @@ FITNESS_METRIC = "ort_toplam_bekleme_sn"  # ana ölçüt: bekleme + girişte bek
 
 
 def main():
+    """GA eğitimini komut satırı ayarlarıyla koşturur ve en iyi programı results/models'a yazar."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--smoke", action="store_true")
@@ -70,7 +71,8 @@ def main():
     if not webster_file.exists():
         raise SystemExit(f"Önce Webster programını hesapla: src\\webster.py --talep {config.TRAIN_DEMAND}")
     webster = json.loads(webster_file.read_text(encoding="utf-8"))["yesil_sureler_sn"]
-    ga = GeneticAlgorithm(n_genes=len(original), pop_size=args.pop, generations=args.gen,
+    ga = GeneticAlgorithm(n_genes=len(original), low=config.MIN_GREEN, high=config.MAX_GREEN,
+                          pop_size=args.pop, generations=args.gen,
                           seed=config.GA_RNG_SEED, initial=[original, webster],
                           mutation_rate=config.GA_MUTATION_RATE)
     if args.resume and ckpt.exists():

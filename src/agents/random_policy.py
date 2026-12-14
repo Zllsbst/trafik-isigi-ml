@@ -6,6 +6,7 @@ import numpy as np
 
 
 class RandomController:
+    """Rastgele politika: her karar anında rastgele bir yeşil faz (yalnızca doğrulama testi için)."""
     name = "rastgele"
     fixed_ts = False
 

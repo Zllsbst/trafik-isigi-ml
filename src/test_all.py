@@ -2,7 +2,7 @@
 
   - 10 yapılandırma (sabit, Webster, kural, GA, Q-Learning × 3 ödül, DQN × 3 ödül)
     × {S0_normal, S1_yogunluk, S2_tek_kol} × 10 tohum.
-  - S3 sensör arızası (k = 2, 4, 8 şerit): yalnızca sensör kullanan yöntemler (kural, Q-Learning, DQN).
+  - S3 sensör arızası (k = 1, 2, 3, 4, 6, 8 şerit ve kol karartması): yalnızca sensör kullanan yöntemler (kural, Q-Learning, DQN).
     Sabit / Webster / GA'nın S3 satırları S0_normal'den kopyalanır (runner.collect_summary).
   - Q-Learning ve DQN'de her ödül için her bağımsız eğitim tohumunun modeli ayrı test edilir
     (sonuç tablosunda egitim_tohumu sütunu).
@@ -87,7 +87,7 @@ def build_controllers(methods):
     return out
 
 
-YOGUN_SEEDS = [1, 2, 3]  # yoğun talepte eğitilen DQN tohumları (ek deney)
+YOGUN_SEEDS = config.YOGUN_DQN_SEEDS  # yoğun talepte eğitilen DQN tohumları (ek deney)
 
 
 def build_heavy_controllers():

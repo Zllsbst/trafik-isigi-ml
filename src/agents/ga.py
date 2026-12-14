@@ -67,6 +67,7 @@ class GAFixedController:
 # Genetik algoritma
 # ----------------------------------------------------------------------------
 class GeneticAlgorithm:
+    """Yeşil süreleri arayan genetik algoritma. Girdi: uygunluk fonksiyonu; çıktı: en iyi birey ve uygunluğu."""
     def __init__(self, n_genes, low=5, high=60, pop_size=20, generations=30,
                  tournament=3, crossover_rate=0.9, mutation_rate=0.2, mutation_step=5,
                  elitism=2, seed=0, initial=None):
@@ -122,6 +123,7 @@ class GeneticAlgorithm:
         return x
 
     def next_generation(self, pop, fit):
+        """Elitizm + turnuva seçimi + gen bazlı çaprazlama + mutasyonla yeni nesli üretir."""
         order = np.argsort(fit)
         children = [pop[i].copy() for i in order[:self.elitism]]   # elitizm
         while len(children) < self.pop_size:
@@ -140,6 +142,7 @@ class GeneticAlgorithm:
 
     # --- checkpoint ---
     def save(self, path: Path):
+        """GA durumunu (nesil, popülasyon, önbellek, geçmiş, rastgele sayı durumu) JSON'a yazar."""
         state = {
             "generation": self.generation,
             "population": self.population.tolist(),
@@ -154,6 +157,7 @@ class GeneticAlgorithm:
         tmp.replace(path)  # yarıda kesilirse eski checkpoint bozulmasın
 
     def load(self, path: Path):
+        """save() ile yazılan GA durumunu geri yükler (--resume)."""
         state = json.loads(path.read_text(encoding="utf-8"))
         self.generation = state["generation"]
         self.population = np.array(state["population"])
@@ -163,6 +167,7 @@ class GeneticAlgorithm:
 
     # --- ana döngü ---
     def run(self, fitness_fn, checkpoint: Path | None = None, log=print, history_csv: Path | None = None):
+        """Bütün nesilleri koşturur; her nesilden sonra checkpoint ve yakınsama kaydı yazar. Çıktı: (en iyi birey, uygunluk)."""
         if self.population is None:
             self.population = self.random_population()
         while self.generation < self.generations:

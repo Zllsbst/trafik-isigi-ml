@@ -35,6 +35,7 @@ NOTES = []
 
 
 def save(fig, name, note):
+    """Şekli PDF olarak kaydeder ve README notunu listeye ekler."""
     OUT.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
     fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
@@ -145,6 +146,7 @@ def fig_learning_curves():
          f"Q-Learning ε ilk %{int(100 * config.QL_EPS_DECAY_FRAC)} bölümde, DQN ilk %{int(100 * config.DQN_EPS_DECAY_FRAC)} adımda 1.0→0.05.")
 
 def fig_ga_convergence():
+    """GA yakınsama şekli: nesil başına en iyi ve ortalama uygunluk."""
     p = config.RESULTS_DIR / "ga_yakinsama.csv"
     if not p.exists():
         return
@@ -162,6 +164,7 @@ def fig_ga_convergence():
 
 
 def fig_fairness(df):
+    """Adalet şekli: S0'da kol başına ort. toplam bekleme, %95 GA."""
     s0 = df[df.senaryo == "S0_normal"]
     cols = sorted(c for c in s0.columns if c.startswith("kol_") and c.endswith("_ort_toplam_bekleme_sn"))
     arms = [c[len("kol_"):-len("_ort_toplam_bekleme_sn")] for c in cols]
@@ -235,6 +238,7 @@ def fig_robustness_profile(df):
     s0 = df[df.senaryo == "S0_normal"]
 
     def boz(sc, m, r):
+        """Test tohumu başına bozulma yüzdesi: (şoklu − aynı tohumun S0'ı) / S0 × 100."""
         a = df[(df.senaryo == sc) & (df.yontem == m) & (df.odul == r)].set_index("tohum").ort_toplam_bekleme_sn
         b = s0[(s0.yontem == m) & (s0.odul == r)].set_index("tohum").ort_toplam_bekleme_sn
         c = a.index.intersection(b.index)

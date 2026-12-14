@@ -27,24 +27,33 @@ RESULTS_DIR = ROOT / "results"
 MODELS_DIR = RESULTS_DIR / "models"
 FIGURES_DIR = ROOT / "paper" / "figures"
 TABLES_DIR = ROOT / "paper" / "tables"
+# Yeniden üretimi doğrulamak için çıktı başka klasöre yönlendirilebilir (paper/ üzerine yazılmaz):
+#   CIKTI_DIZINI=<klasör> -> <klasör>/tables ve <klasör>/figures
+if os.environ.get("CIKTI_DIZINI"):
+    FIGURES_DIR = Path(os.environ["CIKTI_DIZINI"]) / "figures"
+    TABLES_DIR = Path(os.environ["CIKTI_DIZINI"]) / "tables"
 
-# --- Kavşak (Aşama 1: SUMO-RL'nin hazır kavşağı) ---
+# --- Kavşak (SUMO-RL'nin hazır kavşağı) ---
 NET_FILE = SCENARIO_DIR / "2way-single-intersection" / "single-intersection.net.xml"
 ROUTE_FILE = SCENARIO_DIR / "2way-single-intersection" / "single-intersection-vhvh.rou.xml"
 TS_ID = "t"  # kontrol edilen ışığın id'si (tlLogic id)
 
 # --- Simülasyon ---
 NUM_SECONDS = 3600
+DELTA_TIME = 5     # sn; SUMO-RL karar aralığı (ortamın varsayılanı, ortama ayrıca verilmez)
+YELLOW_TIME = 2    # sn; SUMO-RL sarı süresi (ortamın varsayılanı, ortama ayrıca verilmez)
 
 # --- Tohumlar ---
 TRAIN_SEEDS = list(range(1, 11))     # 1–10: eğitim ve hiperparametre ayarı
 TEST_SEEDS = list(range(101, 111))   # 101–110: yalnızca test, eğitimde asla kullanılmaz
 assert set(TEST_SEEDS).isdisjoint(TRAIN_SEEDS), "test ve eğitim tohumları kesişmemeli"
+CALIB_SEEDS = TRAIN_SEEDS[:3]        # 1–3: talep ve gözlem kalibrasyonu (calibrate_demand, calibrate_obs)
+WEBSTER_SAT_SEEDS = [1, 2]           # Webster doygun akış ölçümü (webster.measure_saturation)
 
 # --- Talep seviyeleri (SUMO --scale ile; rota dosyası değişmez) ---
 # Ölçekler notes/talep_seviyeleri.md içindeki kalibrasyonla (sabit zamanlı, eğitim tohumları 1–3) seçildi.
 # Talep sayıları gerçek veriye dayanmıyor: VARSAYIM (SUMO-RL'nin hazır vhvh talebi ölçeklenmiş hali).
-DEMAND_SCALES = {"az": 0.30, "normal": 0.40, "yogun": 1.00}  # öneri; öğrenci onayı bekliyor (bölüm 12)
+DEMAND_SCALES = {"az": 0.30, "normal": 0.40, "yogun": 1.00}  # bütün koşularda kullanılan değerler
 
 # --- Paralel süreç sayısı ---
 # Ölçüm (2026-12-02): 10 süreç ~0,28 koşu/sn, 19 süreç ~0,21 koşu/sn (19'da her koşu 2 kat yavaşlıyor).
@@ -62,7 +71,7 @@ GA_MUTATION_RATE = 0.2             # şartname bölüm 3
 # --- Kural tabanlı ---
 # Bütün yöntemlerde ortak yeşil sınırları (öğrenci kararı, Seçenek A, 2026-12-13):
 #   en kısa yeşil 5 sn (SUMO-RL min_green, GA/Webster alt sınırı), en uzun yeşil 60 sn.
-#   Kural tabanlı, Q-Learning, DQN ve rastgele politikada en uzun yeşil runner'da zorlanır (MaxGreenGuard).
+#   Kural tabanlı, Q-Learning, DQN ve rastgele politikada en uzun yeşil runner.run_episode'da zorlanır.
 MIN_GREEN = 5         # sn
 MAX_GREEN = 60        # sn
 RULE_MIN_GREEN = MIN_GREEN
@@ -85,11 +94,11 @@ RL_EVAL_EVERY = 10           # her 10 bölümde bir greedy (ε=0, öğrenme kapa
 RL_EVAL_SEED = 1             # değerlendirme eğitim tohumu (öğrenme eğrisi bundan çizilir)
 QL_EPS_DECAY_FRAC = 0.7      # ε 1.0→0.05, bölümlerin ilk %70'inde
 # Faz başına kuyruk seviyesi sayısı. 3 seviye (boş / az / çok): 4 faz × 2 × 3^4 = 648 durum.
-# 4 seviye 2048 durum verir, şartnamedeki 500–2000 aralığının dışında kalır (öğrenci onayı bekliyor).
+# 4 seviye 2048 durum verir, şartnamedeki 500–2000 aralığının dışında kalır.
 QL_N_LEVELS = 3
 DQN_EPS_DECAY_FRAC = 0.5     # ε 1.0→0.05, toplam adımların ilk %50'sinde
-# Q-Learning kuyruk kutu eşikleri: eğitim tohumlarında kural tabanlı koşudan gözlem kuyruk
-# dağılımının 25/50/75. yüzdelikleri (src/calibrate_obs.py yazar). Elle tahmin değil.
+# Q-Learning kuyruk kutu eşikleri: eğitim tohumlarında kural tabanlı koşudan faz kuyruk dağılımı;
+# boş = 0, diğer eşik kutuları en dengeli dolduran nokta (0,066). src/calibrate_obs.py yazar. Elle tahmin değil.
 QL_BINS_FILE = RESULTS_DIR / "kalibrasyon" / "ql_kutu_esikleri.json"
 # DQN ödül ölçeği: aynı kalibrasyon koşusundan, her ödül için adım başı |ödül| ortalaması.
 DQN_REWARD_SCALE_FILE = RESULTS_DIR / "kalibrasyon" / "dqn_odul_olcegi.json"
@@ -98,16 +107,16 @@ DQN_REWARD_SCALE_FILE = RESULTS_DIR / "kalibrasyon" / "dqn_odul_olcegi.json"
 # Ek deney (opsiyonel, 2026-12-13): GA ve DQN'i yoğun talepte eğitmek için. Ortam değişkeni
 # EGITIM_TALEBI=yogun verilirse ga_train / train_rl / calibrate_obs yoğun talepte (S0_yogun) çalışır;
 # çıktı adlarına "_yogun" eklenir, normal talep modellerine dokunulmaz. Varsayılan: normal.
-import os as _os
-TRAIN_DEMAND = _os.environ.get("EGITIM_TALEBI", "normal")
+TRAIN_DEMAND = os.environ.get("EGITIM_TALEBI", "normal")
 assert TRAIN_DEMAND in DEMAND_SCALES
 TRAIN_SCENARIO = f"S0_{TRAIN_DEMAND}"
 TRAIN_SUFFIX = "" if TRAIN_DEMAND == "normal" else f"_{TRAIN_DEMAND}"
 if TRAIN_SUFFIX:
     DQN_REWARD_SCALE_FILE = RESULTS_DIR / "kalibrasyon" / f"dqn_odul_olcegi{TRAIN_SUFFIX}.json"
+YOGUN_DQN_SEEDS = [1, 2, 3]  # yoğun talepte eğitilen DQN modelleri (deneyler_yogun.ps1 "--tohum 1,2,3")
 
 # --- Şok senaryoları (yalnızca test) ---
-# Ayrıntılar CLAUDE.md "Senaryolar" bölümünde. Uygulama: src/scenarios.py ve runner.py.
+# Ayrıntılar ALGORITMA_SPEC.md'de. Uygulama: src/scenarios.py ve runner.py.
 SHOCK_START = 1200  # sn
 SHOCK_END = 1500    # sn
 # Her senaryo "normal" talep seviyesinde (DEMAND_SCALES) çalışır; S0_az / S0_yogun yalnızca seviye farkıdır.

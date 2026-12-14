@@ -9,7 +9,7 @@ from agents.fixed_time import FixedTimeController
 from runner import run_many
 
 SCALES = [0.3, 0.35, 0.4, 0.45, 0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 1.0]
-SEEDS = config.TRAIN_SEEDS[:3]
+SEEDS = config.CALIB_SEEDS
 COLS = ["gecen_arac", "giremeyen_arac", "bitmeyen_arac", "ort_giris_gecikmesi_sn", "ort_bekleme_sn",
         "ort_toplam_bekleme_sn", "ort_duran_arac", "max_duran_arac"]
 

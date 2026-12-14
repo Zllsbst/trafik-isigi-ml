@@ -18,6 +18,7 @@ import numpy as np
 
 
 class RuleBasedController:
+    """Kural tabanlı kontrol: en uzun kuyruklu faza yeşil, en kısa/en uzun yeşil sınırlarıyla."""
     name = "kural_tabanli"
     fixed_ts = False
 
@@ -48,6 +49,7 @@ class RuleBasedController:
                     self.phase_lanes[p, lane_index[links[k][0][0]]] = 1
 
     def act(self, obs, env):
+        """Gözlemdeki faz kuyruklarına göre sonraki yeşil fazı döndürür."""
         queue = np.asarray(obs[self.queue_start:self.queue_start + self.phase_lanes.shape[1]])
         demand = self.phase_lanes @ queue      # faz başına toplam kuyruk
         current = self.ts.green_phase

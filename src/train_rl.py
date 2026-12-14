@@ -34,10 +34,11 @@ from runner import git_commit, run_episode
 ALGOS = ["qlearning", "dqn"]
 KISA = {"qlearning": "q", "dqn": "dqn"}
 CHECKPOINT_EVERY = 1  # bölüm: her bölüm sonunda checkpoint (kesilirse en çok 1 bölüm kaybolur)
-STEPS_PER_EPISODE = config.NUM_SECONDS // 5  # SUMO-RL delta_time = 5 sn -> 720 karar adımı
+STEPS_PER_EPISODE = config.NUM_SECONDS // config.DELTA_TIME  # 3600 / 5 = 720 karar adımı
 
 
 def make_agent(algo, reward, seed, episodes):
+    """Algoritma ve ödüle göre Q-Learning ya da DQN ajanı kurar."""
     if algo == "qlearning":
         from agents.qlearning import QLearningAgent
         return QLearningAgent(seed=seed)
@@ -66,6 +67,7 @@ def evaluate(agent, reward):
 
 
 def train(algo, reward, seed, episodes, resume=False, smoke=False, job_no=""):
+    """Bir modeli eğitir (bölüm döngüsü, değerlendirme, checkpoint). Çıktı: koşu etiketi."""
     assert config.RL_EVAL_SEED in config.TRAIN_SEEDS
     tag = run_tag(algo, reward, seed, smoke)
     logs = config.RESULTS_DIR / "logs"
@@ -172,7 +174,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--algo", default="all", choices=ALGOS + ["all"])
     ap.add_argument("--reward", default="all", choices=config.RL_REWARDS + ["all"])
-    ap.add_argument("--tohum", default="all", help="ajan tohumu (0,1,2) ya da all")
+    ap.add_argument("--tohum", default="all", help="ajan tohumu, virgülle (örn. 1,2,3) ya da all (config.RL_AGENT_SEEDS)")
     ap.add_argument("--episodes", type=int, default=None, help=f"varsayılan {config.RL_EPISODES}, duman testinde 2")
     ap.add_argument("--processes", type=int, default=config.N_PROCESSES)
     ap.add_argument("--resume", action="store_true")

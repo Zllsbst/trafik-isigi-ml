@@ -62,6 +62,7 @@ def load_summary(per_train_seed=False):
 
 
 def method_order(df):
+    """Tablolarda yöntem sırası: (yöntem, ödül) çiftleri."""
     order = ["sabit_zamanli", "webster", "genetik_algoritma", "kural_tabanli", "q_learning", "dqn"]
     keys = df[["yontem", "odul"]].drop_duplicates()
     keys["o"] = keys.yontem.map({m: i for i, m in enumerate(order)}).fillna(99)
@@ -73,6 +74,7 @@ def fmt(mean, ci, digits=1):
 
 
 def save(table: pd.DataFrame, name: str, caption: str):
+    """Tabloyu CSV ve LaTeX olarak yazar; notu (caption) LaTeX dosyasının başına yorum satırı olarak ekler."""
     OUT.mkdir(parents=True, exist_ok=True)
     table.to_csv(OUT / f"{name}.csv", index=False)
     latex = table.to_latex(index=False, escape=True, column_format="l" + "r" * (len(table.columns) - 1))
@@ -83,6 +85,7 @@ def save(table: pd.DataFrame, name: str, caption: str):
 
 # ----------------------------------------------------------------------------
 def table_s0(df):
+    """S0 karşılaştırma tablosu: ölçütler + sabit ve Webster'a göre değişim ve Holm p."""
     s0 = df[df.senaryo == "S0_normal"]
     keys = method_order(s0)
     rows = [{L("yontem"): method_label(m, r)} for m, r in keys]
@@ -163,6 +166,7 @@ def read_ts(scenario, m, r, seed, e=None):
 
 
 def table_shocks(df):
+    """Şok tablosu: zirve kuyruk, bozulma yüzdesi, toparlanma süresi."""
     s0 = df[df.senaryo == "S0_normal"]
     rows = []
     full = load_summary(per_train_seed=True)
@@ -210,6 +214,7 @@ def table_shocks(df):
 
 # ----------------------------------------------------------------------------
 def table_fairness(df):
+    """Adalet tablosu: kol başına bekleme ve en uzun kırmızı."""
     s0 = df[df.senaryo == "S0_normal"]
     wait_cols = sorted(c for c in s0.columns if c.startswith("kol_") and c.endswith("_ort_toplam_bekleme_sn"))
     red_cols = sorted(c for c in s0.columns if c.startswith("kol_") and c.endswith("_max_kirmizi_sn"))
@@ -229,6 +234,7 @@ def table_fairness(df):
 
 # ----------------------------------------------------------------------------
 def table_training_time():
+    """Eğitim süresi tablosu (GA yakınsama kaydı, RL eğitim durumu dosyaları)."""
     rows = []
     ga = config.MODELS_DIR / "ga_best.json"
     if ga.exists():
@@ -344,6 +350,7 @@ def table_reward_shock():
 
 
 def table_demand(df):
+    """Talep seviyesi tablosu (az / normal / yoğun, yoğunda eğitilmiş satırlar dahil)."""
     levels = [("S0_az", "az"), ("S0_normal", "normal"), ("S0_yogun", "yogun")]
     rows = []
     for m, r in method_order(df[df.senaryo == "S0_normal"]):
@@ -381,6 +388,7 @@ def per_model(d, m, r, sc):
 
 
 def table_ql_median():
+    """Q-Learning medyan ve [en küçük–en büyük] tablosu (eğitim tohumu düzeyi)."""
     d = load_summary(per_train_seed=True)
     rows = []
     for r in config.RL_REWARDS:

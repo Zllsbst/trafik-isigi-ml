@@ -2,6 +2,7 @@
 
 
 class FixedTimeController:
+    """Sabit zamanlı kontrol: kavşağın net.xml'deki kendi programı (33/6/33/6 sn) çalışır, eylem yok sayılır."""
     name = "sabit_zamanli"
     fixed_ts = True  # SUMO-RL eylemi yok sayar, tlLogic programı aynen uygulanır
 

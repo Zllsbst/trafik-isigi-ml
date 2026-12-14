@@ -29,7 +29,7 @@ MIN_QUEUE = 6       # yeşil başında en az bu kadar duran araç varsa o yeşil
 STARTUP_SKIP = 3    # s ölçülürken yeşilin ilk 3 sn'si (kalkış kaybı) atlanır
 
 
-def measure_saturation(seeds=(1, 2), scale=1.0):
+def measure_saturation(seeds=tuple(config.WEBSTER_SAT_SEEDS), scale=1.0):
     """Şerit başına doygun akış (araç/sn) ve faz başına kayıp süre (sn) ölçer."""
     dep_mid, time_mid = defaultdict(float), defaultdict(float)   # s için
     dep_all, time_all = defaultdict(float), defaultdict(float)   # kayıp süre için
@@ -117,7 +117,8 @@ def lane_flows(scale: float):
     return dict(q)
 
 
-def webster(talep="normal", seeds=(1, 2)):
+def webster(talep="normal", seeds=tuple(config.WEBSTER_SAT_SEEDS)):
+    """Webster programını hesaplar ve results/models/webster_<talep>.json'a yazar. Çıktı: hesap sözlüğü."""
     assert set(seeds) <= set(config.TRAIN_SEEDS)
     scale = config.DEMAND_SCALES[talep]
     s, lost_lane, olcum = measure_saturation(seeds)
@@ -143,7 +144,7 @@ def webster(talep="normal", seeds=(1, 2)):
     Y, L = sum(y), sum(lost_phase)
     doygun = Y >= 1
     C0 = config.WEBSTER_MAX_CYCLE if doygun else min(config.WEBSTER_MAX_CYCLE, (1.5 * L + 5) / (1 - Y))
-    lo = 5  # en kısa yeşil: GA alt sınırı ile aynı, SUMO-RL min_green (5 sn) altına inmez
+    lo = config.MIN_GREEN  # en kısa yeşil (5 sn): GA alt sınırı ve SUMO-RL min_green ile aynı
     # Kurulabilir en kısa çevrim: her faz en az lo sn yeşil + sarılar. C0 bundan kısaysa
     # (bu kavşakta ölçülen kayıp süre çok küçük olduğu için oluyor) çevrim bu alt sınıra çekilir.
     C_min = len(y) * lo + sum(yellow)

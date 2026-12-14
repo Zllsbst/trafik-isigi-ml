@@ -22,6 +22,7 @@ VEHICLE_TAGS = ("flow", "vehicle", "trip")
 
 
 def _first_edge(el, routes: dict) -> str | None:
+    """Bir akışın ya da aracın (flow / vehicle / trip) giriş kenarını döndürür."""
     if el.get("from"):
         return el.get("from")
     if el.get("route"):

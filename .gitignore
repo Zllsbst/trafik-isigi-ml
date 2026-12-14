@@ -12,3 +12,5 @@ results/models/*_duman*
 results/learning/*_duman*
 results/logs/
 results/tani/izler/
+results/models/*_checkpoint.json
+results/*_duman_yakinsama.csv

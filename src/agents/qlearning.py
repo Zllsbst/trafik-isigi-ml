@@ -20,6 +20,7 @@ from agents.common import ObsLayout
 
 
 class QLearningAgent:
+    """Tablo tabanlı Q-Learning ajanı: gözlem -> (faz, en kısa yeşil bayrağı, faz kuyruk seviyeleri) durumu -> eylem."""
     name = "q_learning"
     fixed_ts = False
 
@@ -48,6 +49,7 @@ class QLearningAgent:
 
     # --- durum ---
     def reset(self, env):
+        """Koşu başında gözlem yapısını ortamdan okur, Q tablosunu (yoksa) kurar."""
         self.layout = ObsLayout(env)
         n_levels = len(self.bins) + 1
         n_states = self.layout.n_phases * 2 * n_levels ** self.layout.n_phases
@@ -70,6 +72,7 @@ class QLearningAgent:
 
     # --- eylem ---
     def act(self, obs, env=None) -> int:
+        """ε-açgözlü eylem seçer (testte ε = 0)."""
         s = self.state(obs)
         if self.training and self.rng.random() < self.epsilon:
             return int(self.rng.integers(self.Q.shape[1]))
@@ -95,6 +98,7 @@ class QLearningAgent:
             {**self.params(), "rng": self.rng.bit_generator.state}), encoding="utf-8")
 
     def load(self, path: Path):
+        """Q tablosunu ve ayarları .npz/.json dosyasından yükler."""
         d = np.load(path)
         self.Q, self.visits = d["Q"], d["visits"]
         meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
